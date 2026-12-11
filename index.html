@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FutHub — Minijuegos Diarios de Fútbol Online Gratis (FutHub11, Grid y Trayectoria)</title>
+  <meta name="description" content="Juega gratis cada día a FutHub: arma tu once con banderas aleatorias en FutHub11, completa el FutHub Grid, adivina futbolistas por trayectoria y compite en FútFactos.">
+  <meta name="keywords" content="minijuegos de futbol, juegos de futbol diarios, futhub, futhub11, futbol 11 juego, grid de futbol, adivinar futbolista trayectoria, juegos de futbol online gratis">
+  <meta property="og:title" content="⚽ FutHub — Desafíos Diarios de Fútbol">
+  <meta property="og:description" content="4 minijuegos diarios de fútbol en tu navegador: FutHub11, FutHub Grid, Trayectoria y FútFactos. ¡Supera el marcador del día!">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #080d1a;
+      --card: #131c31;
+      --card-hover: #1d2945;
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.25);
+      --cyan: #06b6d4;
+      --warn: #f59e0b;
+      --error: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #111c38 0%, var(--bg) 65%);
+      color: var(--text); margin: 0; display: flex; flex-direction: column;
+      align-items: center; min-height: 100vh; padding: 18px;
+    }
+
+    .topbar {
+      width: 100%; max-width: 840px; display: flex; justify-content: space-between;
+      align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .btn-back {
+      background: var(--card); color: var(--text); border: 1px solid #293548;
+      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 700;
+      font-size: 0.85rem; visibility: hidden;
+    }
+    .btn-back:hover { border-color: var(--accent); }
+
+    .tv-scoreboard {
+      display: flex; align-items: center; background: #0f172a;
+      border: 1px solid #334155; border-radius: 8px; overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45); font-weight: 800; font-size: 0.85rem;
+    }
+    .sb-live {
+      background: #dc2626; color: white; padding: 6px 8px; font-size: 0.7rem;
+      letter-spacing: 0.5px; display: flex; align-items: center; gap: 4px;
+    }
+    .sb-dot { width: 6px; height: 6px; background: white; border-radius: 50%; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .sb-team { padding: 6px 10px; display: flex; align-items: center; gap: 6px; color: #e2e8f0; }
+    .sb-badge { width: 4px; height: 14px; border-radius: 2px; }
+    .sb-badge.home { background: var(--accent); }
+    .sb-badge.away { background: #3b82f6; }
+    .sb-score {
+      background: #1e293b; color: #fbbf24; padding: 6px 12px; font-size: 0.95rem;
+      letter-spacing: 1px; border-left: 1px solid #334155; border-right: 1px solid #334155;
+      transition: transform 0.25s;
+    }
+    .sb-score.goal-flash { transform: scale(1.25); background: var(--accent); color: #064e3b; }
+
+    .brand-hero { text-align: center; margin-bottom: 24px; cursor: pointer; }
+    .brand-hero h1 { margin: 0; font-size: 2.3rem; font-weight: 900; letter-spacing: -1px; }
+    .brand-hero h1 span { color: var(--accent); }
+    .brand-hero p {
+      margin: 4px 0 0; color: var(--muted); font-size: 0.92rem;
+      letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700;
+    }
+
+    .hub { width: 100%; max-width: 840px; }
+    .games-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px;
+    }
+    @media (max-width: 420px) {
+      .games-grid { grid-template-columns: 1fr; }
+    }
+    .game-card {
+      background: var(--card); border: 2px solid #26334d; border-radius: 18px;
+      overflow: hidden; cursor: pointer; transition: transform 0.18s, border-color 0.2s, box-shadow 0.2s;
+      display: flex; flex-direction: column; position: relative;
+    }
+    .game-card:hover:not(.locked) {
+      transform: translateY(-5px); border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.15);
+    }
+    .game-card.completed-card { filter: grayscale(0.85); border-color: #334155; }
+    .game-card.completed-card:hover { filter: grayscale(0.4); transform: translateY(-3px); }
+
+    .result-stamp {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 58px; height: 58px; border-radius: 50%; display: flex;
+      align-items: center; justify-content: center; font-size: 1.9rem; font-weight: 900;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.75); z-index: 3;
+    }
+    .result-stamp.win { background: #10b981; color: #042f2e; border: 3px solid #a7f3d0; }
+    .result-stamp.loss { background: #ef4444; color: white; border: 3px solid #fecaca; }
+
+    .card-preview {
+      height: 145px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      padding: 14px; display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid #26334d; position: relative;
+    }
+    .mini-grid { display: grid; grid-template-columns: repeat(4, 28px); gap: 4px; }
+    .mg-cell {
+      height: 28px; background: #1e293b; border-radius: 5px; display: flex;
+      align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 800;
+      border: 1px solid #334155;
+    }
+    .mg-cell.head { background: #0f172a; border-color: transparent; }
+    .mg-cell.ok { background: rgba(16, 185, 129, 0.28); border-color: var(--accent); color: #6ee7b7; }
+    .preview-badge {
+      position: absolute; top: 10px; right: 10px; font-size: 0.68rem; font-weight: 800;
+      padding: 3px 8px; border-radius: 99px; text-transform: uppercase; z-index: 2;
+    }
+    .preview-badge.live { background: var(--accent-glow); color: #6ee7b7; border: 1px solid var(--accent); }
+    .preview-badge.paused { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid var(--warn); }
+    .preview-badge.finished { background: #0f172a; color: #cbd5e1; border: 1px solid #475569; }
+
+    .card-body { padding: 18px; text-align: center; }
+    .card-body h3 { margin: 0 0 6px; font-size: 1.15rem; color: white; }
+    .card-body p { margin: 0; font-size: 0.84rem; color: var(--muted); line-height: 1.4; }
+
+    /* SEO & Guía de juegos en portada */
+    .seo-footer {
+      margin-top: 34px; background: rgba(19, 28, 49, 0.55); border: 1px solid #1e293b;
+      border-radius: 16px; padding: 20px 24px; color: var(--muted); font-size: 0.86rem;
+      line-height: 1.6;
+    }
+    .seo-footer h2 { color: #e2e8f0; font-size: 1.05rem; margin: 0 0 8px; }
+    .seo-footer p { margin: 0 0 10px; }
+
+    .setup-box {
+      display: none; width: 100%; max-width: 780px; background: var(--card);
+      border: 2px solid #293548; border-radius: 22px; padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .setup-layout {
+      display: grid; grid-template-columns: 270px 1fr; gap: 28px; align-items: center;
+    }
+    @media (max-width: 680px) {
+      .setup-layout { grid-template-columns: 1fr; }
+    }
+
+    .example-board {
+      background: #0b1222; border: 1px solid #26334d; border-radius: 16px; padding: 14px;
+    }
+    .example-caption {
+      text-align: center; font-size: 0.72rem; font-weight: 800; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px;
+    }
+    .ex-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .ex-cell {
+      aspect-ratio: 1; background: #131c31; border: 1px solid #26334d; border-radius: 8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 3px; text-align: center; font-size: 0.5rem; font-weight: 800; color: #cbd5e1;
+      line-height: 1.1;
+    }
+    .ex-cell.ex-corner { background: #0f172a; color: var(--accent); font-size: 0.58rem; }
+    .ex-cell img.ex-crest { width: 24px; height: 24px; object-fit: contain; }
+    .ex-cell img.ex-flag { width: 26px; height: 18px; object-fit: cover; border-radius: 2px; }
+    .ex-cell.ex-filled { background: rgba(16, 185, 129, 0.18); border-color: var(--accent); color: #6ee7b7; }
+    .ex-avatar {
+      width: 22px; height: 22px; border-radius: 50%; background: #064e3b; color: #6ee7b7;
+      display: flex; align-items: center; justify-content: center; font-size: 0.58rem;
+      font-weight: 900; margin-bottom: 2px; border: 1px solid var(--accent);
+    }
+
+    .setup-controls h2 { margin: 0 0 10px; font-size: 1.5rem; }
+    .setup-desc { color: #cbd5e1; font-size: 0.9rem; line-height: 1.55; margin: 0 0 12px; }
+    .setup-bullets {
+      margin: 0 0 18px; padding-left: 18px; color: var(--muted); font-size: 0.85rem; line-height: 1.6;
+    }
+    .selector-group { margin-bottom: 16px; }
+    .selector-label {
+      display: block; font-size: 0.85rem; font-weight: 800; color: #e2e8f0; margin-bottom: 8px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice-pill {
+      background: #0b1222; border: 2px solid #293548; color: #cbd5e1;
+      padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 0.84rem;
+      cursor: pointer; transition: 0.15s;
+    }
+    .choice-pill:hover { border-color: #64748b; color: white; }
+    .choice-pill.active { background: var(--accent); border-color: var(--accent); color: #042f2e; }
+
+    .btn-start-game {
+      margin-top: 8px; background: #fbbf24; color: #1e1b04; border: none;
+      padding: 13px 28px; border-radius: 12px; font-weight: 900; font-size: 1rem;
+      cursor: pointer; transition: transform 0.15s, background 0.15s; width: 100%;
+    }
+    .btn-start-game:hover { background: #f59e0b; transform: translateY(-2px); }
+
+    .game-area { display: none; flex-direction: column; align-items: center; width: 100%; }
+    .stats-bar {
+      display: flex; gap: 16px; align-items: center; background: var(--card);
+      border: 1px solid #293548; padding: 8px 18px; border-radius: 99px;
+      margin-bottom: 16px; font-weight: 700; font-size: 0.92rem; flex-wrap: wrap; justify-content: center;
+    }
+    .timer-box { font-variant-numeric: tabular-nums; font-size: 1.05rem; color: #6ee7b7; }
+    .timer-box.danger { color: #f87171; animation: pulse 0.7s infinite; }
+
+    .btn-giveup {
+      background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 5px 12px; border-radius: 99px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
+    }
+    .btn-giveup:hover { background: var(--error); color: white; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      width: 100%; max-width: 470px;
+    }
+    .header-cell {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; font-weight: 900; padding: 8px; color: #f8fafc;
+      background: rgba(19, 28, 49, 0.85); border: 1px solid #26334d;
+      border-radius: 14px; min-height: 88px;
+    }
+    .header-cell img.crest { width: 48px; height: 48px; object-fit: contain; }
+    .header-cell img.flag { width: 48px; height: 34px; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+    .trophy-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+    .trophy-icon { font-size: 1.55rem; line-height: 1; filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.4)); }
+    .trophy-title {
+      font-size: 0.63rem; font-weight: 900; letter-spacing: 0.4px;
+      text-transform: uppercase; color: #fbbf24; line-height: 1.15;
+    }
+    .corner { background: transparent; border: none; }
+
+    .cell {
+      background: var(--card); border: 2px solid #293548; border-radius: 14px;
+      min-height: 96px; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; padding: 6px;
+      font-weight: 700; font-size: 0.78rem; gap: 5px;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .cell.solved { background: rgba(16, 185, 129, 0.18); border-color: var(--accent); color: #6ee7b7; }
+    .cell.revealed { background: rgba(245, 158, 11, 0.15); border-color: var(--warn); color: #fcd34d; }
+    .cell.selectable-target {
+      border-color: #38bdf8; background: rgba(56, 189, 248, 0.18);
+      cursor: pointer; animation: targetGlow 1s infinite alternate; color: #7dd3fc;
+    }
+    .cell.selectable-target:hover { transform: scale(1.04); background: rgba(56, 189, 248, 0.32); }
+    @keyframes targetGlow {
+      from { box-shadow: 0 0 6px rgba(56, 189, 248, 0.3); }
+      to { box-shadow: 0 0 18px rgba(56, 189, 248, 0.75); }
+    }
+
+    .player-avatar {
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.25); background: #0f172a;
+    }
+    .player-initials {
+      width: 44px; height: 44px; border-radius: 50%; background: #0f172a;
+      display: flex; align-items: center; justify-content: center; font-weight: 900;
+      font-size: 0.9rem; border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .tray-arena {
+      position: relative; width: 100%; max-width: 490px; height: 390px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
+    }
+    .tray-lines {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
+    }
+    .tray-line {
+      fill: none; stroke: #26334d; stroke-width: 3.5; stroke-linecap: round;
+      transition: stroke 0.5s ease, filter 0.5s ease;
+    }
+    .tray-line.lit { stroke: #06b6d4; filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.75)); }
+
+    .mystery-center {
+      position: relative; z-index: 3; width: 112px; height: 122px;
+      background: #1e293b; border: 2.5px solid #475569; border-radius: 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.65); overflow: hidden; transition: 0.4s;
+    }
+    .mystery-center.solved-center {
+      border-color: var(--accent); background: #064e3b;
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.45);
+    }
+    .mystery-center.failed-center { border-color: var(--error); background: #450a0a; }
+    .mystery-center img { width: 100%; height: 100%; object-fit: cover; }
+    .mystery-fallback-initials { font-size: 2rem; font-weight: 900; color: #f8fafc; margin-bottom: 14px; }
+    .mystery-name-tag {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(8, 13, 26, 0.9); color: #6ee7b7;
+      font-size: 0.68rem; font-weight: 900; padding: 4px; text-align: center;
+    }
+    .mystery-center.failed-center .mystery-name-tag { color: #fca5a5; }
+
+    .jersey-slot {
+      position: absolute; z-index: 2; width: 122px; perspective: 900px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .jersey-slot.pos-0 { top: 8px; left: 10px; }
+    .jersey-slot.pos-1 { top: 8px; right: 10px; }
+    .jersey-slot.pos-2 { bottom: 14px; left: 10px; }
+    .jersey-slot.pos-3 { bottom: 14px; right: 10px; }
+
+    .flip-card-inner {
+      position: relative; width: 104px; height: 104px;
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .jersey-slot.flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    }
+    .flip-front {
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      border: 2px solid #293548; color: #475569; font-size: 2rem; font-weight: 900;
+    }
+    .flip-front span { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+    .flip-front small { font-size: 0.6rem; letter-spacing: 1px; color: #64748b; margin-top: 2px; }
+    .flip-back { background: #0c2638; border: 2px solid #0891b2; transform: rotateY(180deg); padding: 8px; }
+    .club-caption {
+      margin-top: 6px; font-size: 0.76rem; font-weight: 900; letter-spacing: 0.4px;
+      text-transform: uppercase; color: #475569; text-align: center; transition: color 0.4s;
+    }
+    .jersey-slot.flipped .club-caption { color: #f8fafc; }
+
+    .tray-question {
+      font-size: 0.98rem; font-weight: 800; color: #e2e8f0; margin-bottom: 10px; text-align: center;
+    }
+    .tray-controls-row { display: flex; gap: 8px; width: 100%; max-width: 470px; }
+    .btn-skip-clue {
+      background: #fbbf24; color: #1e1b04; border: none; border-radius: 12px;
+      padding: 0 18px; font-weight: 900; font-size: 0.9rem; cursor: pointer;
+      white-space: nowrap; transition: background 0.15s;
+    }
+    .btn-skip-clue:hover:not(:disabled) { background: #f59e0b; }
+
+    .guesses-history {
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+      margin-top: 10px; max-width: 470px;
+    }
+    .guess-chip {
+      background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5; padding: 4px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 700;
+    }
+
+    .round-dots { display: flex; gap: 8px; margin-bottom: 14px; }
+    .r-dot {
+      width: 34px; height: 8px; border-radius: 99px; background: #1e293b;
+      border: 1px solid #334155; transition: 0.3s;
+    }
+    .r-dot.active { background: #38bdf8; border-color: #7dd3fc; box-shadow: 0 0 10px rgba(56, 189, 248, 0.6); }
+    .r-dot.won { background: var(--accent); border-color: #6ee7b7; }
+    .r-dot.lost { background: var(--warn); border-color: #fcd34d; }
+    .r-dot.fatal { background: var(--error); border-color: #fca5a5; }
+
+    .var-shield-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 800;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid #38bdf8; color: #7dd3fc;
+    }
+    .var-shield-pill.spent {
+      background: rgba(100, 116, 139, 0.15); border-color: #475569; color: #64748b; text-decoration: line-through;
+    }
+
+    .factos-arena {
+      position: relative; width: 100%; max-width: 680px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch;
+    }
+    @media (max-width: 600px) {
+      .factos-arena { grid-template-columns: 1fr; }
+    }
+
+    .vs-badge {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 54px; height: 54px; border-radius: 50%; background: #0f172a;
+      border: 3px solid #334155; color: #fbbf24; font-weight: 900; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center; z-index: 4;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.7); transition: 0.3s;
+    }
+    .vs-badge.vs-ok { background: var(--accent); border-color: #a7f3d0; color: #042f2e; font-size: 1.4rem; }
+    .vs-badge.vs-var { background: var(--warn); border-color: #fef08a; color: #1e1b04; font-size: 0.85rem; }
+    .vs-badge.vs-err { background: var(--error); border-color: #fecaca; color: white; font-size: 1.4rem; }
+
+    .facto-card {
+      background: var(--card); border: 2px solid #293548; border-radius: 20px;
+      padding: 22px 16px; display: flex; flex-direction: column; align-items: center;
+      justify-content: space-between; text-align: center; min-height: 295px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.4); transition: border-color 0.3s;
+    }
+    .facto-card.win-border { border-color: var(--accent); }
+    .facto-card.var-border { border-color: var(--warn); }
+    .facto-card.loss-border { border-color: var(--error); }
+
+    .facto-avatar-wrap {
+      width: 88px; height: 88px; border-radius: 50%; overflow: hidden;
+      border: 3px solid #334155; background: #0f172a; display: flex;
+      align-items: center; justify-content: center; margin-bottom: 10px;
+    }
+    .facto-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .facto-initials { font-size: 1.8rem; font-weight: 900; color: #cbd5e1; }
+    .facto-name { font-size: 1.15rem; font-weight: 900; color: white; margin-bottom: 4px; }
+    .facto-cat { font-size: 0.8rem; color: var(--muted); font-weight: 700; margin-bottom: 14px; }
+
+    .facto-stat-num {
+      font-size: 2.3rem; font-weight: 900; color: #fbbf24; line-height: 1;
+      font-variant-numeric: tabular-nums; margin: 8px 0;
+    }
+    .facto-stat-num.revealed-ok { color: #6ee7b7; }
+    .facto-stat-num.revealed-err { color: #f87171; }
+
+    .facto-btns { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 210px; }
+    .btn-hl {
+      padding: 11px 16px; border-radius: 12px; font-weight: 900; font-size: 0.95rem;
+      cursor: pointer; border: 2px solid transparent; transition: transform 0.12s, background 0.15s;
+    }
+    .btn-hl:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-hl.higher { background: rgba(16, 185, 129, 0.18); border-color: var(--accent); color: #6ee7b7; }
+    .btn-hl.higher:hover:not(:disabled) { background: var(--accent); color: #042f2e; }
+    .btn-hl.lower { background: rgba(245, 158, 11, 0.16); border-color: var(--warn); color: #fcd34d; }
+    .btn-hl.lower:hover:not(:disabled) { background: var(--warn); color: #1e1b04; }
+
+    .f11-top-hud {
+      width: 100%; max-width: 560px; display: flex; align-items: stretch; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .f11-flag-card {
+      background: #0b1622; border: 2px solid #06b6d4; border-radius: 14px;
+      padding: 8px 14px; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; min-width: 118px; box-shadow: 0 6px 20px rgba(6, 182, 212, 0.2);
+    }
+    .f11-flag-card img {
+      width: 54px; height: 36px; object-fit: cover; border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6); margin-bottom: 5px;
+    }
+    .f11-flag-card span {
+      font-size: 0.68rem; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.5px; color: #f8fafc; text-align: center;
+    }
+
+    .f11-search-box {
+      flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative;
+    }
+    .f11-search-row { display: flex; gap: 8px; align-items: center; }
+    .f11-search-row input {
+      width: 100%; padding: 13px 16px; border-radius: 12px; border: 2px solid #334155;
+      background: #f8fafc; color: #0f172a; font-size: 0.98rem; font-weight: 700; outline: none;
+      transition: border-color 0.2s;
+    }
+    .f11-search-row input:focus { border-color: #06b6d4; }
+    .f11-search-row input.input-error { border-color: var(--error); animation: shake 0.35s; }
+
+    .btn-skip-f11 {
+      background: #1e293b; color: #fcd34d; border: 1.5px solid #475569;
+      border-radius: 12px; padding: 0 13px; height: 48px; font-weight: 900;
+      font-size: 0.78rem; cursor: pointer; white-space: nowrap; transition: 0.15s;
+    }
+    .btn-skip-f11:hover:not(:disabled) { border-color: var(--warn); background: rgba(245, 158, 11, 0.15); }
+    .btn-skip-f11:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .f11-suggestions {
+      position: absolute; top: 54px; left: 0; right: 0; z-index: 20;
+      background: #131c31; border: 1.5px solid #06b6d4; border-radius: 12px;
+      overflow: hidden; display: none; box-shadow: 0 14px 30px rgba(0,0,0,0.75);
+    }
+
+    .f11-header-pill {
+      background: rgba(6, 182, 212, 0.16); border: 1px solid #06b6d4;
+      color: #67e8f9; padding: 4px 12px; border-radius: 99px; font-size: 0.82rem; font-weight: 900;
+    }
+
+    .pitch-container {
+      position: relative; width: 100%; max-width: 560px; height: 560px;
+      border-radius: 20px; overflow: hidden; border: 2px solid #0e7490;
+      background: repeating-linear-gradient(
+        180deg,
+        #071722 0px,
+        #071722 56px,
+        #0a1f2e 56px,
+        #0a1f2e 112px
+      );
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    }
+    .pitch-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.35;
+    }
+
+    .pitch-node {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 86px; display: flex; flex-direction: column; align-items: center;
+      z-index: 2; transition: transform 0.15s;
+    }
+
+    .node-circle {
+      width: 62px; height: 62px; border-radius: 50%;
+      background: rgba(7, 23, 34, 0.92); border: 2px solid #06b6d4;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 14px rgba(6, 182, 212, 0.25); overflow: hidden; position: relative;
+      font-weight: 900; font-size: 0.9rem; color: #f8fafc; letter-spacing: 0.5px;
+      transition: 0.2s;
+    }
+
+    .pitch-node.target-highlight { cursor: pointer; }
+    .pitch-node.target-highlight:hover { transform: translate(-50%, -50%) scale(1.08); }
+    .pitch-node.target-highlight .node-circle {
+      border-color: #fbbf24; background: rgba(251, 191, 36, 0.2); color: #fef08a;
+      animation: targetGlow 0.85s infinite alternate;
+    }
+
+    .pitch-node.solved-slot .node-circle {
+      border-color: var(--accent); background: #064e3b;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
+    }
+    .pitch-node.revealed-slot .node-circle {
+      border-color: var(--warn); background: #451a03;
+    }
+
+    .node-player-img { width: 100%; height: 100%; object-fit: cover; }
+    .node-player-init { font-size: 0.95rem; font-weight: 900; color: #f8fafc; }
+
+    .node-mini-flag {
+      position: absolute; bottom: 0; right: 0; width: 20px; height: 14px;
+      object-fit: cover; border-radius: 2px; border: 1px solid #0f172a;
+    }
+
+    .node-label {
+      margin-top: 4px; background: rgba(8, 13, 26, 0.9);
+      border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;
+      padding: 2px 6px; font-size: 0.66rem; font-weight: 900;
+      color: #f8fafc; text-align: center; max-width: 90px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .pitch-node.solved-slot .node-label { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.5); }
+    .pitch-node.revealed-slot .node-label { color: #fcd34d; border-color: rgba(245, 158, 11, 0.5); }
+
+    .search-dock { width: 100%; max-width: 470px; margin-top: 12px; position: relative; }
+    .search-dock input {
+      width: 100%; padding: 13px 16px; border-radius: 12px; border: 2px solid #334155;
+      background: #0f172a; color: white; font-size: 1rem; font-weight: 600; outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-dock input:focus { border-color: var(--accent); }
+    .search-dock input.input-error { border-color: var(--error); animation: shake 0.35s; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .status-banner {
+      margin-top: 8px; font-size: 0.9rem; font-weight: 700; min-height: 22px; text-align: center;
+    }
+    .status-banner.info { color: #38bdf8; }
+    .status-banner.err { color: #f87171; }
+    .status-banner.ok { color: #6ee7b7; }
+
+    .suggestions {
+      margin-top: 6px; background: #131c31; border: 1px solid #334155;
+      border-radius: 12px; overflow: hidden; display: none;
+    }
+    .suggestion-item {
+      padding: 10px 14px; cursor: pointer; display: flex; justify-content: space-between;
+      align-items: center; font-weight: 600; border-bottom: 1px solid #1e293b;
+    }
+    .suggestion-item:last-child { border-bottom: none; }
+    .suggestion-item.active-match, .suggestion-item:hover {
+      background: var(--accent); color: #064e3b; font-weight: 800;
+    }
+    .enter-hint { font-size: 0.72rem; opacity: 0.8; background: rgba(0,0,0,0.2); padding: 2px 6px; border-radius: 4px; }
+
+    .btn-share {
+      margin-top: 16px; background: var(--accent); color: #064e3b; border: none;
+      padding: 12px 24px; border-radius: 10px; font-weight: 800; font-size: 0.95rem;
+      cursor: pointer; display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <button class="btn-back" id="btnBack" onclick="irAlHub()">← Volver a FutHub</button>
+    <div class="tv-scoreboard">
+      <div class="sb-live"><span class="sb-dot"></span>JORNADA</div>
+      <div class="sb-team"><span class="sb-badge home"></span>TÚ</div>
+      <div class="sb-score" id="marcadorGlobal">0 - 0</div>
+      <div class="sb-team">RETOS<span class="sb-badge away"></span></div>
+    </div>
+  </div>
+
+  <div class="brand-hero" onclick="irAlHub()">
+    <h1>⚽ Fut<span>Hub</span></h1>
+    <p>Desafíos Diarios de Fútbol</p>
+  </div>
+
+  <!-- VISTA 1: HUB -->
+  <section class="hub" id="vistaHub">
+    <div class="games-grid">
+      <div class="game-card" id="cardGrid" onclick="abrirGridDesdeHub()">
+        <div class="card-preview">
+          <span class="preview-badge live" id="badgeGrid">Disponible</span>
+          <div id="stampGrid"></div>
+          <div class="mini-grid">
+            <div class="mg-cell head"></div>
+            <div class="mg-cell head">🛡️</div>
+            <div class="mg-cell head">🛡️</div>
+            <div class="mg-cell head">🏆</div>
+            <div class="mg-cell head">🇧🇷</div>
+            <div class="mg-cell ok">✓</div>
+            <div class="mg-cell"></div>
+            <div class="mg-cell ok">✓</div>
+            <div class="mg-cell head">🇦🇷</div>
+            <div class="mg-cell"></div>
+            <div class="mg-cell ok">✓</div>
+            <div class="mg-cell"></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Jugar FutHub Grid</h3>
+          <p>Cruza escudos, selecciones y trofeos para completar las 9 casillas.</p>
+        </div>
+      </div>
+
+      <div class="game-card" id="cardTray" onclick="abrirTrayectoriaDesdeHub()">
+        <div class="card-preview">
+          <span class="preview-badge live" id="badgeTray">Disponible</span>
+          <div id="stampTray"></div>
+          <div style="display:flex; align-items:center; gap:8px; font-weight:800; font-size:0.85rem;">
+            <span style="background:#0c2638; border:1px solid #0891b2; padding:6px 9px; border-radius:8px;">👕</span>
+            <span style="color:#06b6d4;">━━</span>
+            <span style="background:#1e293b; border:2px solid #10b981; padding:7px 11px; border-radius:10px; color:#6ee7b7; font-weight:900;">?</span>
+            <span style="color:#334155;">━━</span>
+            <span style="background:#1e293b; border:1px solid #334155; padding:6px 9px; border-radius:8px; color:#64748b;">?</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Jugar Trayectoria</h3>
+          <p>Descubre al futbolista oculto revelando las camisetas de sus clubes.</p>
+        </div>
+      </div>
+
+      <div class="game-card" id="cardFactos" onclick="abrirFactosDesdeHub()">
+        <div class="card-preview">
+          <span class="preview-badge live" id="badgeFactos">Disponible</span>
+          <div id="stampFactos"></div>
+          <div style="display:flex; align-items:center; gap:10px; font-weight:900;">
+            <div style="background:#1e293b; border:1px solid #334155; padding:8px 12px; border-radius:8px; color:#6ee7b7;">850 ⚽</div>
+            <span style="color:#fbbf24; font-size:0.78rem;">VS</span>
+            <div style="background:#1e293b; border:1px solid #10b981; padding:8px 12px; border-radius:8px; color:#fbbf24;">▲ / ▼</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Jugar FútFactos</h3>
+          <p>Supera 5 duelos cara a cara (con 1 Escudo VAR) para llevarte el punto.</p>
+        </div>
+      </div>
+
+      <div class="game-card" id="cardF11" onclick="abrirF11DesdeHub()">
+        <div class="card-preview" style="background: linear-gradient(135deg, #071722 0%, #0f293a 100%);">
+          <span class="preview-badge live" id="badgeF11">Disponible</span>
+          <div id="stampF11"></div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px; font-weight:900;">
+            <div style="display:flex; align-items:center; gap:8px; background:#0b1622; border:1.5px solid #06b6d4; padding:5px 12px; border-radius:10px;">
+              <img src="https://flagcdn.com/w80/nl.png" style="width:26px; border-radius:2px;" alt="Bandera">
+              <span style="font-size:0.72rem; color:#67e8f9;">PAÍS ALEATORIO</span>
+            </div>
+            <div style="display:flex; gap:12px;">
+              <span style="width:30px; height:30px; border-radius:50%; border:1.5px solid #06b6d4; display:flex; align-items:center; justify-content:center; font-size:0.65rem;">DC</span>
+              <span style="width:30px; height:30px; border-radius:50%; border:1.5px solid #10b981; background:rgba(16,185,129,0.2); display:flex; align-items:center; justify-content:center; font-size:0.65rem; color:#6ee7b7;">MCO</span>
+              <span style="width:30px; height:30px; border-radius:50%; border:1.5px solid #06b6d4; display:flex; align-items:center; justify-content:center; font-size:0.65rem;">DFC</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Jugar FutHub11</h3>
+          <p>Te sale una bandera aleatoria y ubicas un futbolista de ese país en su posición real.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="seo-footer">
+      <h2>¿Qué es FutHub? Minijuegos diarios de fútbol gratis en tu navegador</h2>
+      <p>
+        <strong>FutHub</strong> reúne cuatro desafíos diarios de trivia y táctica futbolística sin descargas ni registros:
+        arma tu alineación titular con banderas aleatorias en <strong>FutHub11</strong>, resuelve cruces de clubes y trofeos en <strong>FutHub Grid</strong>,
+        adivina jugadores históricos por sus camisetas en <strong>Trayectoria</strong> y demuestra quién tiene más goles o títulos en <strong>FútFactos</strong>.
+      </p>
+    </footer>
+  </section>
+
+  <!-- VISTA 2A: BRIEFING GRID -->
+  <section class="setup-box" id="vistaSetupGrid">
+    <div class="setup-layout">
+      <div class="example-board">
+        <div class="example-caption">Ejemplo de tablero</div>
+        <div class="ex-grid" id="exampleGridMini"></div>
+      </div>
+      <div class="setup-controls">
+        <h2>🧩 FutHub Grid</h2>
+        <p class="setup-desc">Completa la cuadrícula de 3x3 con 9 futbolistas que cumplan tanto el criterio de su fila como el de su columna.</p>
+        <ul class="setup-bullets">
+          <li>Solo puedes jugar <strong>1 reto diario</strong> de FutHub Grid.</li>
+          <li>Si un jugador encaja en varias casillas, eliges con clic.</li>
+          <li>Si es la única opción posible para una casilla, se asigna automático.</li>
+        </ul>
+        <div class="selector-group">
+          <span class="selector-label">Elige la dificultad:</span>
+          <div class="pill-row" id="pillsDificultad">
+            <button class="choice-pill active" onclick="seleccionarDificultad('canterano', this)">🌱 Canterano</button>
+            <button class="choice-pill" onclick="seleccionarDificultad('titular', this)">⚡ Titular</button>
+            <button class="choice-pill" onclick="seleccionarDificultad('balon_de_oro', this)">👑 Balón de Oro</button>
+          </div>
+        </div>
+        <div class="selector-group">
+          <span class="selector-label">Elige el tiempo:</span>
+          <div class="pill-row" id="pillsTiempo">
+            <button class="choice-pill active" onclick="seleccionarTiempo(0, this)">Sin tiempo</button>
+            <button class="choice-pill" onclick="seleccionarTiempo(90, this)">90s</button>
+            <button class="choice-pill" onclick="seleccionarTiempo(60, this)">60s</button>
+            <button class="choice-pill" onclick="seleccionarTiempo(40, this)">40s</button>
+          </div>
+        </div>
+        <button class="btn-start-game" onclick="comenzarNuevoGrid()">Iniciar Partido →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA 2B: BRIEFING TRAYECTORIA -->
+  <section class="setup-box" id="vistaSetupTray">
+    <div class="setup-layout">
+      <div class="example-board" style="text-align:center;">
+        <div class="example-caption">Ejemplo de Trayectoria</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:center; justify-items:center; margin-top:6px;">
+          <div style="background:#0c2638; border:1px solid #0891b2; border-radius:10px; padding:6px; width:96px;" id="exJersey1"></div>
+          <div style="background:#0c2638; border:1px solid #0891b2; border-radius:10px; padding:6px; width:96px;" id="exJersey2"></div>
+          <div style="grid-column:1 / -1; background:#1e293b; border:2px solid #10b981; border-radius:12px; padding:6px 14px; font-weight:900; color:#6ee7b7; font-size:0.8rem;">👤 ¿Quién soy?</div>
+          <div style="background:#131c31; border:1px dashed #334155; border-radius:10px; padding:12px; width:96px; color:#64748b; font-weight:900;">?</div>
+          <div style="background:#131c31; border:1px dashed #334155; border-radius:10px; padding:12px; width:96px; color:#64748b; font-weight:900;">?</div>
+        </div>
+      </div>
+      <div class="setup-controls">
+        <h2>🛤️ Trayectoria</h2>
+        <p class="setup-desc">Adivina al futbolista misterioso a partir de las <strong>4 camisetas de clubes</strong> en los que jugó a lo largo de su carrera.</p>
+        <ul class="setup-bullets">
+          <li>Empiezas con <strong>1 camiseta descubierta</strong> y <strong>4 intentos</strong>.</li>
+          <li>Cada fallo o botón <strong>Saltar</strong> voltea el siguiente recuadro para revelar otro club hasta completar los 4.</li>
+          <li>Solo hay <strong>1 reto diario</strong> de Trayectoria.</li>
+        </ul>
+        <div class="selector-group">
+          <span class="selector-label">Elige la dificultad:</span>
+          <div class="pill-row" id="pillsDifTray">
+            <button class="choice-pill active" onclick="selDifTray('canterano', this)">🌱 Canterano</button>
+            <button class="choice-pill" onclick="selDifTray('titular', this)">⚡ Titular</button>
+            <button class="choice-pill" onclick="selDifTray('balon_de_oro', this)">👑 Balón de Oro</button>
+          </div>
+        </div>
+        <div class="selector-group">
+          <span class="selector-label">Elige el tiempo:</span>
+          <div class="pill-row" id="pillsTiempoTray">
+            <button class="choice-pill active" onclick="selTiempoTray(0, this)">Sin tiempo</button>
+            <button class="choice-pill" onclick="selTiempoTray(60, this)">60s</button>
+            <button class="choice-pill" onclick="selTiempoTray(45, this)">45s</button>
+            <button class="choice-pill" onclick="selTiempoTray(30, this)">30s</button>
+          </div>
+        </div>
+        <button class="btn-start-game" onclick="comenzarNuevaTrayectoria()">Iniciar Trayectoria →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA 2C: BRIEFING FÚTFACTOS -->
+  <section class="setup-box" id="vistaSetupFactos">
+    <div class="setup-layout">
+      <div class="example-board" style="text-align:center;">
+        <div class="example-caption">Duelo Cara a Cara</div>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:6px;">
+          <div style="background:#131c31; border:1px solid #26334d; border-radius:12px; padding:10px;">
+            <div style="font-weight:900; font-size:0.85rem;">Karim Benzema</div>
+            <div style="font-size:0.7rem; color:#94a3b8;">Goles oficiales</div>
+            <div style="font-size:1.35rem; font-weight:900; color:#fbbf24;">485</div>
+          </div>
+          <div style="font-size:0.75rem; font-weight:900; color:#10b981;">VS</div>
+          <div style="background:#131c31; border:1px solid #10b981; border-radius:12px; padding:10px;">
+            <div style="font-weight:900; font-size:0.85rem;">Luis Suárez</div>
+            <div style="margin-top:6px; display:flex; gap:6px; justify-content:center;">
+              <span style="background:rgba(16,185,129,0.25); color:#6ee7b7; padding:3px 10px; border-radius:6px; font-size:0.72rem; font-weight:800;">▲ Más</span>
+              <span style="background:rgba(245,158,11,0.2); color:#fcd34d; padding:3px 10px; border-radius:6px; font-size:0.72rem; font-weight:800;">▼ Menos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="setup-controls">
+        <h2>⚡ FútFactos</h2>
+        <p class="setup-desc">Enfréntate a una sucesión de <strong>5 duelos cara a cara</strong> comparando goles, títulos y récords reales entre futbolistas.</p>
+        <ul class="setup-bullets">
+          <li>Decide si el jugador de la derecha tiene <strong>▲ Más</strong> o <strong>▼ Menos</strong> que el de la izquierda.</li>
+          <li>Tienes <strong>1 Escudo VAR (1 fallo permitido)</strong>: avanza a través de los 5 duelos y gana <strong>4/5 o 5/5</strong> para llevarte el punto.</li>
+          <li>Solo hay <strong>1 reto diario</strong> de FútFactos.</li>
+        </ul>
+        <div class="selector-group">
+          <span class="selector-label">Elige el tiempo:</span>
+          <div class="pill-row" id="pillsTiempoFactos">
+            <button class="choice-pill active" onclick="selTiempoFactos(0, this)">Sin tiempo</button>
+            <button class="choice-pill" onclick="selTiempoFactos(45, this)">45s</button>
+            <button class="choice-pill" onclick="selTiempoFactos(30, this)">30s</button>
+            <button class="choice-pill" onclick="selTiempoFactos(20, this)">20s</button>
+          </div>
+        </div>
+        <button class="btn-start-game" onclick="comenzarNuevoFactos()">Iniciar 5 Duelos →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA 2D: BRIEFING FUTHUB11 -->
+  <section class="setup-box" id="vistaSetupF11">
+    <div class="setup-layout">
+      <div class="example-board" style="background:#071722; border-color:#06b6d4; text-align:center;">
+        <div class="example-caption" style="color:#67e8f9;">Mecánica FutHub11</div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:12px; padding:8px 4px;">
+          <div style="background:#0b1622; border:1.5px solid #06b6d4; border-radius:10px; padding:6px 14px;">
+            <img src="https://flagcdn.com/w80/fr.png" style="width:36px; border-radius:3px;" alt="Francia">
+            <div style="font-size:0.65rem; font-weight:900;">FRANCIA</div>
+          </div>
+          <div style="font-size:0.75rem; color:#cbd5e1; font-weight:700;">Escribes: <strong style="color:#6ee7b7;">Kylian Mbappé</strong></div>
+          <div style="display:flex; gap:18px;">
+            <div style="width:46px; height:46px; border-radius:50%; border:2px solid #fbbf24; background:rgba(251,191,36,0.2); display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:900; color:#fef08a;">EI</div>
+            <div style="width:46px; height:46px; border-radius:50%; border:2px solid #fbbf24; background:rgba(251,191,36,0.2); display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:900; color:#fef08a;">DC</div>
+          </div>
+          <div style="font-size:0.68rem; color:#67e8f9; font-weight:800;">Si juega varias posiciones, tú eliges dónde ubicarlo</div>
+        </div>
+      </div>
+      <div class="setup-controls">
+        <h2>🏟️ FutHub11</h2>
+        <p class="setup-desc">Completa los <strong>11 puestos</strong> de la formación del día. En cada turno te aparece una <strong>bandera aleatoria</strong> y debes nombrar un futbolista de ese país.</p>
+        <ul class="setup-bullets">
+          <li>El futbolista se ubica en su <strong>posición real</strong> (ej. Mbappé va de <code>DC</code> o <code>EI</code>).</li>
+          <li>Si puede jugar en <strong>varias posiciones libres</strong> de la formación, los círculos válidos se iluminan y tú eliges dónde ponerlo.</li>
+          <li>Tienes <strong>3 saltos de bandera</strong> disponibles por partido.</li>
+        </ul>
+        <div class="selector-group">
+          <span class="selector-label">Elige el tiempo:</span>
+          <div class="pill-row" id="pillsTiempoF11">
+            <button class="choice-pill active" onclick="selTiempoF11(0, this)">Sin tiempo</button>
+            <button class="choice-pill" onclick="selTiempoF11(120, this)">120s</button>
+            <button class="choice-pill" onclick="selTiempoF11(90, this)">90s</button>
+            <button class="choice-pill" onclick="selTiempoF11(60, this)">60s</button>
+          </div>
+        </div>
+        <button class="btn-start-game" onclick="comenzarNuevoF11()">Jugar FutHub11 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA 3A: TABLERO GRID -->
+  <section class="game-area" id="vistaJuegoGrid">
+    <div class="stats-bar">
+      <div class="timer-box" id="timerBox">⏱ <span id="reloj">∞ Libre</span></div>
+      <span>Aciertos: <strong id="aciertos">0</strong>/9</span>
+      <button class="btn-giveup" id="btnGiveUp" onclick="rendirse()">🏳️ Give Up</button>
+    </div>
+    <div class="grid" id="tablero"></div>
+    <div class="search-dock" id="searchDock">
+      <input id="buscador" placeholder="Escribe un jugador y pulsa Enter..." oninput="buscar(this.value)" onkeydown="manejarTecla(event)" autocomplete="off">
+      <div class="status-banner" id="statusBanner"></div>
+      <div class="suggestions" id="sugerencias"></div>
+    </div>
+    <button class="btn-share" id="btnShare" onclick="compartir()">📋 Compartir resultado</button>
+  </section>
+
+  <!-- VISTA 3B: TABLERO TRAYECTORIA -->
+  <section class="game-area" id="vistaJuegoTray">
+    <div class="stats-bar">
+      <div class="timer-box" id="timerBoxTray">⏱ <span id="relojTray">∞ Libre</span></div>
+      <span>Intentos: <strong id="intentosTray">4</strong>/4</span>
+      <button class="btn-giveup" id="btnGiveUpTray" onclick="rendirseTrayectoria()">🏳️ Rendirse</button>
+    </div>
+    <div class="tray-arena">
+      <svg class="tray-lines" viewBox="0 0 490 390">
+        <path id="line-0" class="tray-line lit" d="M 132 62 L 210 62 Q 225 62 225 77 L 225 135" />
+        <path id="line-1" class="tray-line" d="M 358 62 L 280 62 Q 265 62 265 77 L 265 135" />
+        <path id="line-2" class="tray-line" d="M 132 315 L 210 315 Q 225 315 225 300 L 225 255" />
+        <path id="line-3" class="tray-line" d="M 358 315 L 280 315 Q 265 315 265 300 L 265 255" />
+      </svg>
+      <div class="jersey-slot pos-0" id="slot-0">
+        <div class="flip-card-inner"><div class="flip-face flip-front"><span>?<small>CLUB 1</small></span></div><div class="flip-face flip-back" id="jersey-art-0"></div></div>
+        <div class="club-caption" id="club-name-0">???</div>
+      </div>
+      <div class="jersey-slot pos-1" id="slot-1">
+        <div class="flip-card-inner"><div class="flip-face flip-front"><span>?<small>CLUB 2</small></span></div><div class="flip-face flip-back" id="jersey-art-1"></div></div>
+        <div class="club-caption" id="club-name-1">???</div>
+      </div>
+      <div class="jersey-slot pos-2" id="slot-2">
+        <div class="flip-card-inner"><div class="flip-face flip-front"><span>?<small>CLUB 3</small></span></div><div class="flip-face flip-back" id="jersey-art-2"></div></div>
+        <div class="club-caption" id="club-name-2">???</div>
+      </div>
+      <div class="jersey-slot pos-3" id="slot-3">
+        <div class="flip-card-inner"><div class="flip-face flip-front"><span>?<small>CLUB 4</small></span></div><div class="flip-face flip-back" id="jersey-art-3"></div></div>
+        <div class="club-caption" id="club-name-3">???</div>
+      </div>
+      <div class="mystery-center" id="mysteryCenter">
+        <svg viewBox="0 0 100 110" width="90" height="100">
+          <circle cx="50" cy="36" r="21" fill="#cbd5e1"/>
+          <path d="M16 104 C16 74, 84 74, 84 104 Z" fill="#cbd5e1"/>
+          <text x="50" y="45" font-size="28" font-weight="900" fill="#1e293b" text-anchor="middle">?</text>
+        </svg>
+      </div>
+    </div>
+    <div class="tray-question" id="trayQuestion">Jugué en este club. ¿Quién soy?</div>
+    <div class="search-dock" id="searchDockTray" style="margin-top:4px;">
+      <div class="tray-controls-row">
+        <input id="buscadorTray" placeholder="Escribe un jugador y pulsa Enter..." oninput="buscarTray(this.value)" onkeydown="manejarTeclaTray(event)" autocomplete="off">
+        <button class="btn-skip-clue" id="btnSkipTray" onclick="saltarPistaTray()">Saltar / Pista</button>
+      </div>
+      <div class="status-banner" id="statusBannerTray"></div>
+      <div class="suggestions" id="sugerenciasTray"></div>
+    </div>
+    <div class="guesses-history" id="historialTray"></div>
+    <button class="btn-share" id="btnShareTray" onclick="compartirTray()">📋 Compartir resultado</button>
+  </section>
+
+  <!-- VISTA 3C: TABLERO FÚTFACTOS -->
+  <section class="game-area" id="vistaJuegoFactos">
+    <div class="stats-bar">
+      <div class="timer-box" id="timerBoxFactos">⏱ <span id="relojFactos">∞ Libre</span></div>
+      <span>Duelo: <strong id="dueloNumFactos">1</strong>/5</span>
+      <span class="var-shield-pill" id="varShieldPill">🛡️ Escudo VAR</span>
+    </div>
+    <div class="round-dots" id="roundDotsFactos">
+      <div class="r-dot active" id="rdot-0"></div>
+      <div class="r-dot" id="rdot-1"></div>
+      <div class="r-dot" id="rdot-2"></div>
+      <div class="r-dot" id="rdot-3"></div>
+      <div class="r-dot" id="rdot-4"></div>
+    </div>
+    <div class="factos-arena">
+      <div class="vs-badge" id="vsBadge">VS</div>
+      <div class="facto-card" id="factoCardIzq">
+        <div class="facto-avatar-wrap" id="factoImgIzq"></div>
+        <div class="facto-name" id="factoNameIzq">—</div>
+        <div class="facto-cat" id="factoCatIzq">—</div>
+        <div class="facto-stat-num" id="factoValIzq">0</div>
+        <div style="font-size:0.75rem; color:#64748b; font-weight:700;">Cifra de referencia</div>
+      </div>
+      <div class="facto-card" id="factoCardDer">
+        <div class="facto-avatar-wrap" id="factoImgDer"></div>
+        <div class="facto-name" id="factoNameDer">—</div>
+        <div class="facto-cat" id="factoCatDer">—</div>
+        <div class="facto-btns" id="factoBtnsBox">
+          <button class="btn-hl higher" id="btnHigher" onclick="responderFacto('higher')">▲ MÁS</button>
+          <button class="btn-hl lower" id="btnLower" onclick="responderFacto('lower')">▼ MENOS</button>
+        </div>
+        <div class="facto-stat-num" id="factoValDer" style="display:none;">0</div>
+        <div style="font-size:0.75rem; color:#64748b; font-weight:700;" id="factoSubDer">¿Tiene más o menos?</div>
+      </div>
+    </div>
+    <div class="status-banner" id="statusBannerFactos"></div>
+    <button class="btn-share" id="btnShareFactos" onclick="compartirFactos()">📋 Compartir resultado</button>
+  </section>
+
+  <!-- VISTA 3D: TABLERO FUTHUB11 -->
+  <section class="game-area" id="vistaJuegoF11">
+    <div class="stats-bar">
+      <div class="timer-box" id="timerBoxF11">⏱ <span id="relojF11">∞ Libre</span></div>
+      <span class="f11-header-pill" id="f11FormacionLabel">4-3-3</span>
+      <span>Once: <strong id="aciertosF11">0</strong>/11</span>
+      <button class="btn-giveup" id="btnGiveUpF11" onclick="rendirseF11()">🏳️ Give Up</button>
+    </div>
+    <div class="f11-top-hud" id="f11TopHud">
+      <div class="f11-flag-card">
+        <img id="f11PaisBandera" src="" alt="Bandera">
+        <span id="f11PaisNombre">PAÍS</span>
+      </div>
+      <div class="f11-search-box">
+        <div class="f11-search-row">
+          <input id="buscadorF11" placeholder="Busca un jugador de este país..." oninput="buscarF11(this.value)" onkeydown="manejarTeclaF11(event)" autocomplete="off">
+          <button class="btn-skip-f11" id="btnSkipF11" onclick="saltarPaisF11()">⏭️ Saltar (3)</button>
+        </div>
+        <div class="f11-suggestions" id="sugerenciasF11"></div>
+      </div>
+    </div>
+    <div class="status-banner" id="statusBannerF11" style="margin-top:0; margin-bottom:10px;"></div>
+    <div class="pitch-container" id="pitchContainer">
+      <svg class="pitch-svg" viewBox="0 0 560 560" preserveAspectRatio="none">
+        <rect x="14" y="14" width="532" height="532" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+        <line x1="14" y1="280" x2="546" y2="280" stroke="#06b6d4" stroke-width="2"/>
+        <circle cx="280" cy="280" r="56" fill="none" stroke="#06b6d4" stroke-width="2"/>
+        <circle cx="280" cy="280" r="4" fill="#06b6d4"/>
+        <rect x="145" y="14" width="270" height="82" fill="none" stroke="#06b6d4" stroke-width="2"/>
+        <rect x="210" y="14" width="140" height="32" fill="none" stroke="#06b6d4" stroke-width="2"/>
+        <rect x="145" y="464" width="270" height="82" fill="none" stroke="#06b6d4" stroke-width="2"/>
+        <rect x="210" y="514" width="140" height="32" fill="none" stroke="#06b6d4" stroke-width="2"/>
+      </svg>
+      <div id="pitchNodesLayer"></div>
+    </div>
+    <button class="btn-share" id="btnShareF11" onclick="compartirF11()">📋 Compartir resultado</button>
+  </section>
+
+  <!-- CARGA DE DATOS LOCALES -->
+  <script src="game-data.js"></script>
+  <script>
+    const FECHA_HOY = new Date().toISOString().slice(0, 10);
+    const CLAVE_GRID_HOY = `futhub_grid_unico_${FECHA_HOY}`;
+    const CLAVE_TRAY_HOY = `futhub_tray_unico_${FECHA_HOY}`;
+    const CLAVE_FACTOS_HOY = `futhub_factos_unico_${FECHA_HOY}`;
+    const CLAVE_F11_HOY = `futhub11_unico_${FECHA_HOY}`;
+
+    // Ejemplo visual del Grid
+    document.getElementById("exampleGridMini").innerHTML = `
+      <div class="ex-cell ex-corner">FUTHUB<br>GRID</div>
+      <div class="ex-cell"><img class="ex-crest" src="${obtenerUrlEscudo('Real Madrid')}" alt="Real Madrid"></div>
+      <div class="ex-cell"><img class="ex-crest" src="${obtenerUrlEscudo('FC Barcelona')}" alt="Barcelona"></div>
+      <div class="ex-cell"><img class="ex-crest" src="${obtenerUrlEscudo('Manchester City')}" alt="Man City"></div>
+      <div class="ex-cell"><img class="ex-flag" src="https://flagcdn.com/w80/br.png" alt="Brasil"></div>
+      <div class="ex-cell ex-filled"><div class="ex-avatar">VJ</div>Vinícius</div>
+      <div class="ex-cell"></div>
+      <div class="ex-cell ex-filled"><div class="ex-avatar">ED</div>Ederson</div>
+      <div class="ex-cell"><img class="ex-flag" src="https://flagcdn.com/w80/ar.png" alt="Argentina"></div>
+      <div class="ex-cell"></div>
+      <div class="ex-cell ex-filled"><div class="ex-avatar">LM</div>Messi</div>
+      <div class="ex-cell ex-filled"><div class="ex-avatar">JA</div>Julián</div>
+      <div class="ex-cell" style="color:#fbbf24;">🏆<br>UCL<br>WINNER</div>
+      <div class="ex-cell ex-filled"><div class="ex-avatar">CR</div>Cristiano</div>
+      <div class="ex-cell"></div>
+      <div class="ex-cell"></div>
+    `;
+
+    const DISENOS_CAMISETAS = {
+      "Real Madrid": { base: "#ffffff", sec: "#e2e8f0", trim: "#fbbf24", tipo: "lisa" },
+      "FC Barcelona": { base: "#004d98", sec: "#a50044", trim: "#ffed02", tipo: "rayas" },
+      "AC Milan": { base: "#111111", sec: "#dc2626", trim: "#ffffff", tipo: "rayas" },
+      "Flamengo": { base: "#111111", sec: "#dc2626", trim: "#dc2626", tipo: "aros" },
+      "Paris Saint-Germain": { base: "#0f254e", sec: "#dc2626", trim: "#ffffff", tipo: "banda_central" },
+      "Santos": { base: "#ffffff", sec: "#f8fafc", trim: "#111111", tipo: "lisa" },
+      "Al-Hilal": { base: "#0055a5", sec: "#38bdf8", trim: "#ffffff", tipo: "lisa" },
+      "Sporting CP": { base: "#008057", sec: "#ffffff", trim: "#008057", tipo: "aros" },
+      "Manchester United": { base: "#da291c", sec: "#b91c1c", trim: "#ffffff", tipo: "lisa" },
+      "Juventus": { base: "#ffffff", sec: "#111111", trim: "#ffffff", tipo: "rayas" },
+      "FC Porto": { base: "#ffffff", sec: "#00428c", trim: "#00428c", tipo: "rayas" },
+      "AS Monaco": { base: "#e51b23", sec: "#ffffff", trim: "#fbbf24", tipo: "mitad" },
+      "Bayern Munich": { base: "#dc052d", sec: "#b91c1c", trim: "#ffffff", tipo: "lisa" },
+      "River Plate": { base: "#ffffff", sec: "#dc2626", trim: "#dc2626", tipo: "diagonal" },
+      "Atlético de Madrid": { base: "#cb3524", sec: "#ffffff", trim: "#272e61", tipo: "rayas" },
+      "Ajax": { base: "#ffffff", sec: "#d2122e", trim: "#d2122e", tipo: "ancha_central" },
+      "Liverpool": { base: "#c8102e", sec: "#991b1b", trim: "#f6eb61", tipo: "lisa" },
+      "Inter de Milán": { base: "#0068a8", sec: "#111111", trim: "#ffffff", tipo: "rayas" },
+      "Benfica": { base: "#e8112d", sec: "#ffffff", trim: "#ffffff", tipo: "lisa" },
+      "Fiorentina": { base: "#482e92", sec: "#ffffff", trim: "#ffffff", tipo: "lisa" },
+      "Chelsea": { base: "#034694", sec: "#1d4ed8", trim: "#ffffff", tipo: "lisa" },
+      "Real Sociedad": { base: "#ffffff", sec: "#0067b1", trim: "#0067b1", tipo: "rayas" }
+    };
+
+    function crearSvgCamiseta(club) {
+      const cfg = DISENOS_CAMISETAS[club] || { base: "#10b981", sec: "#064e3b", trim: "#ffffff", tipo: "lisa" };
+      const uid = club.replace(/[^a-zA-Z0-9]/g, "") + Math.floor(Math.random() * 999);
+      let patron = "";
+      if (cfg.tipo === "rayas") patron = `<rect x="28" y="16" width="8" height="72" fill="${cfg.sec}"/><rect x="44" y="16" width="8" height="72" fill="${cfg.sec}"/><rect x="60" y="16" width="8" height="72" fill="${cfg.sec}"/>`;
+      else if (cfg.tipo === "aros") patron = `<rect x="24" y="28" width="48" height="9" fill="${cfg.sec}"/><rect x="24" y="46" width="48" height="9" fill="${cfg.sec}"/><rect x="24" y="64" width="48" height="9" fill="${cfg.sec}"/>`;
+      else if (cfg.tipo === "banda_central") patron = `<rect x="41" y="16" width="14" height="72" fill="${cfg.trim}"/><rect x="43.5" y="16" width="9" height="72" fill="${cfg.sec}"/>`;
+      else if (cfg.tipo === "ancha_central") patron = `<rect x="37" y="16" width="22" height="72" fill="${cfg.sec}"/>`;
+      else if (cfg.tipo === "diagonal") patron = `<polygon points="24,18 36,18 72,82 60,82" fill="${cfg.sec}"/>`;
+      else if (cfg.tipo === "mitad") patron = `<rect x="48" y="16" width="26" height="72" fill="${cfg.sec}"/>`;
+
+      const dCamiseta = "M 32 16 L 64 16 L 84 32 L 75 45 L 68 39 L 68 84 L 28 84 L 28 39 L 21 45 L 12 32 Z";
+      return `<svg viewBox="0 0 96 96" width="76" height="76"><defs><clipPath id="clip-${uid}"><path d="${dCamiseta}"/></clipPath></defs><path d="${dCamiseta}" fill="${cfg.base}"/><g clip-path="url(#clip-${uid})">${patron}</g><path d="${dCamiseta}" fill="none" stroke="#090d16" stroke-width="2.5" stroke-linejoin="round"/><path d="M 39 16 Q 48 25 57 16" fill="none" stroke="${cfg.trim}" stroke-width="3"/></svg>`;
+    }
+
+    document.getElementById("exJersey1").innerHTML = crearSvgCamiseta("AC Milan") + `<div style="font-size:0.62rem;font-weight:800;">AC MILAN</div>`;
+    document.getElementById("exJersey2").innerHTML = crearSvgCamiseta("FC Barcelona") + `<div style="font-size:0.62rem;font-weight:800;">BARCELONA</div>`;
+
+    let golesFavor = parseInt(localStorage.getItem("futhub_gf") || "0");
+    let golesContra = parseInt(localStorage.getItem("futhub_gc") || "0");
+    actualizarMarcadorVisual(false);
+    actualizarTarjetasHub();
+
+    function actualizarMarcadorVisual(animar) {
+      const el = document.getElementById("marcadorGlobal");
+      el.innerText = `${golesFavor} - ${golesContra}`;
+      if (animar) {
+        el.classList.add("goal-flash");
+        setTimeout(() => el.classList.remove("goal-flash"), 600);
+      }
+    }
+
+    function actualizarTarjetasHub() {
+      const stGrid = obtenerEstadoHoyGrid();
+      const cardG = document.getElementById("cardGrid"), badgeG = document.getElementById("badgeGrid"), stampG = document.getElementById("stampGrid");
+      cardG.classList.remove("completed-card"); stampG.innerHTML = "";
+      if (!stGrid) { badgeG.className = "preview-badge live"; badgeG.innerText = "Disponible"; }
+      else if (stGrid.juegoTerminado) {
+        cardG.classList.add("completed-card"); badgeG.className = "preview-badge finished";
+        badgeG.innerText = `${stGrid.aciertos}/9 · Cerrado hoy`;
+        stampG.innerHTML = stGrid.ganoPartida ? `<div class="result-stamp win">✓</div>` : `<div class="result-stamp loss">✕</div>`;
+      } else { badgeG.className = "preview-badge paused"; badgeG.innerText = `⏸ En pausa`; }
+
+      const stTray = obtenerEstadoHoyTray();
+      const cardT = document.getElementById("cardTray"), badgeT = document.getElementById("badgeTray"), stampT = document.getElementById("stampTray");
+      cardT.classList.remove("completed-card"); stampT.innerHTML = "";
+      if (!stTray) { badgeT.className = "preview-badge live"; badgeT.innerText = "Disponible"; }
+      else if (stTray.juegoTerminado) {
+        cardT.classList.add("completed-card"); badgeT.className = "preview-badge finished";
+        badgeT.innerText = stTray.ganoPartida ? `Acertado · Cerrado` : `Fallado · Cerrado`;
+        stampT.innerHTML = stTray.ganoPartida ? `<div class="result-stamp win">✓</div>` : `<div class="result-stamp loss">✕</div>`;
+      } else { badgeT.className = "preview-badge paused"; badgeT.innerText = `⏸ En pausa (${stTray.intentosRestantes} intentos)`; }
+
+      const stFact = obtenerEstadoHoyFactos();
+      const cardF = document.getElementById("cardFactos"), badgeF = document.getElementById("badgeFactos"), stampF = document.getElementById("stampFactos");
+      cardF.classList.remove("completed-card"); stampF.innerHTML = "";
+      if (!stFact) { badgeF.className = "preview-badge live"; badgeF.innerText = "Disponible"; }
+      else if (stFact.juegoTerminado) {
+        cardF.classList.add("completed-card"); badgeF.className = "preview-badge finished";
+        badgeF.innerText = `${stFact.aciertos}/5 · Cerrado hoy`;
+        stampF.innerHTML = stFact.ganoPartida ? `<div class="result-stamp win">✓</div>` : `<div class="result-stamp loss">✕</div>`;
+      } else { badgeF.className = "preview-badge paused"; badgeF.innerText = `⏸ Duelo ${stFact.rondaActual + 1}/5`; }
+
+      const stF11 = obtenerEstadoHoyF11();
+      const card11 = document.getElementById("cardF11"), badge11 = document.getElementById("badgeF11"), stamp11 = document.getElementById("stampF11");
+      card11.classList.remove("completed-card"); stamp11.innerHTML = "";
+      if (!stF11) { badge11.className = "preview-badge live"; badge11.innerText = "Disponible"; }
+      else if (stF11.juegoTerminado) {
+        card11.classList.add("completed-card"); badge11.className = "preview-badge finished";
+        badge11.innerText = `${stF11.aciertos}/11 · Cerrado hoy`;
+        stamp11.innerHTML = stF11.ganoPartida ? `<div class="result-stamp win">✓</div>` : `<div class="result-stamp loss">✕</div>`;
+      } else { badge11.className = "preview-badge paused"; badge11.innerText = `⏸ ${stF11.aciertos}/11 titulares`; }
+    }
+
+    function mostrarVista(id) {
+      ["vistaHub", "vistaSetupGrid", "vistaSetupTray", "vistaSetupFactos", "vistaSetupF11", "vistaJuegoGrid", "vistaJuegoTray", "vistaJuegoFactos", "vistaJuegoF11"].forEach(v => {
+        document.getElementById(v).style.display = "none";
+      });
+      const el = document.getElementById(id);
+      const esJuego = ["vistaJuegoGrid", "vistaJuegoTray", "vistaJuegoFactos", "vistaJuegoF11"].includes(id);
+      el.style.display = esJuego ? "flex" : "block";
+      document.getElementById("btnBack").style.visibility = id === "vistaHub" ? "hidden" : "visible";
+    }
+
+    function irAlHub() {
+      if (!juegoTerminado && document.getElementById("vistaJuegoGrid").style.display === "flex") { clearInterval(intervaloReloj); guardarEstadoGrid(); }
+      if (!trayTerminado && document.getElementById("vistaJuegoTray").style.display === "flex") { clearInterval(trayIntervalo); guardarEstadoTray(); }
+      if (!factosTerminado && document.getElementById("vistaJuegoFactos").style.display === "flex") { clearInterval(factosIntervalo); guardarEstadoFactos(); }
+      if (!f11Terminado && document.getElementById("vistaJuegoF11").style.display === "flex") { clearInterval(f11Intervalo); guardarEstadoF11(); }
+      actualizarTarjetasHub();
+      mostrarVista("vistaHub");
+    }
+
+    function formatearTiempo(seg) {
+      const m = String(Math.floor(seg / 60)).padStart(2, "0");
+      const s = String(seg % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    // ==========================================
+    // MINIJUEGO 1: FUTHUB GRID
+    // ==========================================
+    let dificultadSeleccionada = "canterano", tiempoSeleccionado = 0, dificultadActual = "canterano";
+    let usaTiempo = false, tiempoRestante = 0, intervaloReloj = null, aciertos = 0;
+    let juegoTerminado = false, ganoPartida = false, usados = [], celdasGuardadas = {}, sugerenciasActuales = [], seleccionPendiente = null;
+
+    function seleccionarDificultad(val, btn) { dificultadSeleccionada = val; document.querySelectorAll("#pillsDificultad .choice-pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+    function seleccionarTiempo(seg, btn) { tiempoSeleccionado = seg; document.querySelectorAll("#pillsTiempo .choice-pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+    function obtenerEstadoHoyGrid() { const raw = localStorage.getItem(CLAVE_GRID_HOY); return raw ? JSON.parse(raw) : null; }
+    function guardarEstadoGrid() { localStorage.setItem(CLAVE_GRID_HOY, JSON.stringify({ dificultad: dificultadActual, usaTiempo, tiempoRestante, aciertos, juegoTerminado, ganoPartida, usados, celdasGuardadas })); }
+    function abrirGridDesdeHub() { const st = obtenerEstadoHoyGrid(); if (st) cargarTablero(st.dificultad, st.usaTiempo, st.tiempoRestante, st); else mostrarVista("vistaSetupGrid"); }
+    function comenzarNuevoGrid() { const st = obtenerEstadoHoyGrid(); if (st) { cargarTablero(st.dificultad, st.usaTiempo, st.tiempoRestante, st); return; } cargarTablero(dificultadSeleccionada, tiempoSeleccionado > 0, tiempoSeleccionado, null); }
+    function renderEncabezado(item) {
+      if (item.tipo === "club") return `<img class="crest" src="${item.img}" alt="${item.valor}" title="${item.valor}">`;
+      if (item.tipo === "pais") return `<img class="flag" src="${item.img}" alt="${item.valor}" title="${item.valor}">`;
+      return `<div class="trophy-badge"><span class="trophy-icon">${item.icono || "🏆"}</span><span class="trophy-title">${item.texto}</span></div>`;
+    }
+    function setMensaje(texto, tipo = "") { const el = document.getElementById("statusBanner"); el.className = `status-banner ${tipo}`; el.innerText = texto; }
+    function iniciarCronometro() {
+      clearInterval(intervaloReloj);
+      const timerBox = document.getElementById("timerBox"), relojEl = document.getElementById("reloj");
+      timerBox.classList.remove("danger");
+      if (!usaTiempo) { relojEl.innerText = "∞ Libre"; return; }
+      timerBox.classList.toggle("danger", tiempoRestante <= 15);
+      relojEl.innerText = formatearTiempo(tiempoRestante);
+      intervaloReloj = setInterval(() => {
+        tiempoRestante--; relojEl.innerText = formatearTiempo(tiempoRestante); guardarEstadoGrid();
+        if (tiempoRestante <= 15) timerBox.classList.add("danger");
+        if (tiempoRestante <= 0) { clearInterval(intervaloReloj); rendirse(); }
+      }, 1000);
+    }
+    function cargarTablero(dificultad, conReloj, segundosIniciales, estadoPrevio) {
+      dificultadActual = dificultad; usaTiempo = conReloj;
+      limpiarSeleccionPendiente(); setMensaje("");
+      document.getElementById("buscador").value = ""; document.getElementById("sugerencias").style.display = "none";
+
+      const tableroData = apiObtenerTableroGrid(dificultadActual);
+
+      if (estadoPrevio) {
+        tiempoRestante = estadoPrevio.tiempoRestante; aciertos = estadoPrevio.aciertos;
+        juegoTerminado = estadoPrevio.juegoTerminado; ganoPartida = estadoPrevio.ganoPartida;
+        usados = estadoPrevio.usados || []; celdasGuardadas = estadoPrevio.celdasGuardadas || {};
+      } else {
+        tiempoRestante = segundosIniciales; aciertos = 0; juegoTerminado = false; ganoPartida = false; usados = []; celdasGuardadas = {};
+      }
+
+      document.getElementById("aciertos").innerText = aciertos;
+      const grid = document.getElementById("tablero");
+      grid.innerHTML = `<div class="header-cell corner"></div>`;
+      tableroData.columnas.forEach(c => { grid.innerHTML += `<div class="header-cell">${renderEncabezado(c)}</div>`; });
+
+      tableroData.filas.forEach((f, idxFila) => {
+        grid.innerHTML += `<div class="header-cell">${renderEncabezado(f)}</div>`;
+        tableroData.columnas.forEach((c, idxCol) => {
+          const key = `${idxFila}-${idxCol}`;
+          const div = document.createElement("div");
+          div.className = "cell"; div.id = `cell-${key}`;
+          if (celdasGuardadas[key]) {
+            const info = celdasGuardadas[key];
+            div.classList.add(info.tipo === "solved" ? "solved" : "revealed");
+            renderJugadorEnCelda(div, info.nombre, info.foto);
+          }
+          grid.appendChild(div);
+        });
+      });
+
+      mostrarVista("vistaJuegoGrid");
+      if (juegoTerminado) {
+        document.getElementById("reloj").innerText = usaTiempo ? formatearTiempo(tiempoRestante) : "∞ Libre";
+        document.getElementById("btnGiveUp").style.display = "none";
+        document.getElementById("searchDock").style.display = "none";
+        document.getElementById("btnShare").style.display = "block";
+      } else {
+        document.getElementById("btnGiveUp").style.display = "inline-block";
+        document.getElementById("searchDock").style.display = "block";
+        document.getElementById("btnShare").style.display = "none";
+        guardarEstadoGrid(); iniciarCronometro(); document.getElementById("buscador").focus();
+      }
+    }
+    function renderJugadorEnCelda(celdaEl, nombre, foto) {
+      const iniciales = nombre.split(" ").map(p => p[0]).slice(0, 2).join("");
+      const fotoUrl = foto || obtenerUrlFoto(nombre);
+      if (!fotoUrl) {
+        celdaEl.innerHTML = `<div class="player-initials">${iniciales}</div><span>${nombre}</span>`;
+        return;
+      }
+      celdaEl.innerHTML = `<img class="player-avatar" src="${fotoUrl}" alt="" onerror="this.outerHTML='<div class=\\'player-initials\\'>${iniciales}</div>'"><span>${nombre}</span>`;
+    }
+    function buscar(texto) {
+      limpiarSeleccionPendiente();
+      const cont = document.getElementById("sugerencias");
+      if (texto.trim().length < 2) { sugerenciasActuales = []; cont.style.display = "none"; return; }
+      const lista = apiBuscarJugadores(texto);
+      sugerenciasActuales = lista.filter(j => !usados.includes(j.id));
+      cont.innerHTML = "";
+      if (sugerenciasActuales.length === 0) { cont.style.display = "none"; return; }
+      sugerenciasActuales.forEach((j, idx) => {
+        const div = document.createElement("div");
+        div.className = "suggestion-item" + (idx === 0 ? " active-match" : "");
+        div.innerHTML = `<span>${j.nombre}</span>` + (idx === 0 ? `<span class="enter-hint">Enter ↵</span>` : "");
+        div.onclick = () => evaluarJugador(j.id, j.nombre);
+        cont.appendChild(div);
+      });
+      cont.style.display = "block";
+    }
+    function manejarTecla(e) { if (e.key === "Enter" && sugerenciasActuales.length > 0) { e.preventDefault(); evaluarJugador(sugerenciasActuales[0].id, sugerenciasActuales[0].nombre); } }
+    function limpiarSeleccionPendiente() {
+      seleccionPendiente = null;
+      document.querySelectorAll(".selectable-target").forEach(el => { el.classList.remove("selectable-target"); el.onclick = null; if (!el.classList.contains("solved")) el.innerText = ""; });
+    }
+    function evaluarJugador(jugadorId, nombreSugerido) {
+      if (juegoTerminado) return;
+      const input = document.getElementById("buscador");
+      input.value = nombreSugerido; document.getElementById("sugerencias").style.display = "none";
+      const data = apiEvaluarJugadorGrid(dificultadActual, jugadorId, usados);
+      const disponibles = (data.celdas || []).filter(c => !celdasGuardadas[`${c.fila}-${c.col}`]);
+      if (disponibles.length === 0) {
+        input.classList.remove("input-error"); void input.offsetWidth; input.classList.add("input-error");
+        setMensaje(`❌ ${data.nombre} no encaja en ninguna casilla libre.`, "err");
+        input.select(); return;
+      }
+      if (disponibles.length === 1) { colocarJugadorEnCeldas(jugadorId, data.nombre, data.foto, [disponibles[0]], `✅ ¡${data.nombre} validado!`); return; }
+      const criticas = disponibles.filter(c => c.otros_disponibles === 0);
+      if (criticas.length >= 2) { colocarJugadorEnCeldas(jugadorId, data.nombre, data.foto, criticas, `⚡ ¡${data.nombre} rellenó ${criticas.length} casillas donde era la única opción!`); return; }
+      if (criticas.length === 1) { colocarJugadorEnCeldas(jugadorId, data.nombre, data.foto, [criticas[0]], `✅ ${data.nombre} ubicado en la única casilla sin otro reemplazo.`); return; }
+
+      seleccionPendiente = { jugadorId, nombre: data.nombre, foto: data.foto };
+      setMensaje(`👆 ${data.nombre} sirve en ${disponibles.length} casillas. Haz clic donde ponerlo:`, "info");
+      disponibles.forEach(c => {
+        const celdaEl = document.getElementById(`cell-${c.fila}-${c.col}`);
+        celdaEl.classList.add("selectable-target"); celdaEl.innerText = "Poner aquí";
+        celdaEl.onclick = () => colocarJugadorEnCeldas(jugadorId, data.nombre, data.foto, [c], `✅ ¡${data.nombre} validado!`);
+      });
+    }
+    function colocarJugadorEnCeldas(jugadorId, nombre, foto, listaCeldas, mensajeExito) {
+      limpiarSeleccionPendiente();
+      if (!usados.includes(jugadorId)) usados.push(jugadorId);
+      listaCeldas.forEach(c => {
+        const key = `${c.fila}-${c.col}`;
+        if (!celdasGuardadas[key]) {
+          aciertos++; celdasGuardadas[key] = { nombre, foto, tipo: "solved" };
+          const celdaEl = document.getElementById(`cell-${key}`);
+          celdaEl.classList.add("solved"); renderJugadorEnCelda(celdaEl, nombre, foto);
+        }
+      });
+      document.getElementById("aciertos").innerText = aciertos;
+      document.getElementById("buscador").value = ""; sugerenciasActuales = [];
+      setMensaje(mensajeExito, "ok"); guardarEstadoGrid();
+      if (aciertos === 9) finalizarPartida(true); else document.getElementById("buscador").focus();
+    }
+    function rendirse() {
+      if (juegoTerminado) return;
+      clearInterval(intervaloReloj); limpiarSeleccionPendiente();
+      const soluciones = apiObtenerSolucionesGrid(dificultadActual, usados);
+      for (let f = 0; f < 3; f++) {
+        for (let c = 0; c < 3; c++) {
+          const key = `${f}-${c}`;
+          if (!celdasGuardadas[key]) {
+            const sol = soluciones[key];
+            celdasGuardadas[key] = { nombre: sol.nombre, foto: sol.foto, tipo: "revealed" };
+            const celdaEl = document.getElementById(`cell-${key}`);
+            celdaEl.classList.add("revealed"); renderJugadorEnCelda(celdaEl, sol.nombre, sol.foto);
+          }
+        }
+      }
+      finalizarPartida(false);
+    }
+    function finalizarPartida(gano) {
+      juegoTerminado = true; ganoPartida = gano; clearInterval(intervaloReloj);
+      document.getElementById("btnGiveUp").style.display = "none";
+      document.getElementById("searchDock").style.display = "none";
+      document.getElementById("btnShare").style.display = "block";
+      if (gano) { golesFavor++; localStorage.setItem("futhub_gf", golesFavor); }
+      else { golesContra++; localStorage.setItem("futhub_gc", golesContra); }
+      actualizarMarcadorVisual(true); guardarEstadoGrid(); actualizarTarjetasHub();
+    }
+    function compartir() {
+      let filas = [];
+      for (let f = 0; f < 3; f++) {
+        let linea = "";
+        for (let c = 0; c < 3; c++) { const info = celdasGuardadas[`${f}-${c}`]; linea += info && info.tipo === "solved" ? "🟩" : "⬛"; }
+        filas.push(linea);
+      }
+      const texto = `⚽ FutHub Grid [${dificultadActual.toUpperCase()}] (${aciertos}/9) | Marcador ${golesFavor}-${golesContra}\n${filas.join("\n")}\nJuega en: ${window.location.href}`;
+      navigator.clipboard.writeText(texto);
+      alert("¡Resultado copiado!\n\n" + texto);
+    }
+
+    // ==========================================
+    // MINIJUEGO 2: TRAYECTORIA
+    // ==========================================
+    let trayDifSel = "canterano", trayTiempoSel = 0, trayDifActual = "canterano", trayUsaTiempo = false;
+    let trayTiempoRestante = 0, trayIntervalo = null, trayReto = null, trayRevelados = 1, trayIntentos = 4;
+    let trayFallos = [], trayTerminado = false, trayGano = false, traySugerencias = [];
+
+    function selDifTray(val, btn) { trayDifSel = val; document.querySelectorAll("#pillsDifTray .choice-pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+    function selTiempoTray(seg, btn) { trayTiempoSel = seg; document.querySelectorAll("#pillsTiempoTray .choice-pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+    function obtenerEstadoHoyTray() { const raw = localStorage.getItem(CLAVE_TRAY_HOY); return raw ? JSON.parse(raw) : null; }
+    function guardarEstadoTray() { localStorage.setItem(CLAVE_TRAY_HOY, JSON.stringify({ dificultad: trayDifActual, usaTiempo: trayUsaTiempo, tiempoRestante: trayTiempoRestante, revelados: trayRevelados, intentosRestantes: trayIntentos, fallos: trayFallos, juegoTerminado: trayTerminado, ganoPartida: trayGano })); }
+    function abrirTrayectoriaDesdeHub() { const st = obtenerEstadoHoyTray(); if (st) cargarTrayectoria(st.dificultad, st.usaTiempo, st.tiempoRestante, st); else mostrarVista("vistaSetupTray"); }
+    function comenzarNuevaTrayectoria() { const st = obtenerEstadoHoyTray(); if (st) { cargarTrayectoria(st.dificultad, st.usaTiempo, st.tiempoRestante, st); return; } cargarTrayectoria(trayDifSel, trayTiempoSel > 0, trayTiempoSel, null); }
+    function iniciarCronometroTray() {
+      clearInterval(trayIntervalo);
+      const timerBox = document.getElementById("timerBoxTray"), relojEl = document.getElementById("relojTray");
+      timerBox.classList.remove("danger");
+      if (!trayUsaTiempo) { relojEl.innerText = "∞ Libre"; return; }
+      timerBox.classList.toggle("danger", trayTiempoRestante <= 10);
+      relojEl.innerText = formatearTiempo(trayTiempoRestante);
+      trayIntervalo = setInterval(() => {
+        trayTiempoRestante--; relojEl.innerText = formatearTiempo(trayTiempoRestante); guardarEstadoTray();
+        if (trayTiempoRestante <= 10) timerBox.classList.add("danger");
+        if (trayTiempoRestante <= 0) { clearInterval(trayIntervalo); rendirseTrayectoria(); }
+      }, 1000);
+    }
+    function setMensajeTray(texto, tipo = "") { const el = document.getElementById("statusBannerTray"); el.className = `status-banner ${tipo}`; el.innerText = texto; }
+    function renderizarTableroTrayectoria() {
+      document.getElementById("intentosTray").innerText = trayIntentos;
+      document.getElementById("trayQuestion").innerText = `Jugué en ${trayRevelados === 1 ? "este club" : `estos ${trayRevelados} clubes`}. ¿Quién soy?`;
+      for (let i = 0; i < 4; i++) {
+        const slot = document.getElementById(`slot-${i}`), line = document.getElementById(`line-${i}`), caption = document.getElementById(`club-name-${i}`);
+        if (i < trayRevelados) { slot.classList.add("flipped"); line.classList.add("lit"); caption.innerText = trayReto.clubes[i]; }
+        else { slot.classList.remove("flipped"); line.classList.remove("lit"); caption.innerText = "???"; }
+      }
+      document.getElementById("historialTray").innerHTML = trayFallos.map(f => `<span class="guess-chip">✕ ${f.nombre}</span>`).join("");
+      const center = document.getElementById("mysteryCenter");
+      center.classList.remove("solved-center", "failed-center");
+      if (trayTerminado) {
+        center.classList.add(trayGano ? "solved-center" : "failed-center");
+        const iniciales = trayReto.nombre.split(" ").map(p => p[0]).slice(0, 2).join("");
+        const fotoUrl = trayReto.foto || obtenerUrlFoto(trayReto.nombre);
+        if (!fotoUrl) { center.innerHTML = `<div class="mystery-fallback-initials">${iniciales}</div><div class="mystery-name-tag">${trayReto.nombre}</div>`; }
+        else { center.innerHTML = `<img src="${fotoUrl}" alt="" onerror="this.outerHTML='<div class=\\'mystery-fallback-initials\\'>${iniciales}</div>'"><div class="mystery-name-tag">${trayReto.nombre}</div>`; }
+      } else {
+        center.innerHTML = `<svg viewBox="0 0 100 110" width="90" height="100"><circle cx="50" cy="36" r="21" fill="#cbd5e1"/><path d="M16 104 C16 74, 84 74, 84 104 Z" fill="#cbd5e1"/><text x="50" y="45" font-size="28" font-weight="900" fill="#1e293b" text-anchor="middle">?</text></svg>`;
+      }
+    }
+    function cargarTrayectoria(dificultad, conReloj, segundosIniciales, estadoPrevio) {
+      trayDifActual = dificultad; trayUsaTiempo = conReloj; setMensajeTray("");
+      document.getElementById("buscadorTray").value = ""; document.getElementById("sugerenciasTray").style.display = "none";
+      trayReto = apiObtenerRetoTrayectoria(trayDifActual);
+      for (let i = 0; i < 4; i++) document.getElementById(`jersey-art-${i}`).innerHTML = crearSvgCamiseta(trayReto.clubes[i]);
+      if (estadoPrevio) {
+        trayTiempoRestante = estadoPrevio.tiempoRestante; trayRevelados = estadoPrevio.revelados;
+        trayIntentos = Math.min(estadoPrevio.intentosRestantes, 4); trayFallos = estadoPrevio.fallos || [];
+        trayTerminado = estadoPrevio.juegoTerminado; trayGano = estadoPrevio.ganoPartida;
+      } else {
+        trayTiempoRestante = segundosIniciales; trayRevelados = 1; trayIntentos = 4; trayFallos = []; trayTerminado = false; trayGano = false;
+      }
+      mostrarVista("vistaJuegoTray");
+      setTimeout(() => renderizarTableroTrayectoria(), 60);
+      if (trayTerminado) {
+        document.getElementById("relojTray").innerText = trayUsaTiempo ? formatearTiempo(trayTiempoRestante) : "∞ Libre";
+        document.getElementById("btnGiveUpTray").style.display = "none";
+        document.getElementById("searchDockTray").style.display = "none";
+        document.getElementById("btnShareTray").style.display = "block";
+      } else {
+        document.getElementById("btnGiveUpTray").style.display = "inline-block";
+        document.getElementById("searchDockTray").style.display = "block";
+        document.getElementById("btnShareTray").style.display = "none";
+        guardarEstadoTray(); iniciarCronometroTray(); document.getElementById("buscadorTray").focus();
+      }
+    }
+    function buscarTray(texto) {
+      const cont = document.getElementById("sugerenciasTray");
+      if (texto.trim().length < 2) { traySugerencias = []; cont.style.display = "none"; return; }
+      const lista = apiBuscarJugadores(texto);
+      const idsFallados = trayFallos.map(f => f.id);
+      traySugerencias = lista.filter(j => !idsFallados.includes(j.id));
+      cont.innerHTML = "";
+      if (traySugerencias.length === 0) { cont.style.display = "none"; return; }
+      traySugerencias.forEach((j, idx) => {
+        const div = document.createElement("div");
+        div.className = "suggestion-item" + (idx === 0 ? " active-match" : "");
+        div.innerHTML = `<span>${j.nombre}</span>` + (idx === 0 ? `<span class="enter-hint">Enter ↵</span>` : "");
+        div.onclick = () => intentarAdivinarTray(j.id, j.nombre);
+        cont.appendChild(div);
+      });
+      cont.style.display = "block";
+    }
+    function manejarTeclaTray(e) { if (e.key === "Enter" && traySugerencias.length > 0) { e.preventDefault(); intentarAdivinarTray(traySugerencias[0].id, traySugerencias[0].nombre); } }
+    function saltarPistaTray() {
+      if (trayTerminado) return;
+      trayIntentos--;
+      if (trayIntentos <= 0) { rendirseTrayectoria(); return; }
+      if (trayRevelados < 4) { trayRevelados++; setMensajeTray(`👕 ¡Nueva camiseta descubierta! (${trayRevelados}/4)`, "info"); }
+      renderizarTableroTrayectoria(); guardarEstadoTray(); document.getElementById("buscadorTray").focus();
+    }
+    function intentarAdivinarTray(jugadorId, nombreSugerido) {
+      if (trayTerminado) return;
+      const input = document.getElementById("buscadorTray");
+      input.value = nombreSugerido; document.getElementById("sugerenciasTray").style.display = "none";
+      if (jugadorId === trayReto.jugador_id) { trayRevelados = 4; setMensajeTray(`🎉 ¡Correcto! Era ${trayReto.nombre}.`, "ok"); finalizarTrayectoria(true); return; }
+      trayIntentos--; trayFallos.push({ id: jugadorId, nombre: nombreSugerido });
+      input.classList.remove("input-error"); void input.offsetWidth; input.classList.add("input-error");
+      input.value = ""; traySugerencias = [];
+      if (trayIntentos <= 0) { rendirseTrayectoria(); return; }
+      if (trayRevelados < 4) { trayRevelados++; setMensajeTray(`❌ No es ${nombreSugerido}. Se voltea la camiseta #${trayRevelados}.`, "err"); }
+      renderizarTableroTrayectoria(); guardarEstadoTray(); input.focus();
+    }
+    function rendirseTrayectoria() { if (trayTerminado) return; trayRevelados = 4; setMensajeTray(`🏳️ Fin del reto. El futbolista era ${trayReto.nombre}.`, "err"); finalizarTrayectoria(false); }
+    function finalizarTrayectoria(gano) {
+      trayTerminado = true; trayGano = gano; clearInterval(trayIntervalo); renderizarTableroTrayectoria();
+      document.getElementById("btnGiveUpTray").style.display = "none";
+      document.getElementById("searchDockTray").style.display = "none";
+      document.getElementById("btnShareTray").style.display = "block";
+      if (gano) { golesFavor++; localStorage.setItem("futhub_gf", golesFavor); } else { golesContra++; localStorage.setItem("futhub_gc", golesContra); }
+      actualizarMarcadorVisual(true); guardarEstadoTray(); actualizarTarjetasHub();
+    }
+    function compartirTray() {
+      const intentosUsados = 4 - trayIntentos + (trayGano ? 1 : 0);
+      const estadoTxt = trayGano ? `Adivinado en ${intentosUsados}/4 intentos` : "No adivinado (X/4)";
+      const texto = `🛤️ FutHub Trayectoria [${trayDifActual.toUpperCase()}] — ${estadoTxt} | Marcador ${golesFavor}-${golesContra}\nJuega en: ${window.location.href}`;
+      navigator.clipboard.writeText(texto);
+      alert("¡Resultado copiado!\n\n" + texto);
+    }
+
+    // ==========================================
+    // MINIJUEGO 3: FÚTFACTOS
+    // ==========================================
+    let factosTiempoSel = 0, factosUsaTiempo = false, factosTiempoRestante = 0, factosIntervalo = null;
+    let factosDuelos = [], factosRonda = 0, factosAciertos = 0, factosEscudoUsado = false;
+    let factosHistorial = [], factosTerminado = false, factosGano = false, factosBloqueadoClick = false;
+
+    function selTiempoFactos(seg, btn) { factosTiempoSel = seg; document.querySelectorAll("#pillsTiempoFactos .choice-pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+    function obtenerEstadoHoyFactos() { const raw = localStorage.getItem(CLAVE_FACTOS_HOY); return raw ? JSON.parse(raw) : null; }
+    function guardarEstadoFactos() { localStorage.setItem(CLAVE_FACTOS_HOY, JSON.stringify({ usaTiempo: factosUsaTiempo, tiempoRestante: factosTiempoRestante, rondaActual: factosRonda, aciertos: factosAciertos, escudoUsado: factosEscudoUsado, historial: factosHistorial, juegoTerminado: factosTerminado, ganoPartida: factosGano })); }
+    function abrirFactosDesdeHub() { const st = obtenerEstadoHoyFactos(); if (st) cargarFactos(st.usaTiempo, st.tiempoRestante, st); else mostrarVista("vistaSetupFactos"); }
+    function comenzarNuevoFactos() { const st = obtenerEstadoHoyFactos(); if (st) { cargarFactos(st.usaTiempo, st.tiempoRestante, st); return; } cargarFactos(factosTiempoSel > 0, factosTiempoSel, null); }
+    function iniciarCronometroFactos() {
+      clearInterval(factosIntervalo);
+      const timerBox = document.getElementById("timerBoxFactos"), relojEl = document.getElementById("relojFactos");
+      timerBox.classList.remove("danger");
+      if (!factosUsaTiempo) { relojEl.innerText = "∞ Libre"; return; }
+      timerBox.classList.toggle("danger", factosTiempoRestante <= 10);
+      relojEl.innerText = formatearTiempo(factosTiempoRestante);
+      factosIntervalo = setInterval(() => {
+        factosTiempoRestante--; relojEl.innerText = formatearTiempo(factosTiempoRestante); guardarEstadoFactos();
+        if (factosTiempoRestante <= 10) timerBox.classList.add("danger");
+        if (factosTiempoRestante <= 0) { clearInterval(factosIntervalo); setMensajeFactos("⏱ ¡Se acabó el tiempo!", "err"); finalizarFactos(false); }
+      }, 1000);
+    }
+    function setMensajeFactos(texto, tipo = "") { const el = document.getElementById("statusBannerFactos"); el.className = `status-banner ${tipo}`; el.innerText = texto; }
+    function renderAvatarFacto(contenedorEl, nombre, foto) {
+      const iniciales = nombre.split(" ").map(p => p[0]).slice(0, 2).join("");
+      const fotoUrl = foto || obtenerUrlFoto(nombre);
+      if (!fotoUrl) { contenedorEl.innerHTML = `<div class="facto-initials">${iniciales}</div>`; return; }
+      contenedorEl.innerHTML = `<img src="${fotoUrl}" alt="" onerror="this.outerHTML='<div class=\\'facto-initials\\'>${iniciales}</div>'">`;
+    }
+    function actualizarIndicadoresRonda() {
+      document.getElementById("dueloNumFactos").innerText = Math.min(factosRonda + 1, 5);
+      const shieldEl = document.getElementById("varShieldPill");
+      if (factosEscudoUsado) { shieldEl.classList.add("spent"); shieldEl.innerText = "🛡️ VAR usado"; }
+      else { shieldEl.classList.remove("spent"); shieldEl.innerText = "🛡️ Escudo VAR"; }
+      for (let i = 0; i < 5; i++) {
+        const dot = document.getElementById(`rdot-${i}`); dot.className = "r-dot";
+        if (factosHistorial[i] === "won") dot.classList.add("won");
+        else if (factosHistorial[i] === "lost") dot.classList.add("lost");
+        else if (factosHistorial[i] === "fatal") dot.classList.add("fatal");
+        else if (i === factosRonda && !factosTerminado) dot.classList.add("active");
+      }
+    }
+    function renderizarDueloActual() {
+      actualizarIndicadoresRonda();
+      const idx = Math.min(factosRonda, 4), duelo = factosDuelos[idx], vs = document.getElementById("vsBadge");
+      vs.className = "vs-badge"; vs.innerText = "VS";
+      document.getElementById("factoCardIzq").className = "facto-card";
+      document.getElementById("factoCardDer").className = "facto-card";
+      renderAvatarFacto(document.getElementById("factoImgIzq"), duelo.izq.nombre, duelo.izq.foto);
+      document.getElementById("factoNameIzq").innerText = duelo.izq.nombre;
+      document.getElementById("factoCatIzq").innerText = duelo.categoria;
+      document.getElementById("factoValIzq").innerText = duelo.izq.valor;
+      renderAvatarFacto(document.getElementById("factoImgDer"), duelo.der.nombre, duelo.der.foto);
+      document.getElementById("factoNameDer").innerText = duelo.der.nombre;
+      document.getElementById("factoCatDer").innerText = duelo.categoria;
+      const btnsBox = document.getElementById("factoBtnsBox"), valDerEl = document.getElementById("factoValDer"), subDerEl = document.getElementById("factoSubDer");
+      if (factosTerminado) {
+        btnsBox.style.display = "none"; valDerEl.style.display = "block";
+        valDerEl.className = `facto-stat-num ${factosGano ? "revealed-ok" : "revealed-err"}`;
+        valDerEl.innerText = duelo.der.valor;
+        subDerEl.innerText = factosGano ? `¡Reto superado (${factosAciertos}/5)!` : "Reto finalizado";
+      } else {
+        btnsBox.style.display = "flex";
+        document.getElementById("btnHigher").disabled = false; document.getElementById("btnLower").disabled = false;
+        valDerEl.style.display = "none"; valDerEl.className = "facto-stat-num";
+        subDerEl.innerText = `¿Tiene más o menos que ${duelo.izq.nombre}?`;
+      }
+    }
+    function cargarFactos(conReloj, segundosIniciales, estadoPrevio) {
+      factosUsaTiempo = conReloj; factosBloqueadoClick = false; setMensajeFactos("");
+      factosDuelos = apiObtenerDuelosFactos();
+      if (estadoPrevio) {
+        factosTiempoRestante = estadoPrevio.tiempoRestante; factosRonda = estadoPrevio.rondaActual;
+        factosAciertos = estadoPrevio.aciertos; factosEscudoUsado = !!estadoPrevio.escudoUsado;
+        factosHistorial = estadoPrevio.historial || []; factosTerminado = estadoPrevio.juegoTerminado; factosGano = estadoPrevio.ganoPartida;
+      } else {
+        factosTiempoRestante = segundosIniciales; factosRonda = 0; factosAciertos = 0;
+        factosEscudoUsado = false; factosHistorial = []; factosTerminado = false; factosGano = false;
+      }
+      mostrarVista("vistaJuegoFactos"); renderizarDueloActual();
+      if (factosTerminado) {
+        document.getElementById("relojFactos").innerText = factosUsaTiempo ? formatearTiempo(factosTiempoRestante) : "∞ Libre";
+        document.getElementById("btnShareFactos").style.display = "block";
+      } else {
+        document.getElementById("btnShareFactos").style.display = "none";
+        guardarEstadoFactos(); iniciarCronometroFactos();
+      }
+    }
+    function animarConteo(el, objetivo, duracionMs = 500) {
+      const inicio = performance.now();
+      function step(ahora) {
+        const t = Math.min((ahora - inicio) / duracionMs, 1);
+        el.innerText = Math.floor(t * objetivo);
+        if (t < 1) requestAnimationFrame(step); else el.innerText = objetivo;
+      }
+      requestAnimationFrame(step);
+    }
+    function responderFacto(eleccion) {
+      if (factosTerminado || factosBloqueadoClick) return;
+      factosBloqueadoClick = true;
+      const duelo = factosDuelos[factosRonda], vIzq = duelo.izq.valor, vDer = duelo.der.valor;
+      const correcto = (eleccion === "higher" && vDer >= vIzq) || (eleccion === "lower" && vDer <= vIzq);
+      document.getElementById("factoBtnsBox").style.display = "none";
+      const valDerEl = document.getElementById("factoValDer"); valDerEl.style.display = "block";
+      animarConteo(valDerEl, vDer, 500);
+      setTimeout(() => {
+        const vs = document.getElementById("vsBadge");
+        if (correcto) {
+          factosAciertos++; factosHistorial.push("won");
+          vs.className = "vs-badge vs-ok"; vs.innerText = "✓"; valDerEl.classList.add("revealed-ok");
+          document.getElementById("factoCardDer").classList.add("win-border");
+          setMensajeFactos(`✅ ¡Correcto! ${duelo.der.nombre} tiene ${vDer}.`, "ok");
+          if (factosRonda === 4) { actualizarIndicadoresRonda(); finalizarFactos(true); }
+          else { factosRonda++; guardarEstadoFactos(); setTimeout(() => { setMensajeFactos(""); factosBloqueadoClick = false; renderizarDueloActual(); }, 1150); }
+        } else if (!factosEscudoUsado) {
+          factosEscudoUsado = true; factosHistorial.push("lost");
+          vs.className = "vs-badge vs-var"; vs.innerText = "VAR"; valDerEl.classList.add("revealed-err");
+          document.getElementById("factoCardDer").classList.add("var-border");
+          setMensajeFactos(`🛡️ ¡Te salvó el Escudo VAR! ${duelo.der.nombre} tiene ${vDer}. Ya no tienes margen de error.`, "info");
+          if (factosRonda === 4) { actualizarIndicadoresRonda(); finalizarFactos(true); }
+          else { factosRonda++; guardarEstadoFactos(); setTimeout(() => { setMensajeFactos(""); factosBloqueadoClick = false; renderizarDueloActual(); }, 1500); }
+        } else {
+          factosHistorial.push("fatal");
+          vs.className = "vs-badge vs-err"; vs.innerText = "✕"; valDerEl.classList.add("revealed-err");
+          document.getElementById("factoCardDer").classList.add("loss-border");
+          setMensajeFactos(`❌ Segundo fallo: ${duelo.der.nombre} tiene ${vDer} (${duelo.categoria}).`, "err");
+          actualizarIndicadoresRonda(); finalizarFactos(false);
+        }
+      }, 550);
+    }
+    function finalizarFactos(gano) {
+      factosTerminado = true; factosGano = gano; clearInterval(factosIntervalo);
+      document.getElementById("btnShareFactos").style.display = "block";
+      if (gano) {
+        golesFavor++; localStorage.setItem("futhub_gf", golesFavor);
+        const sello = factosAciertos === 5 ? "5/5 PERFECTO" : "4/5 CON ESCUDO VAR";
+        setMensajeFactos(`🏆 ¡Reto superado (${sello})! Sumas 1 gol al marcador.`, "ok");
+      } else { golesContra++; localStorage.setItem("futhub_gc", golesContra); }
+      actualizarMarcadorVisual(true); guardarEstadoFactos(); actualizarTarjetasHub();
+    }
+    function compartirFactos() {
+      const cuadritos = [0, 1, 2, 3, 4].map(i => factosHistorial[i] === "won" ? "🟩" : factosHistorial[i] === "lost" ? "🟨" : factosHistorial[i] === "fatal" ? "🟥" : "⬛").join("");
+      const texto = `⚡ FutHub FútFactos (${factosAciertos}/5) | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
+      navigator.clipboard.writeText(texto);
+      alert("¡Resultado copiado!\n\n" + texto);
+    }
+
+    // ==========================================
+    // MINIJUEGO 4: FUTHUB11
+    // ==========================================
+    let f11TiempoSel = 0, f11UsaTiempo = false, f11TiempoRestante = 0, f11Intervalo = null;
+    let f11Formacion = null, f11PaisTurno = { pais: "Países Bajos", bandera: "https://flagcdn.com/w80/nl.png" };
+    let f11SaltosRestantes = 3, f11Aciertos = 0, f11Terminado = false, f11Gano = false;
+    let f11Usados = [], f11SlotsGuardados = {}, f11Sugerencias = [], f11TargetsPendientes = [], f11JugadorPendiente = null;
+
+    function selTiempoF11(seg, btn) { f11TiempoSel = seg; document.querySelectorAll("#pillsTiempoF11 .choice-pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+    function obtenerEstadoHoyF11() { const raw = localStorage.getItem(CLAVE_F11_HOY); return raw ? JSON.parse(raw) : null; }
+    function guardarEstadoF11() { localStorage.setItem(CLAVE_F11_HOY, JSON.stringify({ usaTiempo: f11UsaTiempo, tiempoRestante: f11TiempoRestante, paisTurno: f11PaisTurno, saltosRestantes: f11SaltosRestantes, aciertos: f11Aciertos, juegoTerminado: f11Terminado, ganoPartida: f11Gano, usados: f11Usados, slotsGuardados: f11SlotsGuardados })); }
+    function abrirF11DesdeHub() { const st = obtenerEstadoHoyF11(); if (st) cargarF11(st.usaTiempo, st.tiempoRestante, st); else mostrarVista("vistaSetupF11"); }
+    function comenzarNuevoF11() { const st = obtenerEstadoHoyF11(); if (st) { cargarF11(st.usaTiempo, st.tiempoRestante, st); return; } cargarF11(f11TiempoSel > 0, f11TiempoSel, null); }
+    function iniciarCronometroF11() {
+      clearInterval(f11Intervalo);
+      const timerBox = document.getElementById("timerBoxF11"), relojEl = document.getElementById("relojF11");
+      timerBox.classList.remove("danger");
+      if (!f11UsaTiempo) { relojEl.innerText = "∞ Libre"; return; }
+      timerBox.classList.toggle("danger", f11TiempoRestante <= 15);
+      relojEl.innerText = formatearTiempo(f11TiempoRestante);
+      f11Intervalo = setInterval(() => {
+        f11TiempoRestante--; relojEl.innerText = formatearTiempo(f11TiempoRestante); guardarEstadoF11();
+        if (f11TiempoRestante <= 15) timerBox.classList.add("danger");
+        if (f11TiempoRestante <= 0) { clearInterval(f11Intervalo); rendirseF11(); }
+      }, 1000);
+    }
+    function setMensajeF11(texto, tipo = "") { const el = document.getElementById("statusBannerF11"); el.className = `status-banner ${tipo}`; el.innerText = texto; }
+    function actualizarHudPaisF11() {
+      document.getElementById("f11PaisBandera").src = f11PaisTurno.bandera;
+      document.getElementById("f11PaisNombre").innerText = f11PaisTurno.pais;
+      const btnSkip = document.getElementById("btnSkipF11");
+      btnSkip.innerText = `⏭️ Saltar (${f11SaltosRestantes})`;
+      btnSkip.disabled = f11SaltosRestantes <= 0 || f11Terminado;
+      document.getElementById("buscadorF11").placeholder = `Jugador de ${f11PaisTurno.pais}...`;
+    }
+    function pedirNuevoPaisF11(evitarActual = true) {
+      const libres = f11Formacion.slots.filter(s => !f11SlotsGuardados[String(s.id)]).map(s => s.pos);
+      if (libres.length === 0) return;
+      const evitar = evitarActual ? f11PaisTurno.pais : "";
+      f11PaisTurno = apiSiguientePaisF11(libres, f11Usados, evitar);
+      actualizarHudPaisF11();
+    }
+    function renderizarCanchaF11() {
+      document.getElementById("aciertosF11").innerText = f11Aciertos;
+      document.getElementById("f11FormacionLabel").innerText = f11Formacion.formacion;
+      const layer = document.getElementById("pitchNodesLayer");
+      layer.innerHTML = "";
+      f11Formacion.slots.forEach(s => {
+        const info = f11SlotsGuardados[String(s.id)];
+        const node = document.createElement("div");
+        node.className = "pitch-node";
+        node.style.left = `${s.x}%`; node.style.top = `${s.y}%`;
+        if (f11TargetsPendientes.includes(s.id) && !info) node.classList.add("target-highlight");
+
+        if (info) {
+          node.classList.add(info.tipo === "solved" ? "solved-slot" : "revealed-slot");
+          const iniciales = info.nombre.split(" ").map(p => p[0]).slice(0, 2).join("");
+          const fotoUrl = info.foto || obtenerUrlFoto(info.nombre);
+          const flagHtml = info.bandera ? `<img class="node-mini-flag" src="${info.bandera}" alt="${info.pais}">` : "";
+          const avatarHtml = fotoUrl
+            ? `<img class="node-player-img" src="${fotoUrl}" alt="" onerror="this.outerHTML='<span class=\\'node-player-init\\'>${iniciales}</span>'">`
+            : `<span class="node-player-init">${iniciales}</span>`;
+          node.innerHTML = `<div class="node-circle">${avatarHtml}${flagHtml}</div><div class="node-label" title="${info.nombre} (${s.pos})">${s.pos} · ${info.nombre}</div>`;
+        } else {
+          node.innerHTML = `<div class="node-circle">${s.pos}</div>`;
+          if (f11TargetsPendientes.includes(s.id) && f11JugadorPendiente && !f11Terminado) {
+            node.onclick = () => {
+              const p = f11JugadorPendiente;
+              colocarJugadorF11(p.id, p.nombre, p.foto, p.pais, p.bandera, s.id);
+            };
+          }
+        }
+        layer.appendChild(node);
+      });
+    }
+    function cargarF11(conReloj, segundosIniciales, estadoPrevio) {
+      f11UsaTiempo = conReloj; f11TargetsPendientes = []; f11JugadorPendiente = null; setMensajeF11("");
+      document.getElementById("buscadorF11").value = ""; document.getElementById("sugerenciasF11").style.display = "none";
+      f11Formacion = apiObtenerFormacionF11();
+
+      if (estadoPrevio) {
+        f11TiempoRestante = estadoPrevio.tiempoRestante; f11PaisTurno = estadoPrevio.paisTurno;
+        f11SaltosRestantes = estadoPrevio.saltosRestantes; f11Aciertos = estadoPrevio.aciertos;
+        f11Terminado = estadoPrevio.juegoTerminado; f11Gano = estadoPrevio.ganoPartida;
+        f11Usados = estadoPrevio.usados || []; f11SlotsGuardados = estadoPrevio.slotsGuardados || {};
+        actualizarHudPaisF11();
+      } else {
+        f11TiempoRestante = segundosIniciales; f11SaltosRestantes = 3; f11Aciertos = 0;
+        f11Terminado = false; f11Gano = false; f11Usados = []; f11SlotsGuardados = {};
+        pedirNuevoPaisF11(false);
+      }
+
+      mostrarVista("vistaJuegoF11"); renderizarCanchaF11();
+      if (f11Terminado) {
+        document.getElementById("relojF11").innerText = f11UsaTiempo ? formatearTiempo(f11TiempoRestante) : "∞ Libre";
+        document.getElementById("btnGiveUpF11").style.display = "none";
+        document.getElementById("f11TopHud").style.display = "none";
+        document.getElementById("btnShareF11").style.display = "block";
+      } else {
+        document.getElementById("btnGiveUpF11").style.display = "inline-block";
+        document.getElementById("f11TopHud").style.display = "flex";
+        document.getElementById("btnShareF11").style.display = "none";
+        guardarEstadoF11(); iniciarCronometroF11(); document.getElementById("buscadorF11").focus();
+      }
+    }
+    function saltarPaisF11() {
+      if (f11Terminado || f11SaltosRestantes <= 0) return;
+      f11SaltosRestantes--; f11TargetsPendientes = []; f11JugadorPendiente = null;
+      document.getElementById("buscadorF11").value = ""; document.getElementById("sugerenciasF11").style.display = "none";
+      pedirNuevoPaisF11(true); renderizarCanchaF11();
+      setMensajeF11(`⏭️ Nueva bandera: ${f11PaisTurno.pais}. Te quedan ${f11SaltosRestantes} saltos.`, "info");
+      guardarEstadoF11(); document.getElementById("buscadorF11").focus();
+    }
+    function buscarF11(texto) {
+      f11TargetsPendientes = []; f11JugadorPendiente = null;
+      const cont = document.getElementById("sugerenciasF11");
+      if (texto.trim().length < 2) { f11Sugerencias = []; cont.style.display = "none"; return; }
+      const lista = apiBuscarJugadores(texto);
+      f11Sugerencias = lista.filter(j => !f11Usados.includes(j.id));
+      cont.innerHTML = "";
+      if (f11Sugerencias.length === 0) { cont.style.display = "none"; return; }
+      f11Sugerencias.forEach((j, idx) => {
+        const div = document.createElement("div");
+        div.className = "suggestion-item" + (idx === 0 ? " active-match" : "");
+        const posTxt = (j.posiciones || []).join("/");
+        div.innerHTML = `<span>${j.nombre} <small style="opacity:0.75;">(${j.pais} · ${posTxt})</small></span>` + (idx === 0 ? `<span class="enter-hint">Enter ↵</span>` : "");
+        div.onclick = () => evaluarJugadorF11(j.id, j.nombre);
+        cont.appendChild(div);
+      });
+      cont.style.display = "block";
+    }
+    function manejarTeclaF11(e) { if (e.key === "Enter" && f11Sugerencias.length > 0) { e.preventDefault(); evaluarJugadorF11(f11Sugerencias[0].id, f11Sugerencias[0].nombre); } }
+    function evaluarJugadorF11(jugadorId, nombreSugerido) {
+      if (f11Terminado) return;
+      const input = document.getElementById("buscadorF11");
+      input.value = nombreSugerido; document.getElementById("sugerenciasF11").style.display = "none";
+      const data = apiEvaluarJugadorF11(jugadorId, f11PaisTurno.pais);
+      if (!data.valido) {
+        input.classList.remove("input-error"); void input.offsetWidth; input.classList.add("input-error");
+        setMensajeF11(`❌ ${data.motivo}`, "err"); input.select(); return;
+      }
+      const disponibles = (data.slots_validos || []).filter(sid => !f11SlotsGuardados[String(sid)]);
+      if (disponibles.length === 0) {
+        input.classList.remove("input-error"); void input.offsetWidth; input.classList.add("input-error");
+        setMensajeF11(`❌ Las posiciones de ${data.nombre} (${data.posiciones.join("/")}) ya están ocupadas.`, "err"); input.select(); return;
+      }
+      if (disponibles.length === 1) { colocarJugadorF11(jugadorId, data.nombre, data.foto, f11PaisTurno.pais, f11PaisTurno.bandera, disponibles[0]); return; }
+      f11TargetsPendientes = disponibles;
+      f11JugadorPendiente = { id: jugadorId, nombre: data.nombre, foto: data.foto, pais: f11PaisTurno.pais, bandera: f11PaisTurno.bandera };
+      setMensajeF11(`👆 ${data.nombre} juega en ${disponibles.length} posiciones libres. Haz clic en el círculo donde ubicarlo:`, "info");
+      renderizarCanchaF11();
+    }
+    function colocarJugadorF11(jugadorId, nombre, foto, pais, bandera, slotId) {
+      if (!f11Usados.includes(jugadorId)) f11Usados.push(jugadorId);
+      const slotObj = f11Formacion.slots.find(s => s.id === slotId);
+      f11SlotsGuardados[String(slotId)] = { nombre, foto, pais, bandera, tipo: "solved" };
+      f11Aciertos++; f11TargetsPendientes = []; f11JugadorPendiente = null;
+      document.getElementById("buscadorF11").value = ""; f11Sugerencias = [];
+      setMensajeF11(`✅ ¡${nombre} ubicado como ${slotObj ? slotObj.pos : ""}!`, "ok");
+      if (f11Aciertos === 11) { renderizarCanchaF11(); finalizarF11(true); }
+      else { pedirNuevoPaisF11(true); renderizarCanchaF11(); guardarEstadoF11(); document.getElementById("buscadorF11").focus(); }
+    }
+    function rendirseF11() {
+      if (f11Terminado) return;
+      clearInterval(f11Intervalo); f11TargetsPendientes = []; f11JugadorPendiente = null;
+      const soluciones = apiObtenerSolucionesF11(f11Usados);
+      f11Formacion.slots.forEach(s => {
+        const key = String(s.id);
+        if (!f11SlotsGuardados[key]) {
+          const sol = soluciones[key] || { nombre: "Sin datos", foto: "", pais: "", bandera: "" };
+          f11SlotsGuardados[key] = { nombre: sol.nombre, foto: sol.foto, pais: sol.pais, bandera: sol.bandera, tipo: "revealed" };
+        }
+      });
+      renderizarCanchaF11(); finalizarF11(false);
+    }
+    function finalizarF11(gano) {
+      f11Terminado = true; f11Gano = gano; clearInterval(f11Intervalo);
+      document.getElementById("btnGiveUpF11").style.display = "none";
+      document.getElementById("f11TopHud").style.display = "none";
+      document.getElementById("btnShareF11").style.display = "block";
+      if (gano) {
+        golesFavor++; localStorage.setItem("futhub_gf", golesFavor);
+        setMensajeF11(`🏆 ¡FutHub11 completado (${f11Formacion.formacion})! Sumas 1 gol al marcador.`, "ok");
+      } else { golesContra++; localStorage.setItem("futhub_gc", golesContra); }
+      actualizarMarcadorVisual(true); guardarEstadoF11(); actualizarTarjetasHub();
+    }
+    function compartirF11() {
+      const cuadritos = f11Formacion.slots.map(s => {
+        const info = f11SlotsGuardados[String(s.id)];
+        return info && info.tipo === "solved" ? "🟩" : "⬛";
+      }).join("");
+      const texto = `🏟️ FutHub11 [${f11Formacion.formacion}] (${f11Aciertos}/11) | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
+      navigator.clipboard.writeText(texto);
+      alert("¡Resultado copiado!\n\n" + texto);
+    }
+  </script>
+</body>
+</html>

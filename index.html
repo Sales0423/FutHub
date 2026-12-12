@@ -583,6 +583,7 @@
       <div class="sb-team"><span class="sb-badge home"></span>TÚ</div>
       <div class="sb-score" id="marcadorGlobal">0 - 0</div>
       <div class="sb-team">RETOS<span class="sb-badge away"></span></div>
+      <div class="sb-score" id="rachaGlobal" style="color:#fb923c; border-left:1px solid #334155;" title="Días seguidos ganando al menos 1 reto">🔥 0</div>
     </div>
   </div>
 
@@ -1067,6 +1068,24 @@
 
     let golesFavor = parseInt(localStorage.getItem("futhub_gf") || "0");
     let golesContra = parseInt(localStorage.getItem("futhub_gc") || "0");
+    const AYER_ISO = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    let rachaDias = parseInt(localStorage.getItem("futhub_racha") || "0");
+    const ultimoDiaGanado = localStorage.getItem("futhub_ultimo_win") || "";
+    if (ultimoDiaGanado && ultimoDiaGanado !== FECHA_HOY && ultimoDiaGanado !== AYER_ISO) {
+      rachaDias = 0;
+      localStorage.setItem("futhub_racha", "0");
+    }
+    document.getElementById("rachaGlobal").innerText = `🔥 ${rachaDias}`;
+    
+    function registrarVictoriaRacha() {
+      const ult = localStorage.getItem("futhub_ultimo_win") || "";
+      if (ult !== FECHA_HOY) {
+        rachaDias = (ult === AYER_ISO) ? rachaDias + 1 : 1;
+        localStorage.setItem("futhub_racha", String(rachaDias));
+        localStorage.setItem("futhub_ultimo_win", FECHA_HOY);
+        document.getElementById("rachaGlobal").innerText = `🔥 ${rachaDias}`;
+      }
+    }
     actualizarMarcadorVisual(false);
     actualizarTarjetasHub();
 

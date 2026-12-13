@@ -1341,6 +1341,7 @@
       if (gano) { golesFavor++; localStorage.setItem("futhub_gf", golesFavor); }
       else { golesContra++; localStorage.setItem("futhub_gc", golesContra); }
       actualizarMarcadorVisual(true); guardarEstadoGrid(); actualizarTarjetasHub();
+      registrarVictoriaRacha();
     }
     function compartir() {
       let filas = [];
@@ -1472,7 +1473,7 @@
       document.getElementById("searchDockTray").style.display = "none";
       document.getElementById("btnShareTray").style.display = "block";
       if (gano) { golesFavor++; localStorage.setItem("futhub_gf", golesFavor); } else { golesContra++; localStorage.setItem("futhub_gc", golesContra); }
-      actualizarMarcadorVisual(true); guardarEstadoTray(); actualizarTarjetasHub();
+      actualizarMarcadorVisual(true); guardarEstadoTray(); actualizarTarjetasHub();registrarVictoriaRacha();
     }
     function compartirTray() {
       const intentosUsados = 4 - trayIntentos + (trayGano ? 1 : 0);
@@ -1623,7 +1624,7 @@
         const sello = factosAciertos === 5 ? "5/5 PERFECTO" : "4/5 CON ESCUDO VAR";
         setMensajeFactos(`🏆 ¡Reto superado (${sello})! Sumas 1 gol al marcador.`, "ok");
       } else { golesContra++; localStorage.setItem("futhub_gc", golesContra); }
-      actualizarMarcadorVisual(true); guardarEstadoFactos(); actualizarTarjetasHub();
+      actualizarMarcadorVisual(true); guardarEstadoFactos(); actualizarTarjetasHub();registrarVictoriaRacha();
     }
     function compartirFactos() {
       const cuadritos = [0, 1, 2, 3, 4].map(i => factosHistorial[i] === "won" ? "🟩" : factosHistorial[i] === "lost" ? "🟨" : factosHistorial[i] === "fatal" ? "🟥" : "⬛").join("");
@@ -1816,7 +1817,7 @@
         golesFavor++; localStorage.setItem("futhub_gf", golesFavor);
         setMensajeF11(`🏆 ¡FutHub11 completado (${f11Formacion.formacion})! Sumas 1 gol al marcador.`, "ok");
       } else { golesContra++; localStorage.setItem("futhub_gc", golesContra); }
-      actualizarMarcadorVisual(true); guardarEstadoF11(); actualizarTarjetasHub();
+      actualizarMarcadorVisual(true); guardarEstadoF11(); actualizarTarjetasHub();registrarVictoriaRacha();
     }
     function compartirF11() {
       const cuadritos = f11Formacion.slots.map(s => {

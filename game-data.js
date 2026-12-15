@@ -20,9 +20,18 @@ const BANDERAS = {
   "Suecia": "https://flagcdn.com/w80/se.png",
   "Bélgica": "https://flagcdn.com/w80/be.png",
   "Italia": "https://flagcdn.com/w80/it.png",
-  "Chile": "https://flagcdn.com/w80/cl.png"
+  "Chile": "https://flagcdn.com/w80/cl.png",
+  "Ghana": "https://flagcdn.com/w80/gh.png",
+  "Escocia": "https://flagcdn.com/w80/gb-sct.png",
+  "Senegal": "https://flagcdn.com/w80/sn.png",
+  "Marruecos": "https://flagcdn.com/w80/ma.png",
+  "Japón": "https://flagcdn.com/w80/jp.png",
+  "Corea del Sur": "https://flagcdn.com/w80/kr.png",
+  "Nigeria": "https://flagcdn.com/w80/ng.png",
+  "Suiza": "https://flagcdn.com/w80/ch.png",
+  "Dinamarca": "https://flagcdn.com/w80/dk.png",
+  "Ecuador": "https://flagcdn.com/w80/ec.png"
 };
-
 const ESCUDOS_CLUBES = {
   "Real Madrid": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
   "FC Barcelona": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
@@ -269,6 +278,56 @@ const JUGADORES_DB = [
   { id: 1148, nombre: "Carlos Bacca", nacionalidad: "Colombia", posiciones: ["DC"], clubes: ["AC Milan", "Sevilla", "Villarreal", "Junior de Barranquilla"], titulos: ["Europa League"], alias: ["Bacca"] },
   { id: 1149, nombre: "Mateus Uribe", nacionalidad: "Colombia", posiciones: ["MC", "MCD"], clubes: ["FC Porto", "Atlético Nacional"], titulos: ["Copa Libertadores"], alias: ["Mateus Uribe"] },
   { id: 1150, nombre: "Wilmar Barrios", nacionalidad: "Colombia", posiciones: ["MCD"], clubes: ["Boca Juniors"], titulos: [], alias: ["Wilmar Barrios"] }
+  // Selección World Cup & Clubes Europeos (ampliación 2026)
+  { id: 1151, nombre: "Mohammed Kudus", nacionalidad: "Ghana", posiciones: ["MCO", "ED", "MD", "MC"], clubes: ["West Ham United", "Ajax"], titulos: [], alias: ["Kudus"] },
+  { id: 1152, nombre: "Thomas Partey", nacionalidad: "Ghana", posiciones: ["MCD", "MC", "LD"], clubes: ["Arsenal", "Atlético de Madrid"], titulos: ["Europa League"], alias: ["Partey"] },
+  { id: 1153, nombre: "Iñaki Williams", nacionalidad: "Ghana", posiciones: ["ED", "DC", "MD"], clubes: ["Athletic Club"], titulos: [], alias: ["Inaki Williams"] },
+  { id: 1154, nombre: "Antoine Semenyo", nacionalidad: "Ghana", posiciones: ["ED", "EI", "DC"], clubes: [], titulos: [], alias: ["Semenyo"] },
+  { id: 1155, nombre: "Martin Ødegaard", nacionalidad: "Noruega", posiciones: ["MCO", "MC"], clubes: ["Arsenal", "Real Madrid", "Real Sociedad"], titulos: [], alias: ["Odegaard"] },
+  { id: 1156, nombre: "Alexander Sørloth", nacionalidad: "Noruega", posiciones: ["DC"], clubes: ["Atlético de Madrid", "Villarreal", "RB Leipzig", "Real Sociedad"], titulos: [], alias: ["Sorloth"] },
+  { id: 1157, nombre: "Julian Ryerson", nacionalidad: "Noruega", posiciones: ["LD", "LI", "MD"], clubes: ["Borussia Dortmund"], titulos: [], alias: ["Ryerson"] },
+  { id: 1158, nombre: "Andrew Robertson", nacionalidad: "Escocia", posiciones: ["LI", "MI"], clubes: ["Liverpool"], titulos: ["Champions League", "Premier League"], alias: ["Robertson", "Andy Robertson"] },
+  { id: 1159, nombre: "Scott McTominay", nacionalidad: "Escocia", posiciones: ["MC", "MCO", "MCD"], clubes: ["Napoli", "Manchester United"], titulos: ["Serie A"], alias: ["McTominay"] },
+  { id: 1160, nombre: "John McGinn", nacionalidad: "Escocia", posiciones: ["MC", "MCO", "MI"], clubes: ["Aston Villa"], titulos: [], alias: ["McGinn"] },
+  { id: 1161, nombre: "Kieran Tierney", nacionalidad: "Escocia", posiciones: ["LI", "DFC"], clubes: ["Arsenal", "Real Sociedad"], titulos: [], alias: ["Tierney"] },
+  { id: 1162, nombre: "Sadio Mané", nacionalidad: "Senegal", posiciones: ["EI", "DC", "MI"], clubes: ["Liverpool", "Bayern Munich", "Al-Nassr"], titulos: ["Champions League", "Premier League", "Bundesliga"], alias: ["Mane", "Sadio Mane"] },
+  { id: 1163, nombre: "Kalidou Koulibaly", nacionalidad: "Senegal", posiciones: ["DFC"], clubes: ["Napoli", "Chelsea", "Al-Hilal"], titulos: [], alias: ["Koulibaly"] },
+  { id: 1164, nombre: "Édouard Mendy", nacionalidad: "Senegal", posiciones: ["POR"], clubes: ["Chelsea"], titulos: ["Champions League"], alias: ["Edouard Mendy"] },
+  { id: 1165, nombre: "Nicolas Jackson", nacionalidad: "Senegal", posiciones: ["DC", "EI"], clubes: ["Chelsea", "Villarreal"], titulos: [], alias: ["Nicolas Jackson"] },
+  { id: 1166, nombre: "Achraf Hakimi", nacionalidad: "Marruecos", posiciones: ["LD", "MD"], clubes: ["Paris Saint-Germain", "Real Madrid", "Inter de Milán", "Borussia Dortmund"], titulos: ["Champions League", "LaLiga", "Serie A"], alias: ["Hakimi"] },
+  { id: 1167, nombre: "Yassine Bounou", nacionalidad: "Marruecos", posiciones: ["POR"], clubes: ["Sevilla", "Al-Hilal"], titulos: ["Europa League"], alias: ["Bono", "Bounou"] },
+  { id: 1168, nombre: "Brahim Díaz", nacionalidad: "Marruecos", posiciones: ["MCO", "ED", "EI"], clubes: ["Real Madrid", "AC Milan", "Manchester City"], titulos: ["Champions League", "LaLiga", "Serie A"], alias: ["Brahim Diaz"] },
+  { id: 1169, nombre: "Noussair Mazraoui", nacionalidad: "Marruecos", posiciones: ["LD", "LI"], clubes: ["Manchester United", "Bayern Munich", "Ajax"], titulos: ["Bundesliga"], alias: ["Mazraoui"] },
+  { id: 1170, nombre: "Takefusa Kubo", nacionalidad: "Japón", posiciones: ["ED", "MD", "MCO"], clubes: ["Real Sociedad", "Real Madrid", "Villarreal"], titulos: [], alias: ["Kubo"] },
+  { id: 1171, nombre: "Kaoru Mitoma", nacionalidad: "Japón", posiciones: ["EI", "MI"], clubes: [], titulos: [], alias: ["Mitoma"] },
+  { id: 1172, nombre: "Wataru Endo", nacionalidad: "Japón", posiciones: ["MCD", "MC"], clubes: ["Liverpool"], titulos: ["Premier League"], alias: ["Endo"] },
+  { id: 1173, nombre: "Son Heung-min", nacionalidad: "Corea del Sur", posiciones: ["EI", "DC", "MI"], clubes: ["Tottenham Hotspur", "Bayer Leverkusen"], titulos: ["Europa League"], alias: ["Son", "Heung-Min Son"] },
+  { id: 1174, nombre: "Kim Min-jae", nacionalidad: "Corea del Sur", posiciones: ["DFC"], clubes: ["Bayern Munich", "Napoli"], titulos: ["Bundesliga", "Serie A"], alias: ["Kim Min Jae"] },
+  { id: 1175, nombre: "Lee Kang-in", nacionalidad: "Corea del Sur", posiciones: ["MCO", "ED", "MC"], clubes: ["Paris Saint-Germain", "Valencia"], titulos: ["Champions League"], alias: ["Kang-in Lee"] },
+  { id: 1176, nombre: "Mohamed Salah", nacionalidad: "Egipto", posiciones: ["ED", "MD", "DC"], clubes: ["Liverpool", "AS Roma", "Chelsea", "Fiorentina"], titulos: ["Champions League", "Premier League"], alias: ["Salah"] },
+  { id: 1177, nombre: "Omar Marmoush", nacionalidad: "Egipto", posiciones: ["DC", "EI", "MCO"], clubes: ["Manchester City"], titulos: [], alias: ["Marmoush"] },
+  { id: 1178, nombre: "Victor Osimhen", nacionalidad: "Nigeria", posiciones: ["DC"], clubes: ["Napoli", "Lille"], titulos: ["Serie A"], alias: ["Osimhen"] },
+  { id: 1179, nombre: "Ademola Lookman", nacionalidad: "Nigeria", posiciones: ["EI", "DC", "MCO"], clubes: ["Atalanta", "RB Leipzig"], titulos: ["Europa League"], alias: ["Lookman"] },
+  { id: 1180, nombre: "Granit Xhaka", nacionalidad: "Suiza", posiciones: ["MCD", "MC"], clubes: ["Bayer Leverkusen", "Arsenal"], titulos: ["Bundesliga"], alias: ["Xhaka"] },
+  { id: 1181, nombre: "Manuel Akanji", nacionalidad: "Suiza", posiciones: ["DFC", "LD"], clubes: ["Manchester City", "Borussia Dortmund"], titulos: ["Champions League", "Premier League"], alias: ["Akanji"] },
+  { id: 1182, nombre: "Yann Sommer", nacionalidad: "Suiza", posiciones: ["POR"], clubes: ["Inter de Milán", "Bayern Munich"], titulos: ["Bundesliga", "Serie A"], alias: ["Sommer"] },
+  { id: 1183, nombre: "Christian Eriksen", nacionalidad: "Dinamarca", posiciones: ["MC", "MCO"], clubes: ["Manchester United", "Inter de Milán", "Tottenham Hotspur", "Ajax"], titulos: ["Serie A"], alias: ["Eriksen"] },
+  { id: 1184, nombre: "Andreas Christensen", nacionalidad: "Dinamarca", posiciones: ["DFC", "MCD"], clubes: ["FC Barcelona", "Chelsea"], titulos: ["Champions League", "LaLiga"], alias: ["Christensen"] },
+  { id: 1185, nombre: "Moisés Caicedo", nacionalidad: "Ecuador", posiciones: ["MCD", "MC"], clubes: ["Chelsea"], titulos: [], alias: ["Moises Caicedo", "Caicedo"] },
+  { id: 1186, nombre: "Piero Hincapié", nacionalidad: "Ecuador", posiciones: ["DFC", "LI"], clubes: ["Bayer Leverkusen"], titulos: ["Bundesliga"], alias: ["Piero Hincapie", "Hincapie"] },
+  { id: 1187, nombre: "Willian Pacho", nacionalidad: "Ecuador", posiciones: ["DFC"], clubes: ["Paris Saint-Germain"], titulos: ["Champions League"], alias: ["Pacho"] },
+  { id: 1188, nombre: "Jan Oblak", nacionalidad: "Eslovenia", posiciones: ["POR"], clubes: ["Atlético de Madrid", "Benfica"], titulos: ["LaLiga", "Europa League"], alias: ["Oblak"] },
+  { id: 1189, nombre: "Wojciech Szczęsny", nacionalidad: "Polonia", posiciones: ["POR"], clubes: ["FC Barcelona", "Juventus", "Arsenal", "AS Roma"], titulos: ["LaLiga", "Serie A"], alias: ["Szczesny"] },
+  { id: 1190, nombre: "Edin Džeko", nacionalidad: "Bosnia", posiciones: ["DC"], clubes: ["Manchester City", "Inter de Milán", "AS Roma"], titulos: ["Premier League"], alias: ["Dzeko"] },
+  { id: 1191, nombre: "Ciro Immobile", nacionalidad: "Italia", posiciones: ["DC"], clubes: ["Lazio", "Borussia Dortmund", "Sevilla"], titulos: [], alias: ["Immobile"] },
+  { id: 1192, nombre: "Sergej Milinković-Savić", nacionalidad: "Serbia", posiciones: ["MC", "MCO"], clubes: ["Lazio", "Al-Hilal"], titulos: [], alias: ["Milinkovic-Savic"] },
+  { id: 1193, nombre: "Dušan Vlahović", nacionalidad: "Serbia", posiciones: ["DC"], clubes: ["Juventus", "Fiorentina"], titulos: [], alias: ["Vlahovic"] },
+  { id: 1194, nombre: "Nabil Fekir", nacionalidad: "Francia", posiciones: ["MCO", "ED"], clubes: ["Real Betis", "Olympique de Lyon"], titulos: [], alias: ["Fekir"] },
+  { id: 1195, nombre: "Isco", nacionalidad: "España", posiciones: ["MCO", "MC", "EI"], clubes: ["Real Madrid", "Real Betis", "Sevilla"], titulos: ["Champions League", "LaLiga"], alias: ["Isco Alarcon"] },
+  { id: 1196, nombre: "Alexandre Lacazette", nacionalidad: "Francia", posiciones: ["DC"], clubes: ["Arsenal", "Olympique de Lyon"], titulos: [], alias: ["Lacazette"] },
+  { id: 1197, nombre: "Eden Hazard", nacionalidad: "Bélgica", posiciones: ["EI", "MI", "MCO"], clubes: ["Real Madrid", "Chelsea", "Lille"], titulos: ["Champions League", "LaLiga", "Premier League", "Europa League"], alias: ["Hazard"] },
+  { id: 1198, nombre: "Rafael Benítez / Pepe Reina", nacionalidad: "España", posiciones: ["POR"], clubes: ["Liverpool", "Napoli", "Bayern Munich", "AC Milan", "Lazio", "Villarreal"], titulos: ["Champions League", "Bundesliga"], alias: ["Pepe Reina", "Reina"] 
+  }
 ];
 
 function clubItem(nombre) {
@@ -776,24 +835,103 @@ function apiObtenerDuelosFactos() {
   return duelos;
 }
 
-function apiObtenerFormacionF11() {
-  const f = FORMACIONES_F11[obtenerIndiceDia() % FORMACIONES_F11.length];
-  return { formacion: f.nombre, slots: f.slots };
+const FORMACIONES_EXTRA = [
+  {
+    nombre: "4-1-4-1",
+    slots: [
+      { id: 0, pos: "POR", x: 50, y: 88 },
+      { id: 1, pos: "LD",  x: 84, y: 71 },
+      { id: 2, pos: "DFC", x: 63, y: 74 },
+      { id: 3, pos: "DFC", x: 37, y: 74 },
+      { id: 4, pos: "LI",  x: 16, y: 71 },
+      { id: 5, pos: "MCD", x: 50, y: 56 },
+      { id: 6, pos: "MD",  x: 84, y: 39 },
+      { id: 7, pos: "MC",  x: 63, y: 42 },
+      { id: 8, pos: "MC",  x: 37, y: 42 },
+      { id: 9, pos: "MI",  x: 16, y: 39 },
+      { id: 10,pos: "DC",  x: 50, y: 15 }
+    ]
+  },
+  {
+    nombre: "3-5-2",
+    slots: [
+      { id: 0, pos: "POR", x: 50, y: 88 },
+      { id: 1, pos: "DFC", x: 74, y: 72 },
+      { id: 2, pos: "DFC", x: 50, y: 74 },
+      { id: 3, pos: "DFC", x: 26, y: 72 },
+      { id: 4, pos: "MD",  x: 86, y: 46 },
+      { id: 5, pos: "MC",  x: 66, y: 49 },
+      { id: 6, pos: "MCD", x: 50, y: 57 },
+      { id: 7, pos: "MC",  x: 34, y: 49 },
+      { id: 8, pos: "MI",  x: 14, y: 46 },
+      { id: 9, pos: "DC",  x: 65, y: 18 },
+      { id: 10,pos: "DC",  x: 35, y: 18 }
+    ]
+  }
+];
+
+const TODAS_LAS_FORMACIONES = [...FORMACIONES_F11, ...FORMACIONES_EXTRA];
+let ultimaFormacionUsada = "";
+
+function elegirFormacionAleatoriaSinRepetir() {
+  const disponibles = TODAS_LAS_FORMACIONES.filter(f => f.nombre !== ultimaFormacionUsada);
+  const pool = disponibles.length > 0 ? disponibles : TODAS_LAS_FORMACIONES;
+  const elegida = pool[Math.floor(Math.random() * pool.length)];
+  ultimaFormacionUsada = elegida.nombre;
+  return { formacion: elegida.nombre, slots: elegida.slots };
 }
 
-function apiSiguientePaisF11(posicionesLibres, usadosIds, evitarPais) {
+const PAISES_WORLDCUP_EXTRA = [
+  "Ghana", "Noruega", "Escocia", "Senegal", "Marruecos",
+  "Japón", "Corea del Sur", "Egipto", "Nigeria", "Suiza", "Dinamarca", "Ecuador"
+];
+
+const CLUBES_F11_POR_DIFICULTAD = {
+  champions: [
+    "Real Madrid", "FC Barcelona", "Manchester City", "Bayern Munich",
+    "Liverpool", "Paris Saint-Germain", "Arsenal", "Chelsea",
+    "Manchester United", "Juventus", "Inter de Milán", "AC Milan", "Atlético de Madrid"
+  ],
+  europa: [
+    "Borussia Dortmund", "Bayer Leverkusen", "AS Roma", "Napoli",
+    "Tottenham Hotspur", "FC Porto", "Benfica", "Ajax",
+    "Sevilla", "Villarreal", "AS Monaco", "RB Leipzig", "Aston Villa"
+  ],
+  conference: [
+    "Sporting CP", "Fiorentina", "Atalanta", "Lazio",
+    "Real Betis", "Real Sociedad", "PSV Eindhoven", "Feyenoord",
+    "Olympique de Lyon", "Lille", "West Ham United", "Athletic Club", "Valencia"
+  ]
+};
+
+function apiObtenerFormacionF11() {
+  return elegirFormacionAleatoriaSinRepetir();
+}
+
+function apiSiguientePaisF11(posicionesLibres, usadosIds, evitarPais, dificultad = "normal") {
+  const poolBase = dificultad === "worldcup"
+    ? [...PAISES_F11, ...PAISES_WORLDCUP_EXTRA]
+    : [...PAISES_F11];
+
   if (!posicionesLibres || posicionesLibres.length === 0) {
     return { pais: "Brasil", bandera: BANDERAS["Brasil"] };
   }
   const usadosSet = new Set(usadosIds);
-  let paisesValidos = PAISES_F11.filter(p =>
+  let paisesValidos = poolBase.filter(p =>
     JUGADORES_DB.some(j =>
       j.nacionalidad === p &&
       !usadosSet.has(j.id) &&
       (j.posiciones || []).some(pos => posicionesLibres.includes(pos))
     )
   );
-  if (paisesValidos.length === 0) paisesValidos = [...PAISES_F11];
+  if (paisesValidos.length === 0) paisesValidos = [...poolBase];
+
+  if (dificultad === "worldcup") {
+    const wcDisponibles = paisesValidos.filter(p => PAISES_WORLDCUP_EXTRA.includes(p));
+    if (wcDisponibles.length > 0 && Math.random() < 0.65) {
+      paisesValidos = wcDisponibles;
+    }
+  }
 
   const sinRepetir = paisesValidos.filter(p => p.toLowerCase() !== (evitarPais || "").toLowerCase());
   const pool = sinRepetir.length > 0 ? sinRepetir : paisesValidos;
@@ -802,7 +940,10 @@ function apiSiguientePaisF11(posicionesLibres, usadosIds, evitarPais) {
 }
 
 function apiEvaluarJugadorF11(jugadorId, paisTurno) {
-  const formacion = apiObtenerFormacionF11();
+  const slotsRef = (typeof formacionF11Actual !== "undefined" && formacionF11Actual?.slots)
+    ? formacionF11Actual.slots
+    : TODAS_LAS_FORMACIONES[0].slots;
+
   const jugador = JUGADORES_DB.find(j => j.id === jugadorId);
   if (!jugador) return { valido: false, motivo: "Jugador no encontrado", slots_validos: [] };
 
@@ -814,7 +955,7 @@ function apiEvaluarJugadorF11(jugadorId, paisTurno) {
     };
   }
 
-  const slotsValidos = formacion.slots
+  const slotsValidos = slotsRef
     .filter(s => (jugador.posiciones || []).includes(s.pos))
     .map(s => s.id);
 
@@ -830,11 +971,14 @@ function apiEvaluarJugadorF11(jugadorId, paisTurno) {
 }
 
 function apiObtenerSolucionesF11(usadosIds) {
-  const formacion = apiObtenerFormacionF11();
+  const slotsRef = (typeof formacionF11Actual !== "undefined" && formacionF11Actual?.slots)
+    ? formacionF11Actual.slots
+    : TODAS_LAS_FORMACIONES[0].slots;
+
   const usadosSet = new Set(usadosIds);
   const soluciones = {};
 
-  formacion.slots.forEach(s => {
+  slotsRef.forEach(s => {
     let candidatos = JUGADORES_DB.filter(j => !usadosSet.has(j.id) && (j.posiciones || []).includes(s.pos));
     if (candidatos.length === 0) {
       candidatos = JUGADORES_DB.filter(j => (j.posiciones || []).includes(s.pos));
@@ -850,6 +994,100 @@ function apiObtenerSolucionesF11(usadosIds) {
       };
     } else {
       soluciones[String(s.id)] = { nombre: "Sin datos", pais: "", bandera: "", foto: "" };
+    }
+  });
+  return soluciones;
+}
+
+// ==========================================
+// MOTOR FUTHUB11 CLUBS (CHAMPIONS / EUROPA / CONFERENCE)
+// ==========================================
+function apiObtenerFormacionF11Clubs() {
+  return elegirFormacionAleatoriaSinRepetir();
+}
+
+function apiSiguienteClubF11(posicionesLibres, usadosIds, evitarClub, dificultad = "champions") {
+  const poolBase = CLUBES_F11_POR_DIFICULTAD[dificultad] || CLUBES_F11_POR_DIFICULTAD.champions;
+  const usadosSet = new Set(usadosIds);
+
+  let clubesValidos = poolBase.filter(club =>
+    JUGADORES_DB.some(j =>
+      (j.clubes || []).includes(club) &&
+      !usadosSet.has(j.id) &&
+      (j.posiciones || []).some(pos => posicionesLibres.includes(pos))
+    )
+  );
+  if (clubesValidos.length === 0) clubesValidos = [...poolBase];
+
+  const sinRepetir = clubesValidos.filter(c => c.toLowerCase() !== (evitarClub || "").toLowerCase());
+  const pool = sinRepetir.length > 0 ? sinRepetir : clubesValidos;
+  const elegido = pool[Math.floor(Math.random() * pool.length)];
+
+  return { club: elegido, escudo: obtenerUrlEscudo(elegido) };
+}
+
+function apiEvaluarJugadorF11Clubs(jugadorId, clubTurno) {
+  const slotsRef = (typeof formacionF11CActual !== "undefined" && formacionF11CActual?.slots)
+    ? formacionF11CActual.slots
+    : TODAS_LAS_FORMACIONES[0].slots;
+
+  const jugador = JUGADORES_DB.find(j => j.id === jugadorId);
+  if (!jugador) return { valido: false, motivo: "Jugador no encontrado", slots_validos: [] };
+
+  const jugoEnClub = (jugador.clubes || []).some(c => c.toLowerCase() === clubTurno.trim().toLowerCase());
+  if (!jugoEnClub) {
+    return {
+      valido: false,
+      motivo: `${jugador.nombre} no jugó en ${clubTurno}.`,
+      slots_validos: []
+    };
+  }
+
+  const slotsValidos = slotsRef
+    .filter(s => (jugador.posiciones || []).includes(s.pos))
+    .map(s => s.id);
+
+  return {
+    valido: slotsValidos.length > 0,
+    motivo: slotsValidos.length > 0 ? "" : `${jugador.nombre} (${(jugador.posiciones || []).join("/")}) no encaja en ningún puesto libre.`,
+    nombre: jugador.nombre.trim(),
+    club: clubTurno,
+    posiciones: jugador.posiciones || [],
+    foto: obtenerUrlFoto(jugador.nombre),
+    slots_validos: slotsValidos
+  };
+}
+
+function apiObtenerSolucionesF11Clubs(usadosIds, dificultad = "champions") {
+  const slotsRef = (typeof formacionF11CActual !== "undefined" && formacionF11CActual?.slots)
+    ? formacionF11CActual.slots
+    : TODAS_LAS_FORMACIONES[0].slots;
+
+  const poolClubes = CLUBES_F11_POR_DIFICULTAD[dificultad] || CLUBES_F11_POR_DIFICULTAD.champions;
+  const usadosSet = new Set(usadosIds);
+  const soluciones = {};
+
+  slotsRef.forEach(s => {
+    let candidatos = JUGADORES_DB.filter(j =>
+      !usadosSet.has(j.id) &&
+      (j.posiciones || []).includes(s.pos) &&
+      (j.clubes || []).some(c => poolClubes.includes(c))
+    );
+    if (candidatos.length === 0) {
+      candidatos = JUGADORES_DB.filter(j => (j.posiciones || []).includes(s.pos));
+    }
+    if (candidatos.length > 0) {
+      const elegido = candidatos[0];
+      usadosSet.add(elegido.id);
+      const clubMatch = (elegido.clubes || []).find(c => poolClubes.includes(c)) || (elegido.clubes || [])[0] || "Real Madrid";
+      soluciones[String(s.id)] = {
+        nombre: elegido.nombre.trim(),
+        club: clubMatch,
+        escudo: obtenerUrlEscudo(clubMatch),
+        foto: obtenerUrlFoto(elegido.nombre)
+      };
+    } else {
+      soluciones[String(s.id)] = { nombre: "Sin datos", club: "", escudo: "", foto: "" };
     }
   });
   return soluciones;

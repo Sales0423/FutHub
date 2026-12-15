@@ -348,7 +348,7 @@ const FACTOS_JUGADORES = [
   { nombre: "Mohamed Salah", goles: 410, titulos: 13, ucl_goles: 53 },
   { nombre: "Thomas Müller", goles: 305, titulos: 35, ucl_goles: 57 },
   { nombre: "Antoine Griezmann", goles: 355, titulos: 7, ucl_goles: 42 },
-  { nombre: "Harry Kane", goles: 495, titulos: 4, ucl_goles: 44 },
+  { nombre: "Harry Kane", goles: 495, titulos: 5, ucl_goles: 44 },
   { nombre: "Vinícius Júnior", goles: 165, titulos: 16, ucl_goles: 32 },
   { nombre: "Toni Kroos", goles: 85, titulos: 34, ucl_goles: 27 },
   { nombre: "Luka Modrić", goles: 120, titulos: 35, ucl_goles: 16 },
@@ -432,6 +432,82 @@ const FORMACIONES_F11 = [
 ];
 
 const PAISES_F11 = ["Portugal", "Argentina", "Brasil", "Francia", "Colombia", "España", "Alemania", "Inglaterra", "Uruguay", "Países Bajos"];
+
+// ==========================================
+// POOL DE RONDAS BUSCAMINAS FUTBOLERO (4x4: 12 aciertos, 4 minas)
+// ==========================================
+const POOL_BUSCAMINAS = [
+  {
+    titulo: "Jugaron en el Sporting de Lisboa",
+    meta: 45,
+    correctos: [
+      "Cristiano Ronaldo", "Bruno Fernandes", "Viktor Gyökeres", "Nani",
+      "Rui Patrício", "Pedro Porro", "Rafael Leão", "Nuno Mendes",
+      "Manuel Ugarte", "Marcos Acuña", "Héctor Bellerín", "João Palhinha"
+    ],
+    minas: ["Enzo Fernández", "Éder Militão", "Raphinha", "Victor Lindelöf"]
+  },
+  {
+    titulo: "Jugaron en el Liverpool FC",
+    meta: 45,
+    correctos: [
+      "Luis Díaz", "Mohamed Salah", "Luis Suárez", "Virgil van Dijk",
+      "Trent Alexander-Arnold", "Alexis Mac Allister", "Alisson Becker", "Philippe Coutinho",
+      "Xabi Alonso", "Javier Mascherano", "Thiago Alcántara", "Roberto Firmino"
+    ],
+    minas: ["Kevin De Bruyne", "Harry Kane", "Bukayo Saka", "Rodri"]
+  },
+  {
+    titulo: "Ganaron la UEFA Champions League",
+    meta: 45,
+    correctos: [
+      "Lionel Messi", "Cristiano Ronaldo", "Karim Benzema", "Luka Modrić",
+      "Toni Kroos", "Neymar Jr", "Vinícius Júnior", "Erling Haaland",
+      "Robert Lewandowski", "Kevin De Bruyne", "Rodri", "N'Golo Kanté"
+    ],
+    minas: ["Zlatan Ibrahimović", "Gianluigi Buffon", "Antoine Griezmann", "Harry Kane"]
+  },
+  {
+    titulo: "Jugaron en el FC Barcelona",
+    meta: 45,
+    correctos: [
+      "Lionel Messi", "Neymar Jr", "Luis Suárez", "Robert Lewandowski",
+      "Ronaldinho", "Andrés Iniesta", "Xavi Hernández", "Sergio Busquets",
+      "Pedri", "Lamine Yamal", "Dani Olmo", "Frenkie de Jong"
+    ],
+    minas: ["Luka Modrić", "Karim Benzema", "Vinícius Júnior", "Toni Kroos"]
+  },
+  {
+    titulo: "Jugaron en River Plate",
+    meta: 45,
+    correctos: [
+      "Radamel Falcao", "Julián Álvarez", "Enzo Fernández", "Javier Mascherano",
+      "Gonzalo Higuaín", "Esteban Cambiasso", "Marcos Acuña", "Juan Fernando Quintero",
+      "Alexis Sánchez", "Rafael Santos Borré", "Exequiel Palacios", "Franco Armani"
+    ],
+    minas: ["Leandro Paredes", "Rodrigo Bentancur", "Edinson Cavani", "Carlos Tevez"]
+  },
+  {
+    titulo: "Jugaron en el Real Madrid",
+    meta: 45,
+    correctos: [
+      "Cristiano Ronaldo", "Kylian Mbappé", "Jude Bellingham", "Vinícius Júnior",
+      "James Rodríguez", "Ángel Di María", "Karim Benzema", "Luka Modrić",
+      "Sergio Ramos", "Iker Casillas", "Marcelo", "Federico Valverde"
+    ],
+    minas: ["Neymar Jr", "Luis Suárez", "Ronaldinho", "Antoine Griezmann"]
+  },
+  {
+    titulo: "Jugaron en el Bayern Munich",
+    meta: 45,
+    correctos: [
+      "Luis Díaz", "Harry Kane", "James Rodríguez", "Robert Lewandowski",
+      "Manuel Neuer", "Thomas Müller", "Joshua Kimmich", "Jamal Musiala",
+      "Toni Kroos", "Xabi Alonso", "Arjen Robben", "Arturo Vidal"
+    ],
+    minas: ["Erling Haaland", "Jude Bellingham", "Marco Reus", "Florian Wirtz"]
+  }
+];
 
 // ==========================================
 // FUNCIONES DE LÓGICA LOCAL (SIN SERVIDOR)
@@ -649,4 +725,30 @@ function apiObtenerSolucionesF11(usadosIds) {
     }
   });
   return soluciones;
+}
+
+function apiObtenerRondasBuscaminas() {
+  const dia = obtenerIndiceDia();
+  const total = POOL_BUSCAMINAS.length;
+  const rondas = [];
+
+  for (let r = 0; r < 5; r++) {
+    const escenario = POOL_BUSCAMINAS[(dia + r) % total];
+    const cartas = [
+      ...escenario.correctos.map(nombre => ({ nombre, esMina: false })),
+      ...escenario.minas.map(nombre => ({ nombre, esMina: true }))
+    ];
+    // Barajado determinístico por día y ronda
+    let seed = (dia + 1) * 7919 + (r + 1) * 104729;
+    for (let i = cartas.length - 1; i > 0; i--) {
+      seed = (seed * 9301 + 49297) % 233280;
+      const j = Math.floor((seed / 233280) * (i + 1));
+      [cartas[i], cartas[j]] = [cartas[j], cartas[i]];
+    }
+    rondas.push({
+      titulo: escenario.titulo,
+      cartas
+    });
+  }
+  return { meta: 45, rondas };
 }

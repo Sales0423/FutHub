@@ -655,7 +655,7 @@
     }
 
     .mine-photo-box {
-      width: 100%; aspect-ratio: 1 / 1.02; background: #e2e8f0; position: relative; overflow: hidden;
+      width: 100%; aspect-ratio: 1 / 1.02; background: #0f172a; position: relative; overflow: hidden;
     }
     .mine-photo-box img {
       width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;
@@ -1283,59 +1283,6 @@
   <!-- CARGA DE DATOS LOCALES -->
   <script src="game-data.js"></script>
   <script>
-    // ==========================================
-    // 0. PARCHE DE ACTUALIZACIÓN TEMPORADA 2025/2026
-    // ==========================================
-    (function sincronizarDatosActuales() {
-      const CORRECCIONES_JUGADORES = {
-        "Luis Díaz": { clubes_add: ["Bayern Munich"], club_actual: "Bayern Munich", titulos_min: 11 },
-        "Harry Kane": { clubes_add: ["Bayern Munich"], club_actual: "Bayern Munich", titulos_min: 5 },
-        "Kylian Mbappé": { clubes_add: ["Real Madrid"], club_actual: "Real Madrid" },
-        "Julián Álvarez": { clubes_add: ["Atlético de Madrid"], club_actual: "Atlético de Madrid" },
-        "Dani Olmo": { clubes_add: ["FC Barcelona"], club_actual: "FC Barcelona" },
-        "Trent Alexander-Arnold": { clubes_add: ["Real Madrid"], club_actual: "Real Madrid" },
-        "Florian Wirtz": { clubes_add: ["Liverpool"], club_actual: "Liverpool" },
-        "Jhon Durán": { clubes_add: ["Al-Nassr"], club_actual: "Al-Nassr" }
-      };
-
-      const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-
-      Object.keys(window).forEach((k) => {
-        const val = window[k];
-        if (!Array.isArray(val) || val.length === 0) return;
-
-        val.forEach((item) => {
-          if (!item || typeof item !== "object") return;
-
-          if (item.nombre) {
-            const nombreLimpio = item.nombre.trim();
-            const fix = CORRECCIONES_JUGADORES[nombreLimpio];
-            if (fix) {
-              if (Array.isArray(item.clubes) && fix.clubes_add) {
-                fix.clubes_add.forEach((c) => {
-                  if (!item.clubes.some((ex) => norm(ex) === norm(c))) item.clubes.push(c);
-                });
-              }
-              if (item.club && fix.club_actual) item.club = fix.club_actual;
-              if (typeof item.titulos === "number" && fix.titulos_min && item.titulos < fix.titulos_min) {
-                item.titulos = fix.titulos_min;
-              }
-            }
-          }
-
-          ["izq", "der"].forEach((lado) => {
-            const p = item[lado];
-            if (p && p.nombre && norm(p.nombre) === "harry kane") {
-              const cat = norm(item.categoria || "");
-              if (cat.includes("titulo") || cat.includes("trofeo") || cat.includes("palmares")) {
-                if (typeof p.valor === "number" && p.valor < 5) p.valor = 5;
-              }
-            }
-          });
-        });
-      });
-    })();
-
     const FECHA_HOY = new Date().toISOString().slice(0, 10);
     const AYER_ISO = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
     const CLAVE_GRID_HOY = `futhub_grid_unico_${FECHA_HOY}`;
@@ -1444,7 +1391,7 @@
     function crearAvatarInicialesDataUri(nombre) {
       const ini = (nombre || "?").trim().split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase();
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
-        <rect width="80" height="80" rx="40" fill="#0f172a"/>
+        <rect width="80" height="80" fill="#0f172a"/>
         <text x="40" y="48" font-family="Arial,sans-serif" font-weight="900" font-size="26" text-anchor="middle" fill="#6ee7b7">${ini}</text>
       </svg>`;
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
@@ -1613,10 +1560,6 @@
         pill.classList.toggle("zero", val === 0);
       });
     }
-
-    actualizarMarcadorVisual(false);
-    actualizarPildorasRacha();
-    actualizarTarjetasHub();
 
     function actualizarMarcadorVisual(animar) {
       const el = document.getElementById("marcadorGlobal");
@@ -2411,6 +2354,345 @@
       navigator.clipboard.writeText(texto);
       alert("¡Resultado copiado!\n\n" + texto);
     }
+
+    // ==========================================
+    // MINIJUEGO 5: BUSCAMINAS FUTBOLERO
+    // ==========================================
+    let minesData = null, minesRonda = 0, minesPuntosBanco = 0, minesPozoRonda = 0;
+    let minesAciertosRonda = 0, minesEscudosVar = 2, minesVarArmado = false;
+    let minesReveladas = {}, minesRondaCerrada = false, minesHistorialRondas = [];
+    let minesTerminado = false, minesGano = false;
+
+    function obtenerEstadoHoyMines() {
+      const raw = localStorage.getItem(CLAVE_MINES_HOY);
+      return raw ? JSON.parse(raw) : null;
+    }
+
+    function guardarEstadoMines() {
+      if (!minesData) return;
+      localStorage.setItem(CLAVE_MINES_HOY, JSON.stringify({
+        meta: minesData.meta,
+        rondaActual: minesRonda,
+        puntosBanco: minesPuntosBanco,
+        pozoRonda: minesPozoRonda,
+        aciertosRonda: minesAciertosRonda,
+        escudosVar: minesEscudosVar,
+        reveladas: minesReveladas,
+        rondaCerrada: minesRondaCerrada,
+        historialRondas: minesHistorialRondas,
+        juegoTerminado: minesTerminado,
+        ganoPartida: minesGano
+      }));
+    }
+
+    function abrirMinesDesdeHub() {
+      const st = obtenerEstadoHoyMines();
+      if (st) cargarMines(st);
+      else mostrarVista("vistaSetupMines");
+    }
+
+    function comenzarNuevoMines() {
+      const st = obtenerEstadoHoyMines();
+      if (st) { cargarMines(st); return; }
+      cargarMines(null);
+    }
+
+    function setMensajeMines(texto, tipo = "") {
+      const el = document.getElementById("statusBannerMines");
+      el.className = `status-banner ${tipo}`;
+      el.innerText = texto;
+    }
+
+    function activarVarMines() {
+      if (minesTerminado || minesRondaCerrada || minesEscudosVar <= 0) return;
+      minesVarArmado = !minesVarArmado;
+      setMensajeMines(
+        minesVarArmado
+          ? "🛡️ Escudo VAR activado: haz clic sobre una carta sospechosa para analizarla sin riesgo."
+          : "",
+        minesVarArmado ? "info" : ""
+      );
+      renderizarTableroMines();
+    }
+
+    function cargarMines(estadoPrevio) {
+      minesData = apiObtenerPartidaBuscaminas();
+      minesVarArmado = false;
+      setMensajeMines("");
+
+      if (estadoPrevio) {
+        minesRonda = estadoPrevio.rondaActual || 0;
+        minesPuntosBanco = estadoPrevio.puntosBanco || 0;
+        minesPozoRonda = estadoPrevio.pozoRonda || 0;
+        minesAciertosRonda = estadoPrevio.aciertosRonda || 0;
+        minesEscudosVar = typeof estadoPrevio.escudosVar === "number" ? estadoPrevio.escudosVar : 2;
+        minesReveladas = estadoPrevio.reveladas || {};
+        minesRondaCerrada = !!estadoPrevio.rondaCerrada;
+        minesHistorialRondas = estadoPrevio.historialRondas || [];
+        minesTerminado = !!estadoPrevio.juegoTerminado;
+        minesGano = !!estadoPrevio.ganoPartida;
+      } else {
+        minesRonda = 0;
+        minesPuntosBanco = 0;
+        minesPozoRonda = 0;
+        minesAciertosRonda = 0;
+        minesEscudosVar = 2;
+        minesReveladas = {};
+        minesRondaCerrada = false;
+        minesHistorialRondas = [];
+        minesTerminado = false;
+        minesGano = false;
+      }
+
+      mostrarVista("vistaJuegoMines");
+      renderizarTableroMines();
+      guardarEstadoMines();
+    }
+
+    function renderizarTableroMines() {
+      const idxRonda = Math.min(minesRonda, 4);
+      const rondaObj = minesData.rondas[idxRonda];
+      const meta = minesData.meta;
+      const totalProyectado = minesPuntosBanco + minesPozoRonda;
+
+      document.getElementById("minesRondaNum").innerText = idxRonda + 1;
+      document.getElementById("minesPuntosBanco").innerText = minesPuntosBanco;
+      document.getElementById("minesPuntosPozo").innerText = `+${minesPozoRonda}`;
+      document.getElementById("minesMetaTxt").innerText = meta;
+      document.getElementById("minesProgresoTxt").innerText = `${minesPuntosBanco} / ${meta} pts` + (minesPozoRonda > 0 ? ` (+${minesPozoRonda} en juego)` : "");
+
+      const pct = Math.min((totalProyectado / meta) * 100, 100);
+      const fill = document.getElementById("minesGoalFill");
+      fill.style.width = `${pct}%`;
+      fill.classList.toggle("goal-met", totalProyectado >= meta);
+
+      document.getElementById("minesTituloRonda").innerText = rondaObj.titulo;
+      document.getElementById("minesAciertosRonda").innerText = minesAciertosRonda;
+
+      for (let i = 0; i < 5; i++) {
+        const dot = document.getElementById(`mdot-${i}`);
+        dot.className = "r-dot";
+        if (minesHistorialRondas[i] === "won") dot.classList.add("won");
+        else if (minesHistorialRondas[i] === "boom") dot.classList.add("fatal");
+        else if (i === idxRonda && !minesTerminado) dot.classList.add("active");
+      }
+
+      const btnVar = document.getElementById("btnVarMines");
+      btnVar.innerText = `🛡️ Escudo VAR (${minesEscudosVar})`;
+      btnVar.disabled = minesTerminado || minesRondaCerrada || minesEscudosVar <= 0;
+      btnVar.classList.toggle("armed", minesVarArmado && !btnVar.disabled);
+
+      const gridEl = document.getElementById("minesGrid");
+      gridEl.innerHTML = "";
+
+      rondaObj.cartas.forEach((carta, cIdx) => {
+        const estadoCarta = minesReveladas[String(cIdx)];
+        const card = document.createElement("div");
+        card.className = "mine-card";
+
+        if (minesVarArmado && !estadoCarta && !minesRondaCerrada && !minesTerminado) {
+          card.classList.add("var-armed");
+        }
+
+        let badgeHtml = "";
+        if (estadoCarta) {
+          card.classList.add("revealed");
+          if (estadoCarta === "safe") {
+            card.classList.add("safe");
+            badgeHtml = `<div class="mine-badge-overlay ok">✓</div>`;
+          } else if (estadoCarta === "bomb") {
+            card.classList.add("bomb");
+            badgeHtml = `<div class="mine-badge-overlay boom">💣</div>`;
+          } else if (estadoCarta === "var-saved") {
+            card.classList.add("var-saved");
+            badgeHtml = `<div class="mine-badge-overlay var">VAR</div>`;
+          } else if (estadoCarta === "missed-safe") {
+            card.classList.add("missed-safe");
+          }
+        }
+
+        const fallback = crearAvatarInicialesDataUri(carta.nombre);
+        const fotoUrl = obtenerFotoInicial(carta.nombre, "");
+
+        card.innerHTML = `
+          <div class="mine-photo-box">
+            <img src="${fotoUrl}" alt="${carta.nombre}" onerror="this.onerror=null;this.src='${fallback}'">
+            ${badgeHtml}
+          </div>
+          <div class="mine-name-bar">${carta.nombre}</div>
+        `;
+
+        const img = card.querySelector("img");
+        if (fotoUrl.startsWith("data:image")) hidratarFotoWiki(img, carta.nombre);
+
+        if (!estadoCarta && !minesRondaCerrada && !minesTerminado) {
+          card.onclick = () => clickCartaMines(cIdx);
+        }
+
+        gridEl.appendChild(card);
+      });
+
+      const actionsBar = document.getElementById("minesActionsBar");
+      const btnCashout = document.getElementById("btnCashoutMines");
+      const btnNext = document.getElementById("btnNextRoundMines");
+      const btnShare = document.getElementById("btnShareMines");
+
+      if (minesTerminado) {
+        actionsBar.style.display = "none";
+        btnShare.style.display = "block";
+      } else {
+        actionsBar.style.display = "flex";
+        btnShare.style.display = "none";
+        if (minesRondaCerrada) {
+          btnCashout.style.display = "none";
+          btnNext.style.display = "block";
+          btnNext.innerText = minesRonda >= 4 ? "Ver Resultado Final →" : `Siguiente Ronda (${minesRonda + 2}/5) →`;
+        } else {
+          btnCashout.style.display = "block";
+          btnNext.style.display = "none";
+          btnCashout.disabled = minesPozoRonda === 0;
+          btnCashout.innerText = `💰 Plantarse (+${minesPozoRonda} pts)`;
+        }
+      }
+    }
+
+    function revelarRestoRondaMines() {
+      const rondaObj = minesData.rondas[minesRonda];
+      rondaObj.cartas.forEach((carta, idx) => {
+        if (!minesReveladas[String(idx)]) {
+          minesReveladas[String(idx)] = carta.esMina ? "bomb" : "missed-safe";
+        }
+      });
+    }
+
+    function clickCartaMines(cIdx) {
+      if (minesTerminado || minesRondaCerrada || minesReveladas[String(cIdx)]) return;
+      const rondaObj = minesData.rondas[minesRonda];
+      const carta = rondaObj.cartas[cIdx];
+
+      if (minesVarArmado) {
+        minesVarArmado = false;
+        minesEscudosVar--;
+        if (carta.esMina) {
+          minesReveladas[String(cIdx)] = "var-saved";
+          setMensajeMines(`🛡️ ¡El VAR detectó que ${carta.nombre} era una MINA! Sigues con tu pozo intacto.`, "info");
+        } else {
+          minesReveladas[String(cIdx)] = "safe";
+          minesAciertosRonda++;
+          minesPozoRonda++;
+          setMensajeMines(`🛡️ VAR revisado: ¡${carta.nombre} SÍ cumple la consigna! (+1 pt)`, "ok");
+          if (minesAciertosRonda === 12) {
+            completarRondaPerfectaMines();
+            return;
+          }
+        }
+        renderizarTableroMines();
+        guardarEstadoMines();
+        return;
+      }
+
+      if (carta.esMina) {
+        minesReveladas[String(cIdx)] = "bomb";
+        const perdido = minesPozoRonda;
+        minesPozoRonda = 0;
+        minesRondaCerrada = true;
+        minesHistorialRondas.push("boom");
+        revelarRestoRondaMines();
+        setMensajeMines(`💥 ¡BOOM! ${carta.nombre} era una mina. Pierdes los ${perdido} pts acumulados en esta ronda.`, "err");
+        renderizarTableroMines();
+        guardarEstadoMines();
+        return;
+      }
+
+      minesReveladas[String(cIdx)] = "safe";
+      minesAciertosRonda++;
+      minesPozoRonda++;
+      setMensajeMines(`✅ ¡${carta.nombre} es correcto! Pozo: +${minesPozoRonda} pts.`, "ok");
+
+      if (minesAciertosRonda === 12) {
+        completarRondaPerfectaMines();
+        return;
+      }
+
+      renderizarTableroMines();
+      guardarEstadoMines();
+    }
+
+    function completarRondaPerfectaMines() {
+      const totalRonda = minesPozoRonda + 3;
+      minesPuntosBanco += totalRonda;
+      minesPozoRonda = 0;
+      minesRondaCerrada = true;
+      minesHistorialRondas.push("won");
+      revelarRestoRondaMines();
+      setMensajeMines(`🔥 ¡RONDA PERFECTA 12/12! Aseguras 12 pts + 3 pts BONUS (+${totalRonda} pts).`, "ok");
+      renderizarTableroMines();
+      guardarEstadoMines();
+    }
+
+    function plantarseRondaMines() {
+      if (minesTerminado || minesRondaCerrada || minesPozoRonda === 0) return;
+      const cobrado = minesPozoRonda;
+      minesPuntosBanco += cobrado;
+      minesPozoRonda = 0;
+      minesRondaCerrada = true;
+      minesHistorialRondas.push("won");
+      revelarRestoRondaMines();
+      setMensajeMines(`💰 ¡Te plantaste a tiempo! Aseguraste +${cobrado} pts en tu banco.`, "ok");
+      renderizarTableroMines();
+      guardarEstadoMines();
+    }
+
+    function siguienteRondaMines() {
+      if (!minesRondaCerrada || minesTerminado) return;
+      if (minesRonda >= 4) {
+        finalizarMines();
+        return;
+      }
+      minesRonda++;
+      minesPozoRonda = 0;
+      minesAciertosRonda = 0;
+      minesReveladas = {};
+      minesRondaCerrada = false;
+      minesVarArmado = false;
+      setMensajeMines("");
+      renderizarTableroMines();
+      guardarEstadoMines();
+    }
+
+    function finalizarMines() {
+      minesTerminado = true;
+      minesGano = minesPuntosBanco >= minesData.meta;
+      if (minesGano) {
+        golesFavor++;
+        localStorage.setItem("futhub_gf", golesFavor);
+        registrarVictoriaJuego("mines");
+        setMensajeMines(`🏆 ¡Meta alcanzada (${minesPuntosBanco}/${minesData.meta} pts)! Sumas 1 gol al marcador.`, "ok");
+      } else {
+        golesContra++;
+        localStorage.setItem("futhub_gc", golesContra);
+        setMensajeMines(`❌ Te quedaste en ${minesPuntosBanco}/${minesData.meta} pts. ¡Inténtalo mañana!`, "err");
+      }
+      actualizarMarcadorVisual(true);
+      renderizarTableroMines();
+      guardarEstadoMines();
+      actualizarTarjetasHub();
+    }
+
+    function compartirMines() {
+      const cuadritos = [0, 1, 2, 3, 4].map(i => minesHistorialRondas[i] === "won" ? "🟩" : "💥").join("");
+      const rachaM = obtenerRachaJuego("mines");
+      const texto = `💣 FutHub Buscaminas (${minesPuntosBanco}/${minesData.meta} pts) | 🔥 Racha: ${rachaM} | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
+      navigator.clipboard.writeText(texto);
+      alert("¡Resultado copiado!\n\n" + texto);
+    }
+
+    // ==========================================
+    // INICIALIZACIÓN GLOBAL AL CARGAR LA PÁGINA
+    // ==========================================
+    actualizarMarcadorVisual(false);
+    actualizarPildorasRacha();
+    actualizarTarjetasHub();
   </script>
 </body>
 </html>

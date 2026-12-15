@@ -11,6 +11,15 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FutHub" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "FutHub",
+    "alternateName": ["FutHub Grid", "FutHub11", "FutHub Minijuegos de Fútbol"],
+    "url": "https://futhub-six.vercel.app/"
+  }
+  </script>
   <style>
     :root {
       --bg: #080d1a;
@@ -125,7 +134,6 @@
     .card-body h3 { margin: 0 0 6px; font-size: 1.15rem; color: white; }
     .card-body p { margin: 0; font-size: 0.84rem; color: var(--muted); line-height: 1.4; }
 
-    /* SEO & Guía de juegos en portada */
     .seo-footer {
       margin-top: 34px; background: rgba(19, 28, 49, 0.55); border: 1px solid #1e293b;
       border-radius: 16px; padding: 20px 24px; color: var(--muted); font-size: 0.86rem;
@@ -161,7 +169,7 @@
       line-height: 1.1;
     }
     .ex-cell.ex-corner { background: #0f172a; color: var(--accent); font-size: 0.58rem; }
-    .ex-cell img.ex-crest { width: 24px; height: 24px; object-fit: contain; }
+    .ex-cell img.ex-crest { width: 26px; height: 26px; object-fit: contain; }
     .ex-cell img.ex-flag { width: 26px; height: 18px; object-fit: cover; border-radius: 2px; }
     .ex-cell.ex-filled { background: rgba(16, 185, 129, 0.18); border-color: var(--accent); color: #6ee7b7; }
     .ex-avatar {
@@ -218,9 +226,13 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; font-weight: 900; padding: 8px; color: #f8fafc;
       background: rgba(19, 28, 49, 0.85); border: 1px solid #26334d;
-      border-radius: 14px; min-height: 88px;
+      border-radius: 14px; min-height: 88px; gap: 4px;
     }
-    .header-cell img.crest { width: 48px; height: 48px; object-fit: contain; }
+    .header-cell img.crest { width: 46px; height: 46px; object-fit: contain; }
+    .header-cell .crest-label {
+      font-size: 0.62rem; font-weight: 800; color: #cbd5e1; line-height: 1.1;
+      max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
     .header-cell img.flag { width: 48px; height: 34px; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
     .trophy-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
     .trophy-icon { font-size: 1.55rem; line-height: 1; filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.4)); }
@@ -253,11 +265,6 @@
       width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
       border: 2px solid rgba(255,255,255,0.25); background: #0f172a;
     }
-    .player-initials {
-      width: 44px; height: 44px; border-radius: 50%; background: #0f172a;
-      display: flex; align-items: center; justify-content: center; font-weight: 900;
-      font-size: 0.9rem; border: 2px solid rgba(255,255,255,0.2);
-    }
 
     .tray-arena {
       position: relative; width: 100%; max-width: 490px; height: 390px;
@@ -284,7 +291,6 @@
     }
     .mystery-center.failed-center { border-color: var(--error); background: #450a0a; }
     .mystery-center img { width: 100%; height: 100%; object-fit: cover; }
-    .mystery-fallback-initials { font-size: 2rem; font-weight: 900; color: #f8fafc; margin-bottom: 14px; }
     .mystery-name-tag {
       position: absolute; bottom: 0; left: 0; right: 0;
       background: rgba(8, 13, 26, 0.9); color: #6ee7b7;
@@ -399,7 +405,6 @@
       align-items: center; justify-content: center; margin-bottom: 10px;
     }
     .facto-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .facto-initials { font-size: 1.8rem; font-weight: 900; color: #cbd5e1; }
     .facto-name { font-size: 1.15rem; font-weight: 900; color: white; margin-bottom: 4px; }
     .facto-cat { font-size: 0.8rem; color: var(--muted); font-weight: 700; margin-bottom: 14px; }
 
@@ -517,7 +522,6 @@
     }
 
     .node-player-img { width: 100%; height: 100%; object-fit: cover; }
-    .node-player-init { font-size: 0.95rem; font-weight: 900; color: #f8fafc; }
 
     .node-mini-flag {
       position: absolute; bottom: 0; right: 0; width: 20px; height: 14px;
@@ -575,15 +579,6 @@
       cursor: pointer; display: none;
     }
   </style>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "FutHub",
-  "alternateName": "FutHub Minijuegos de Fútbol",
-  "url": "https://futhub-six.vercel.app/"
-}
-</script>
 </head>
 <body>
 
@@ -1014,12 +1009,117 @@
     const CLAVE_FACTOS_HOY = `futhub_factos_unico_${FECHA_HOY}`;
     const CLAVE_F11_HOY = `futhub11_unico_${FECHA_HOY}`;
 
+    // ==========================================
+    // HELPER DE ESCUDOS SVG Y FOTOS WIKIMEDIA
+    // ==========================================
+    const COLORES_CLUBES = {
+      "Real Madrid": ["#ffffff", "#febe10", "RMA"],
+      "FC Barcelona": ["#a50044", "#004d98", "FCB"],
+      "Atlético de Madrid": ["#cb3524", "#ffffff", "ATM"],
+      "Manchester City": ["#6cabdd", "#1c2c5b", "MCI"],
+      "Manchester United": ["#da291c", "#fbe122", "MUN"],
+      "Liverpool": ["#c8102e", "#00b2a9", "LIV"],
+      "Arsenal": ["#ef0107", "#ffffff", "ARS"],
+      "Chelsea": ["#034694", "#ffffff", "CHE"],
+      "Tottenham Hotspur": ["#ffffff", "#132257", "TOT"],
+      "Bayern Munich": ["#dc052d", "#0066b2", "FCB"],
+      "Borussia Dortmund": ["#fde100", "#111111", "BVB"],
+      "Bayer Leverkusen": ["#e32221", "#111111", "B04"],
+      "Paris Saint-Germain": ["#004170", "#da291c", "PSG"],
+      "AS Monaco": ["#e51b23", "#ffffff", "ASM"],
+      "Olympique de Lyon": ["#ffffff", "#da291c", "OL"],
+      "Juventus": ["#111111", "#ffffff", "JUV"],
+      "Inter de Milán": ["#010e80", "#000000", "INT"],
+      "AC Milan": ["#fb090b", "#000000", "ACM"],
+      "Napoli": ["#12a0d7", "#ffffff", "NAP"],
+      "AS Roma": ["#8e1f2f", "#f0bc42", "ROM"],
+      "Fiorentina": ["#482e92", "#ffffff", "FIO"],
+      "Ajax": ["#d2122e", "#ffffff", "AJA"],
+      "PSV Eindhoven": ["#ed1c24", "#ffffff", "PSV"],
+      "FC Porto": ["#003893", "#ffffff", "FCP"],
+      "Benfica": ["#e83030", "#ffffff", "SLB"],
+      "Sporting CP": ["#008057", "#ffffff", "SCP"],
+      "River Plate": ["#ffffff", "#e4002b", "CARP"],
+      "Boca Juniors": ["#003b94", "#f3b229", "CABJ"],
+      "Flamengo": ["#c52613", "#000000", "FLA"],
+      "Santos": ["#ffffff", "#111111", "SAN"],
+      "Palmeiras": ["#006437", "#ffffff", "PAL"],
+      "Sevilla": ["#ffffff", "#d4021d", "SEV"],
+      "Real Sociedad": ["#0067b1", "#ffffff", "RSO"],
+      "Athletic Club": ["#ee2523", "#ffffff", "ATH"],
+      "Junior de Barranquilla": ["#e30613", "#ffffff", "JUN"],
+      "Atlético Nacional": ["#008f39", "#ffffff", "NAL"],
+      "Al-Hilal": ["#0055a5", "#ffffff", "HIL"],
+      "Al-Nassr": ["#febe10", "#003399", "NAS"],
+      "Inter Miami": ["#f7b5cd", "#111111", "MIA"]
+    };
+
+    function crearEscudoSvgDataUri(club) {
+      const limpio = (club || "").trim();
+      const cfg = COLORES_CLUBES[limpio];
+      const c1 = cfg ? cfg[0] : "#1e293b";
+      const c2 = cfg ? cfg[1] : "#38bdf8";
+      const sigla = cfg ? cfg[2] : (limpio.replace(/[^A-Z]/g, "").slice(0, 3) || limpio.slice(0, 3).toUpperCase());
+      const textoColor = (c1 === "#ffffff" || c1 === "#fde100" || c1 === "#febe10" || c1 === "#f7b5cd") ? "#0f172a" : "#ffffff";
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+        <path d="M32 4 L56 14 V31 C56 47 44 56 32 60 C20 56 8 47 8 31 V14 Z" fill="${c1}" stroke="${c2}" stroke-width="5" stroke-linejoin="round"/>
+        <text x="32" y="38" font-family="Arial,sans-serif" font-weight="900" font-size="14" text-anchor="middle" fill="${textoColor}">${sigla}</text>
+      </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    function obtenerEscudoSeguro(club, urlOriginal) {
+      if (urlOriginal && urlOriginal.startsWith("http") && !urlOriginal.includes("127.0.0.1") && !urlOriginal.includes("localhost")) {
+        return urlOriginal;
+      }
+      return crearEscudoSvgDataUri(club);
+    }
+
+    const CACHE_FOTOS_WIKI = {};
+    function crearAvatarInicialesDataUri(nombre) {
+      const ini = (nombre || "?").trim().split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+        <rect width="80" height="80" rx="40" fill="#0f172a"/>
+        <text x="40" y="48" font-family="Arial,sans-serif" font-weight="900" font-size="26" text-anchor="middle" fill="#6ee7b7">${ini}</text>
+      </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    async function hidratarFotoWiki(imgEl, nombre) {
+      if (!imgEl || !nombre) return;
+      const limpio = nombre.trim();
+      if (CACHE_FOTOS_WIKI[limpio]) {
+        if (CACHE_FOTOS_WIKI[limpio] !== "NONE") imgEl.src = CACHE_FOTOS_WIKI[limpio];
+        return;
+      }
+      try {
+        const res = await fetch(`https://es.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(limpio)}`);
+        if (!res.ok) { CACHE_FOTOS_WIKI[limpio] = "NONE"; return; }
+        const data = await res.json();
+        if (data.thumbnail && data.thumbnail.source) {
+          CACHE_FOTOS_WIKI[limpio] = data.thumbnail.source;
+          imgEl.src = data.thumbnail.source;
+        } else {
+          CACHE_FOTOS_WIKI[limpio] = "NONE";
+        }
+      } catch (e) {}
+    }
+
+    function obtenerFotoInicial(nombre, fotoPropia) {
+      const limpio = (nombre || "").trim();
+      if (CACHE_FOTOS_WIKI[limpio] && CACHE_FOTOS_WIKI[limpio] !== "NONE") return CACHE_FOTOS_WIKI[limpio];
+      if (fotoPropia && fotoPropia.startsWith("http") && !fotoPropia.includes("127.0.0.1") && !fotoPropia.includes("localhost")) {
+        return fotoPropia;
+      }
+      return crearAvatarInicialesDataUri(limpio);
+    }
+
     // Ejemplo visual del Grid
     document.getElementById("exampleGridMini").innerHTML = `
       <div class="ex-cell ex-corner">FUTHUB<br>GRID</div>
-      <div class="ex-cell"><img class="ex-crest" src="${obtenerUrlEscudo('Real Madrid')}" alt="Real Madrid"></div>
-      <div class="ex-cell"><img class="ex-crest" src="${obtenerUrlEscudo('FC Barcelona')}" alt="Barcelona"></div>
-      <div class="ex-cell"><img class="ex-crest" src="${obtenerUrlEscudo('Manchester City')}" alt="Man City"></div>
+      <div class="ex-cell"><img class="ex-crest" src="${crearEscudoSvgDataUri('Real Madrid')}" alt="Real Madrid"></div>
+      <div class="ex-cell"><img class="ex-crest" src="${crearEscudoSvgDataUri('FC Barcelona')}" alt="Barcelona"></div>
+      <div class="ex-cell"><img class="ex-crest" src="${crearEscudoSvgDataUri('Manchester City')}" alt="Man City"></div>
       <div class="ex-cell"><img class="ex-flag" src="https://flagcdn.com/w80/br.png" alt="Brasil"></div>
       <div class="ex-cell ex-filled"><div class="ex-avatar">VJ</div>Vinícius</div>
       <div class="ex-cell"></div>
@@ -1087,7 +1187,7 @@
       localStorage.setItem("futhub_racha", "0");
     }
     document.getElementById("rachaGlobal").innerText = `🔥 ${rachaDias}`;
-    
+
     function registrarVictoriaRacha() {
       const ult = localStorage.getItem("futhub_ultimo_win") || "";
       if (ult !== FECHA_HOY) {
@@ -1189,11 +1289,19 @@
     function guardarEstadoGrid() { localStorage.setItem(CLAVE_GRID_HOY, JSON.stringify({ dificultad: dificultadActual, usaTiempo, tiempoRestante, aciertos, juegoTerminado, ganoPartida, usados, celdasGuardadas })); }
     function abrirGridDesdeHub() { const st = obtenerEstadoHoyGrid(); if (st) cargarTablero(st.dificultad, st.usaTiempo, st.tiempoRestante, st); else mostrarVista("vistaSetupGrid"); }
     function comenzarNuevoGrid() { const st = obtenerEstadoHoyGrid(); if (st) { cargarTablero(st.dificultad, st.usaTiempo, st.tiempoRestante, st); return; } cargarTablero(dificultadSeleccionada, tiempoSeleccionado > 0, tiempoSeleccionado, null); }
+
     function renderEncabezado(item) {
-      if (item.tipo === "club") return `<img class="crest" src="${item.img}" alt="${item.valor}" title="${item.valor}">`;
-      if (item.tipo === "pais") return `<img class="flag" src="${item.img}" alt="${item.valor}" title="${item.valor}">`;
+      if (item.tipo === "club") {
+        const fallbackSvg = crearEscudoSvgDataUri(item.valor);
+        const src = obtenerEscudoSeguro(item.valor, item.img);
+        return `<img class="crest" src="${src}" alt="${item.valor}" title="${item.valor}" onerror="this.onerror=null;this.src='${fallbackSvg}'"><span class="crest-label">${item.valor}</span>`;
+      }
+      if (item.tipo === "pais") {
+        return `<img class="flag" src="${item.img}" alt="${item.valor}" title="${item.valor}"><span class="crest-label">${item.valor}</span>`;
+      }
       return `<div class="trophy-badge"><span class="trophy-icon">${item.icono || "🏆"}</span><span class="trophy-title">${item.texto}</span></div>`;
     }
+
     function setMensaje(texto, tipo = "") { const el = document.getElementById("statusBanner"); el.className = `status-banner ${tipo}`; el.innerText = texto; }
     function iniciarCronometro() {
       clearInterval(intervaloReloj);
@@ -1256,15 +1364,15 @@
         guardarEstadoGrid(); iniciarCronometro(); document.getElementById("buscador").focus();
       }
     }
+
     function renderJugadorEnCelda(celdaEl, nombre, foto) {
-      const iniciales = nombre.split(" ").map(p => p[0]).slice(0, 2).join("");
-      const fotoUrl = foto || obtenerUrlFoto(nombre);
-      if (!fotoUrl) {
-        celdaEl.innerHTML = `<div class="player-initials">${iniciales}</div><span>${nombre}</span>`;
-        return;
-      }
-      celdaEl.innerHTML = `<img class="player-avatar" src="${fotoUrl}" alt="" onerror="this.outerHTML='<div class=\\'player-initials\\'>${iniciales}</div>'"><span>${nombre}</span>`;
+      const fallback = crearAvatarInicialesDataUri(nombre);
+      const fotoUrl = obtenerFotoInicial(nombre, foto);
+      celdaEl.innerHTML = `<img class="player-avatar" src="${fotoUrl}" alt="" onerror="this.onerror=null;this.src='${fallback}'"><span>${nombre.trim()}</span>`;
+      const img = celdaEl.querySelector("img");
+      if (fotoUrl.startsWith("data:image")) hidratarFotoWiki(img, nombre);
     }
+
     function buscar(texto) {
       limpiarSeleccionPendiente();
       const cont = document.getElementById("sugerencias");
@@ -1276,13 +1384,13 @@
       sugerenciasActuales.forEach((j, idx) => {
         const div = document.createElement("div");
         div.className = "suggestion-item" + (idx === 0 ? " active-match" : "");
-        div.innerHTML = `<span>${j.nombre}</span>` + (idx === 0 ? `<span class="enter-hint">Enter ↵</span>` : "");
-        div.onclick = () => evaluarJugador(j.id, j.nombre);
+        div.innerHTML = `<span>${j.nombre.trim()}</span>` + (idx === 0 ? `<span class="enter-hint">Enter ↵</span>` : "");
+        div.onclick = () => evaluarJugador(j.id, j.nombre.trim());
         cont.appendChild(div);
       });
       cont.style.display = "block";
     }
-    function manejarTecla(e) { if (e.key === "Enter" && sugerenciasActuales.length > 0) { e.preventDefault(); evaluarJugador(sugerenciasActuales[0].id, sugerenciasActuales[0].nombre); } }
+    function manejarTecla(e) { if (e.key === "Enter" && sugerenciasActuales.length > 0) { e.preventDefault(); evaluarJugador(sugerenciasActuales[0].id, sugerenciasActuales[0].nombre.trim()); } }
     function limpiarSeleccionPendiente() {
       seleccionPendiente = null;
       document.querySelectorAll(".selectable-target").forEach(el => { el.classList.remove("selectable-target"); el.onclick = null; if (!el.classList.contains("solved")) el.innerText = ""; });
@@ -1295,20 +1403,20 @@
       const disponibles = (data.celdas || []).filter(c => !celdasGuardadas[`${c.fila}-${c.col}`]);
       if (disponibles.length === 0) {
         input.classList.remove("input-error"); void input.offsetWidth; input.classList.add("input-error");
-        setMensaje(`❌ ${data.nombre} no encaja en ninguna casilla libre.`, "err");
+        setMensaje(`❌ ${data.nombre.trim()} no encaja en ninguna casilla libre.`, "err");
         input.select(); return;
       }
-      if (disponibles.length === 1) { colocarJugadorEnCeldas(jugadorId, data.nombre, data.foto, [disponibles[0]], `✅ ¡${data.nombre} validado!`); return; }
+      if (disponibles.length === 1) { colocarJugadorEnCeldas(jugadorId, data.nombre.trim(), data.foto, [disponibles[0]], `✅ ¡${data.nombre.trim()} validado!`); return; }
       const criticas = disponibles.filter(c => c.otros_disponibles === 0);
-      if (criticas.length >= 2) { colocarJugadorEnCeldas(jugadorId, data.nombre, data.foto, criticas, `⚡ ¡${data.nombre} rellenó ${criticas.length} casillas donde era la única opción!`); return; }
-      if (criticas.length === 1) { colocarJugadorEnCeldas(jugadorId, data.nombre, data.foto, [criticas[0]], `✅ ${data.nombre} ubicado en la única casilla sin otro reemplazo.`); return; }
+      if (criticas.length >= 2) { colocarJugadorEnCeldas(jugadorId, data.nombre.trim(), data.foto, criticas, `⚡ ¡${data.nombre.trim()} rellenó ${criticas.length} casillas donde era la única opción!`); return; }
+      if (criticas.length === 1) { colocarJugadorEnCeldas(jugadorId, data.nombre.trim(), data.foto, [criticas[0]], `✅ ${data.nombre.trim()} ubicado en la única casilla sin otro reemplazo.`); return; }
 
-      seleccionPendiente = { jugadorId, nombre: data.nombre, foto: data.foto };
-      setMensaje(`👆 ${data.nombre} sirve en ${disponibles.length} casillas. Haz clic donde ponerlo:`, "info");
+      seleccionPendiente = { jugadorId, nombre: data.nombre.trim(), foto: data.foto };
+      setMensaje(`👆 ${data.nombre.trim()} sirve en ${disponibles.length} casillas. Haz clic donde ponerlo:`, "info");
       disponibles.forEach(c => {
         const celdaEl = document.getElementById(`cell-${c.fila}-${c.col}`);
         celdaEl.classList.add("selectable-target"); celdaEl.innerText = "Poner aquí";
-        celdaEl.onclick = () => colocarJugadorEnCeldas(jugadorId, data.nombre, data.foto, [c], `✅ ¡${data.nombre} validado!`);
+        celdaEl.onclick = () => colocarJugadorEnCeldas(jugadorId, data.nombre.trim(), data.foto, [c], `✅ ¡${data.nombre.trim()} validado!`);
       });
     }
     function colocarJugadorEnCeldas(jugadorId, nombre, foto, listaCeldas, mensajeExito) {
@@ -1336,9 +1444,9 @@
           const key = `${f}-${c}`;
           if (!celdasGuardadas[key]) {
             const sol = soluciones[key];
-            celdasGuardadas[key] = { nombre: sol.nombre, foto: sol.foto, tipo: "revealed" };
+            celdasGuardadas[key] = { nombre: sol.nombre.trim(), foto: sol.foto, tipo: "revealed" };
             const celdaEl = document.getElementById(`cell-${key}`);
-            celdaEl.classList.add("revealed"); renderJugadorEnCelda(celdaEl, sol.nombre, sol.foto);
+            celdaEl.classList.add("revealed"); renderJugadorEnCelda(celdaEl, sol.nombre.trim(), sol.foto);
           }
         }
       }
@@ -1349,10 +1457,15 @@
       document.getElementById("btnGiveUp").style.display = "none";
       document.getElementById("searchDock").style.display = "none";
       document.getElementById("btnShare").style.display = "block";
-      if (gano) { golesFavor++; localStorage.setItem("futhub_gf", golesFavor); }
-      else { golesContra++; localStorage.setItem("futhub_gc", golesContra); }
+      if (gano) {
+        golesFavor++;
+        localStorage.setItem("futhub_gf", golesFavor);
+        registrarVictoriaRacha();
+      } else {
+        golesContra++;
+        localStorage.setItem("futhub_gc", golesContra);
+      }
       actualizarMarcadorVisual(true); guardarEstadoGrid(); actualizarTarjetasHub();
-      registrarVictoriaRacha();
     }
     function compartir() {
       let filas = [];
@@ -1361,7 +1474,7 @@
         for (let c = 0; c < 3; c++) { const info = celdasGuardadas[`${f}-${c}`]; linea += info && info.tipo === "solved" ? "🟩" : "⬛"; }
         filas.push(linea);
       }
-      const texto = `⚽ FutHub Grid [${dificultadActual.toUpperCase()}] (${aciertos}/9) | Marcador ${golesFavor}-${golesContra}\n${filas.join("\n")}\nJuega en: ${window.location.href}`;
+      const texto = `⚽ FutHub Grid [${dificultadActual.toUpperCase()}] (${aciertos}/9) | 🔥 Racha: ${rachaDias} | Marcador ${golesFavor}-${golesContra}\n${filas.join("\n")}\nJuega en: ${window.location.href}`;
       navigator.clipboard.writeText(texto);
       alert("¡Resultado copiado!\n\n" + texto);
     }
@@ -1406,10 +1519,12 @@
       center.classList.remove("solved-center", "failed-center");
       if (trayTerminado) {
         center.classList.add(trayGano ? "solved-center" : "failed-center");
-        const iniciales = trayReto.nombre.split(" ").map(p => p[0]).slice(0, 2).join("");
-        const fotoUrl = trayReto.foto || obtenerUrlFoto(trayReto.nombre);
-        if (!fotoUrl) { center.innerHTML = `<div class="mystery-fallback-initials">${iniciales}</div><div class="mystery-name-tag">${trayReto.nombre}</div>`; }
-        else { center.innerHTML = `<img src="${fotoUrl}" alt="" onerror="this.outerHTML='<div class=\\'mystery-fallback-initials\\'>${iniciales}</div>'"><div class="mystery-name-tag">${trayReto.nombre}</div>`; }
+        const nombreLimpio = trayReto.nombre.trim();
+        const fallback = crearAvatarInicialesDataUri(nombreLimpio);
+        const fotoUrl = obtenerFotoInicial(nombreLimpio, trayReto.foto);
+        center.innerHTML = `<img src="${fotoUrl}" alt="" onerror="this.onerror=null;this.src='${fallback}'"><div class="mystery-name-tag">${nombreLimpio}</div>`;
+        const img = center.querySelector("img");
+        if (fotoUrl.startsWith("data:image")) hidratarFotoWiki(img, nombreLimpio);
       } else {
         center.innerHTML = `<svg viewBox="0 0 100 110" width="90" height="100"><circle cx="50" cy="36" r="21" fill="#cbd5e1"/><path d="M16 104 C16 74, 84 74, 84 104 Z" fill="#cbd5e1"/><text x="50" y="45" font-size="28" font-weight="900" fill="#1e293b" text-anchor="middle">?</text></svg>`;
       }
@@ -1451,13 +1566,13 @@
       traySugerencias.forEach((j, idx) => {
         const div = document.createElement("div");
         div.className = "suggestion-item" + (idx === 0 ? " active-match" : "");
-        div.innerHTML = `<span>${j.nombre}</span>` + (idx === 0 ? `<span class="enter-hint">Enter ↵</span>` : "");
-        div.onclick = () => intentarAdivinarTray(j.id, j.nombre);
+        div.innerHTML = `<span>${j.nombre.trim()}</span>` + (idx === 0 ? `<span class="enter-hint">Enter ↵</span>` : "");
+        div.onclick = () => intentarAdivinarTray(j.id, j.nombre.trim());
         cont.appendChild(div);
       });
       cont.style.display = "block";
     }
-    function manejarTeclaTray(e) { if (e.key === "Enter" && traySugerencias.length > 0) { e.preventDefault(); intentarAdivinarTray(traySugerencias[0].id, traySugerencias[0].nombre); } }
+    function manejarTeclaTray(e) { if (e.key === "Enter" && traySugerencias.length > 0) { e.preventDefault(); intentarAdivinarTray(traySugerencias[0].id, traySugerencias[0].nombre.trim()); } }
     function saltarPistaTray() {
       if (trayTerminado) return;
       trayIntentos--;
@@ -1469,7 +1584,7 @@
       if (trayTerminado) return;
       const input = document.getElementById("buscadorTray");
       input.value = nombreSugerido; document.getElementById("sugerenciasTray").style.display = "none";
-      if (jugadorId === trayReto.jugador_id) { trayRevelados = 4; setMensajeTray(`🎉 ¡Correcto! Era ${trayReto.nombre}.`, "ok"); finalizarTrayectoria(true); return; }
+      if (jugadorId === trayReto.jugador_id) { trayRevelados = 4; setMensajeTray(`🎉 ¡Correcto! Era ${trayReto.nombre.trim()}.`, "ok"); finalizarTrayectoria(true); return; }
       trayIntentos--; trayFallos.push({ id: jugadorId, nombre: nombreSugerido });
       input.classList.remove("input-error"); void input.offsetWidth; input.classList.add("input-error");
       input.value = ""; traySugerencias = [];
@@ -1477,19 +1592,26 @@
       if (trayRevelados < 4) { trayRevelados++; setMensajeTray(`❌ No es ${nombreSugerido}. Se voltea la camiseta #${trayRevelados}.`, "err"); }
       renderizarTableroTrayectoria(); guardarEstadoTray(); input.focus();
     }
-    function rendirseTrayectoria() { if (trayTerminado) return; trayRevelados = 4; setMensajeTray(`🏳️ Fin del reto. El futbolista era ${trayReto.nombre}.`, "err"); finalizarTrayectoria(false); }
+    function rendirseTrayectoria() { if (trayTerminado) return; trayRevelados = 4; setMensajeTray(`🏳️ Fin del reto. El futbolista era ${trayReto.nombre.trim()}.`, "err"); finalizarTrayectoria(false); }
     function finalizarTrayectoria(gano) {
       trayTerminado = true; trayGano = gano; clearInterval(trayIntervalo); renderizarTableroTrayectoria();
       document.getElementById("btnGiveUpTray").style.display = "none";
       document.getElementById("searchDockTray").style.display = "none";
       document.getElementById("btnShareTray").style.display = "block";
-      if (gano) { golesFavor++; localStorage.setItem("futhub_gf", golesFavor); } else { golesContra++; localStorage.setItem("futhub_gc", golesContra); }
-      actualizarMarcadorVisual(true); guardarEstadoTray(); actualizarTarjetasHub();registrarVictoriaRacha();
+      if (gano) {
+        golesFavor++;
+        localStorage.setItem("futhub_gf", golesFavor);
+        registrarVictoriaRacha();
+      } else {
+        golesContra++;
+        localStorage.setItem("futhub_gc", golesContra);
+      }
+      actualizarMarcadorVisual(true); guardarEstadoTray(); actualizarTarjetasHub();
     }
     function compartirTray() {
       const intentosUsados = 4 - trayIntentos + (trayGano ? 1 : 0);
       const estadoTxt = trayGano ? `Adivinado en ${intentosUsados}/4 intentos` : "No adivinado (X/4)";
-      const texto = `🛤️ FutHub Trayectoria [${trayDifActual.toUpperCase()}] — ${estadoTxt} | Marcador ${golesFavor}-${golesContra}\nJuega en: ${window.location.href}`;
+      const texto = `🛤️ FutHub Trayectoria [${trayDifActual.toUpperCase()}] — ${estadoTxt} | 🔥 Racha: ${rachaDias} | Marcador ${golesFavor}-${golesContra}\nJuega en: ${window.location.href}`;
       navigator.clipboard.writeText(texto);
       alert("¡Resultado copiado!\n\n" + texto);
     }
@@ -1521,10 +1643,12 @@
     }
     function setMensajeFactos(texto, tipo = "") { const el = document.getElementById("statusBannerFactos"); el.className = `status-banner ${tipo}`; el.innerText = texto; }
     function renderAvatarFacto(contenedorEl, nombre, foto) {
-      const iniciales = nombre.split(" ").map(p => p[0]).slice(0, 2).join("");
-      const fotoUrl = foto || obtenerUrlFoto(nombre);
-      if (!fotoUrl) { contenedorEl.innerHTML = `<div class="facto-initials">${iniciales}</div>`; return; }
-      contenedorEl.innerHTML = `<img src="${fotoUrl}" alt="" onerror="this.outerHTML='<div class=\\'facto-initials\\'>${iniciales}</div>'">`;
+      const limpio = nombre.trim();
+      const fallback = crearAvatarInicialesDataUri(limpio);
+      const fotoUrl = obtenerFotoInicial(limpio, foto);
+      contenedorEl.innerHTML = `<img src="${fotoUrl}" alt="" onerror="this.onerror=null;this.src='${fallback}'">`;
+      const img = contenedorEl.querySelector("img");
+      if (fotoUrl.startsWith("data:image")) hidratarFotoWiki(img, limpio);
     }
     function actualizarIndicadoresRonda() {
       document.getElementById("dueloNumFactos").innerText = Math.min(factosRonda + 1, 5);
@@ -1546,11 +1670,11 @@
       document.getElementById("factoCardIzq").className = "facto-card";
       document.getElementById("factoCardDer").className = "facto-card";
       renderAvatarFacto(document.getElementById("factoImgIzq"), duelo.izq.nombre, duelo.izq.foto);
-      document.getElementById("factoNameIzq").innerText = duelo.izq.nombre;
+      document.getElementById("factoNameIzq").innerText = duelo.izq.nombre.trim();
       document.getElementById("factoCatIzq").innerText = duelo.categoria;
       document.getElementById("factoValIzq").innerText = duelo.izq.valor;
       renderAvatarFacto(document.getElementById("factoImgDer"), duelo.der.nombre, duelo.der.foto);
-      document.getElementById("factoNameDer").innerText = duelo.der.nombre;
+      document.getElementById("factoNameDer").innerText = duelo.der.nombre.trim();
       document.getElementById("factoCatDer").innerText = duelo.categoria;
       const btnsBox = document.getElementById("factoBtnsBox"), valDerEl = document.getElementById("factoValDer"), subDerEl = document.getElementById("factoSubDer");
       if (factosTerminado) {
@@ -1562,7 +1686,7 @@
         btnsBox.style.display = "flex";
         document.getElementById("btnHigher").disabled = false; document.getElementById("btnLower").disabled = false;
         valDerEl.style.display = "none"; valDerEl.className = "facto-stat-num";
-        subDerEl.innerText = `¿Tiene más o menos que ${duelo.izq.nombre}?`;
+        subDerEl.innerText = `¿Tiene más o menos que ${duelo.izq.nombre.trim()}?`;
       }
     }
     function cargarFactos(conReloj, segundosIniciales, estadoPrevio) {
@@ -1608,21 +1732,21 @@
           factosAciertos++; factosHistorial.push("won");
           vs.className = "vs-badge vs-ok"; vs.innerText = "✓"; valDerEl.classList.add("revealed-ok");
           document.getElementById("factoCardDer").classList.add("win-border");
-          setMensajeFactos(`✅ ¡Correcto! ${duelo.der.nombre} tiene ${vDer}.`, "ok");
+          setMensajeFactos(`✅ ¡Correcto! ${duelo.der.nombre.trim()} tiene ${vDer}.`, "ok");
           if (factosRonda === 4) { actualizarIndicadoresRonda(); finalizarFactos(true); }
           else { factosRonda++; guardarEstadoFactos(); setTimeout(() => { setMensajeFactos(""); factosBloqueadoClick = false; renderizarDueloActual(); }, 1150); }
         } else if (!factosEscudoUsado) {
           factosEscudoUsado = true; factosHistorial.push("lost");
           vs.className = "vs-badge vs-var"; vs.innerText = "VAR"; valDerEl.classList.add("revealed-err");
           document.getElementById("factoCardDer").classList.add("var-border");
-          setMensajeFactos(`🛡️ ¡Te salvó el Escudo VAR! ${duelo.der.nombre} tiene ${vDer}. Ya no tienes margen de error.`, "info");
+          setMensajeFactos(`🛡️ ¡Te salvó el Escudo VAR! ${duelo.der.nombre.trim()} tiene ${vDer}. Ya no tienes margen de error.`, "info");
           if (factosRonda === 4) { actualizarIndicadoresRonda(); finalizarFactos(true); }
           else { factosRonda++; guardarEstadoFactos(); setTimeout(() => { setMensajeFactos(""); factosBloqueadoClick = false; renderizarDueloActual(); }, 1500); }
         } else {
           factosHistorial.push("fatal");
           vs.className = "vs-badge vs-err"; vs.innerText = "✕"; valDerEl.classList.add("revealed-err");
           document.getElementById("factoCardDer").classList.add("loss-border");
-          setMensajeFactos(`❌ Segundo fallo: ${duelo.der.nombre} tiene ${vDer} (${duelo.categoria}).`, "err");
+          setMensajeFactos(`❌ Segundo fallo: ${duelo.der.nombre.trim()} tiene ${vDer} (${duelo.categoria}).`, "err");
           actualizarIndicadoresRonda(); finalizarFactos(false);
         }
       }, 550);
@@ -1631,15 +1755,20 @@
       factosTerminado = true; factosGano = gano; clearInterval(factosIntervalo);
       document.getElementById("btnShareFactos").style.display = "block";
       if (gano) {
-        golesFavor++; localStorage.setItem("futhub_gf", golesFavor);
+        golesFavor++;
+        localStorage.setItem("futhub_gf", golesFavor);
+        registrarVictoriaRacha();
         const sello = factosAciertos === 5 ? "5/5 PERFECTO" : "4/5 CON ESCUDO VAR";
         setMensajeFactos(`🏆 ¡Reto superado (${sello})! Sumas 1 gol al marcador.`, "ok");
-      } else { golesContra++; localStorage.setItem("futhub_gc", golesContra); }
-      actualizarMarcadorVisual(true); guardarEstadoFactos(); actualizarTarjetasHub();registrarVictoriaRacha();
+      } else {
+        golesContra++;
+        localStorage.setItem("futhub_gc", golesContra);
+      }
+      actualizarMarcadorVisual(true); guardarEstadoFactos(); actualizarTarjetasHub();
     }
     function compartirFactos() {
       const cuadritos = [0, 1, 2, 3, 4].map(i => factosHistorial[i] === "won" ? "🟩" : factosHistorial[i] === "lost" ? "🟨" : factosHistorial[i] === "fatal" ? "🟥" : "⬛").join("");
-      const texto = `⚡ FutHub FútFactos (${factosAciertos}/5) | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
+      const texto = `⚡ FutHub FútFactos (${factosAciertos}/5) | 🔥 Racha: ${rachaDias} | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
       navigator.clipboard.writeText(texto);
       alert("¡Resultado copiado!\n\n" + texto);
     }
@@ -1700,13 +1829,13 @@
 
         if (info) {
           node.classList.add(info.tipo === "solved" ? "solved-slot" : "revealed-slot");
-          const iniciales = info.nombre.split(" ").map(p => p[0]).slice(0, 2).join("");
-          const fotoUrl = info.foto || obtenerUrlFoto(info.nombre);
+          const limpio = info.nombre.trim();
+          const fallback = crearAvatarInicialesDataUri(limpio);
+          const fotoUrl = obtenerFotoInicial(limpio, info.foto);
           const flagHtml = info.bandera ? `<img class="node-mini-flag" src="${info.bandera}" alt="${info.pais}">` : "";
-          const avatarHtml = fotoUrl
-            ? `<img class="node-player-img" src="${fotoUrl}" alt="" onerror="this.outerHTML='<span class=\\'node-player-init\\'>${iniciales}</span>'">`
-            : `<span class="node-player-init">${iniciales}</span>`;
-          node.innerHTML = `<div class="node-circle">${avatarHtml}${flagHtml}</div><div class="node-label" title="${info.nombre} (${s.pos})">${s.pos} · ${info.nombre}</div>`;
+          node.innerHTML = `<div class="node-circle"><img class="node-player-img" src="${fotoUrl}" alt="" onerror="this.onerror=null;this.src='${fallback}'">${flagHtml}</div><div class="node-label" title="${limpio} (${s.pos})">${s.pos} · ${limpio}</div>`;
+          const img = node.querySelector(".node-player-img");
+          if (fotoUrl.startsWith("data:image")) hidratarFotoWiki(img, limpio);
         } else {
           node.innerHTML = `<div class="node-circle">${s.pos}</div>`;
           if (f11TargetsPendientes.includes(s.id) && f11JugadorPendiente && !f11Terminado) {
@@ -1769,13 +1898,13 @@
         const div = document.createElement("div");
         div.className = "suggestion-item" + (idx === 0 ? " active-match" : "");
         const posTxt = (j.posiciones || []).join("/");
-        div.innerHTML = `<span>${j.nombre} <small style="opacity:0.75;">(${j.pais} · ${posTxt})</small></span>` + (idx === 0 ? `<span class="enter-hint">Enter ↵</span>` : "");
-        div.onclick = () => evaluarJugadorF11(j.id, j.nombre);
+        div.innerHTML = `<span>${j.nombre.trim()} <small style="opacity:0.75;">(${j.pais} · ${posTxt})</small></span>` + (idx === 0 ? `<span class="enter-hint">Enter ↵</span>` : "");
+        div.onclick = () => evaluarJugadorF11(j.id, j.nombre.trim());
         cont.appendChild(div);
       });
       cont.style.display = "block";
     }
-    function manejarTeclaF11(e) { if (e.key === "Enter" && f11Sugerencias.length > 0) { e.preventDefault(); evaluarJugadorF11(f11Sugerencias[0].id, f11Sugerencias[0].nombre); } }
+    function manejarTeclaF11(e) { if (e.key === "Enter" && f11Sugerencias.length > 0) { e.preventDefault(); evaluarJugadorF11(f11Sugerencias[0].id, f11Sugerencias[0].nombre.trim()); } }
     function evaluarJugadorF11(jugadorId, nombreSugerido) {
       if (f11Terminado) return;
       const input = document.getElementById("buscadorF11");
@@ -1788,12 +1917,12 @@
       const disponibles = (data.slots_validos || []).filter(sid => !f11SlotsGuardados[String(sid)]);
       if (disponibles.length === 0) {
         input.classList.remove("input-error"); void input.offsetWidth; input.classList.add("input-error");
-        setMensajeF11(`❌ Las posiciones de ${data.nombre} (${data.posiciones.join("/")}) ya están ocupadas.`, "err"); input.select(); return;
+        setMensajeF11(`❌ Las posiciones de ${data.nombre.trim()} (${data.posiciones.join("/")}) ya están ocupadas.`, "err"); input.select(); return;
       }
-      if (disponibles.length === 1) { colocarJugadorF11(jugadorId, data.nombre, data.foto, f11PaisTurno.pais, f11PaisTurno.bandera, disponibles[0]); return; }
+      if (disponibles.length === 1) { colocarJugadorF11(jugadorId, data.nombre.trim(), data.foto, f11PaisTurno.pais, f11PaisTurno.bandera, disponibles[0]); return; }
       f11TargetsPendientes = disponibles;
-      f11JugadorPendiente = { id: jugadorId, nombre: data.nombre, foto: data.foto, pais: f11PaisTurno.pais, bandera: f11PaisTurno.bandera };
-      setMensajeF11(`👆 ${data.nombre} juega en ${disponibles.length} posiciones libres. Haz clic en el círculo donde ubicarlo:`, "info");
+      f11JugadorPendiente = { id: jugadorId, nombre: data.nombre.trim(), foto: data.foto, pais: f11PaisTurno.pais, bandera: f11PaisTurno.bandera };
+      setMensajeF11(`👆 ${data.nombre.trim()} juega en ${disponibles.length} posiciones libres. Haz clic en el círculo donde ubicarlo:`, "info");
       renderizarCanchaF11();
     }
     function colocarJugadorF11(jugadorId, nombre, foto, pais, bandera, slotId) {
@@ -1814,7 +1943,7 @@
         const key = String(s.id);
         if (!f11SlotsGuardados[key]) {
           const sol = soluciones[key] || { nombre: "Sin datos", foto: "", pais: "", bandera: "" };
-          f11SlotsGuardados[key] = { nombre: sol.nombre, foto: sol.foto, pais: sol.pais, bandera: sol.bandera, tipo: "revealed" };
+          f11SlotsGuardados[key] = { nombre: sol.nombre.trim(), foto: sol.foto, pais: sol.pais, bandera: sol.bandera, tipo: "revealed" };
         }
       });
       renderizarCanchaF11(); finalizarF11(false);
@@ -1825,17 +1954,22 @@
       document.getElementById("f11TopHud").style.display = "none";
       document.getElementById("btnShareF11").style.display = "block";
       if (gano) {
-        golesFavor++; localStorage.setItem("futhub_gf", golesFavor);
+        golesFavor++;
+        localStorage.setItem("futhub_gf", golesFavor);
+        registrarVictoriaRacha();
         setMensajeF11(`🏆 ¡FutHub11 completado (${f11Formacion.formacion})! Sumas 1 gol al marcador.`, "ok");
-      } else { golesContra++; localStorage.setItem("futhub_gc", golesContra); }
-      actualizarMarcadorVisual(true); guardarEstadoF11(); actualizarTarjetasHub();registrarVictoriaRacha();
+      } else {
+        golesContra++;
+        localStorage.setItem("futhub_gc", golesContra);
+      }
+      actualizarMarcadorVisual(true); guardarEstadoF11(); actualizarTarjetasHub();
     }
     function compartirF11() {
       const cuadritos = f11Formacion.slots.map(s => {
         const info = f11SlotsGuardados[String(s.id)];
         return info && info.tipo === "solved" ? "🟩" : "⬛";
       }).join("");
-      const texto = `🏟️ FutHub11 [${f11Formacion.formacion}] (${f11Aciertos}/11) | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
+      const texto = `🏟️ FutHub11 [${f11Formacion.formacion}] (${f11Aciertos}/11) | 🔥 Racha: ${rachaDias} | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
       navigator.clipboard.writeText(texto);
       alert("¡Resultado copiado!\n\n" + texto);
     }

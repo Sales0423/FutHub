@@ -1037,9 +1037,91 @@
     <button class="btn-share" id="btnShareF11" onclick="compartirF11()">📋 Compartir resultado</button>
   </section>
 
-  <!-- CARGA DE DATOS LOCALES -->
+<!-- CARGA DE DATOS LOCALES -->
   <script src="game-data.js"></script>
   <script>
+    // ==========================================
+    // 0. PARCHE DE ACTUALIZACIÓN TEMPORADA 2025/2026
+    // ==========================================
+    (function sincronizarDatosActuales() {
+      const CORRECCIONES_JUGADORES = {
+        "Luis Díaz": {
+          clubes_add: ["Bayern Munich"],
+          club_actual: "Bayern Munich",
+          titulos_min: 11
+        },
+        "Harry Kane": {
+          clubes_add: ["Bayern Munich"],
+          club_actual: "Bayern Munich",
+          titulos_min: 5 // Bundesliga 2025 y 2026, DFB Pokal 2026, Supercopa 2025 y 2026
+        },
+        "Kylian Mbappé": {
+          clubes_add: ["Real Madrid"],
+          club_actual: "Real Madrid"
+        },
+        "Julián Álvarez": {
+          clubes_add: ["Atlético de Madrid"],
+          club_actual: "Atlético de Madrid"
+        },
+        "Dani Olmo": {
+          clubes_add: ["FC Barcelona"],
+          club_actual: "FC Barcelona"
+        },
+        "Trent Alexander-Arnold": {
+          clubes_add: ["Real Madrid"],
+          club_actual: "Real Madrid"
+        },
+        "Florian Wirtz": {
+          clubes_add: ["Liverpool"],
+          club_actual: "Liverpool"
+        },
+        "Jhon Durán": {
+          clubes_add: ["Al-Nassr"],
+          club_actual: "Al-Nassr"
+        }
+      };
+
+      const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+
+      // Recorre cualquier array global en game-data.js que contenga jugadores o duelos
+      Object.keys(window).forEach((k) => {
+        const val = window[k];
+        if (!Array.isArray(val) || val.length === 0) return;
+
+        val.forEach((item) => {
+          if (!item || typeof item !== "object") return;
+
+          // 1. Si el objeto es un futbolista de la base de datos
+          if (item.nombre) {
+            const nombreLimpio = item.nombre.trim();
+            const fix = CORRECCIONES_JUGADORES[nombreLimpio];
+            if (fix) {
+              if (Array.isArray(item.clubes) && fix.clubes_add) {
+                fix.clubes_add.forEach((c) => {
+                  if (!item.clubes.some((ex) => norm(ex) === norm(c))) item.clubes.push(c);
+                });
+              }
+              if (item.club && fix.club_actual) item.club = fix.club_actual;
+              if (typeof item.titulos === "number" && fix.titulos_min && item.titulos < fix.titulos_min) {
+                item.titulos = fix.titulos_min;
+              }
+            }
+          }
+
+          // 2. Si el objeto es un duelo de FútFactos (izq / der)
+          ["izq", "der"].forEach((lado) => {
+            const p = item[lado];
+            if (p && p.nombre && norm(p.nombre) === "harry kane") {
+              const cat = norm(item.categoria || "");
+              if (cat.includes("titulo") || cat.includes("trofeo") || cat.includes("palmares")) {
+                if (typeof p.valor === "number" && p.valor < 5) p.valor = 5;
+              }
+            }
+          });
+        });
+      });
+    })();
+
     const FECHA_HOY = new Date().toISOString().slice(0, 10);
     const AYER_ISO = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
     const CLAVE_GRID_HOY = `futhub_grid_unico_${FECHA_HOY}`;
@@ -1070,6 +1152,7 @@
       "Aston Villa": 362,
       "West Ham United": 371,
       "Bayern Munich": 132,
+      "Bayern de Múnich": 132,
       "Borussia Dortmund": 124,
       "Bayer Leverkusen": 131,
       "RB Leipzig": 11420,
@@ -1134,115 +1217,13 @@
     }
 
     // ==========================================
-    // 2. FOTOS DE FUTBOLISTAS (WIKIPEDIA ES + EN)
+    // 2. BUSCADOR INTELIGENTE DE FOTOS (WIKIPEDIA QUERY API)
     // ==========================================
-    const WIKI_TITULOS_CUSTOM = {
-      "Lionel Messi": "Lionel Messi",
-      "Cristiano Ronaldo": "Cristiano Ronaldo",
-      "Ederson": "Ederson (footballer)",
-      "Ángel Di María": "Ángel Di María",
-      "Julián Álvarez": "Julián Álvarez",
-      "Erling Haaland": "Erling Haaland",
-      "Rodrygo": "Rodrygo",
-      "Dani Alves": "Dani Alves",
-      "Dani Carvajal": "Dani Carvajal",
-      "Luis Suárez": "Luis Suárez",
-      "Vinícius Júnior": "Vinícius Júnior",
-      "Kylian Mbappé": "Kylian Mbappé",
-      "Neymar": "Neymar",
-      "Neymar Jr": "Neymar",
-      "Rodri": "Rodri (footballer, born 1996)",
-      "Pedri": "Pedri",
-      "Gavi": "Gavi (footballer)",
-      "Lamine Yamal": "Lamine Yamal",
-      "Jude Bellingham": "Jude Bellingham",
-      "Kevin De Bruyne": "Kevin De Bruyne",
-      "Mohamed Salah": "Mohamed Salah",
-      "Robert Lewandowski": "Robert Lewandowski",
-      "Harry Kane": "Harry Kane",
-      "Antoine Griezmann": "Antoine Griezmann",
-      "Luka Modrić": "Luka Modrić",
-      "Toni Kroos": "Toni Kroos",
-      "Sergio Ramos": "Sergio Ramos",
-      "Gerard Piqué": "Gerard Piqué",
-      "Andrés Iniesta": "Andrés Iniesta",
-      "Xavi Hernández": "Xavi",
-      "Zinedine Zidane": "Zinedine Zidane",
-      "Ronaldinho": "Ronaldinho",
-      "Ronaldo Nazário": "Ronaldo (Brazilian footballer)",
-      "Kaká": "Kaká",
-      "Cafú": "Cafu",
-      "Roberto Carlos": "Roberto Carlos",
-      "Marcelo": "Marcelo (footballer, born 1988)",
-      "Casemiro": "Casemiro",
-      "Alisson Becker": "Alisson Becker",
-      "Marquinhos": "Marquinhos",
-      "Éder Militão": "Éder Militão",
-      "Raphinha": "Raphinha",
-      "Gabriel Jesus": "Gabriel Jesus",
-      "Richarlison": "Richarlison",
-      "Emiliano Martínez": "Emiliano Martínez",
-      "Lautaro Martínez": "Lautaro Martínez",
-      "Alexis Mac Allister": "Alexis Mac Allister",
-      "Enzo Fernández": "Enzo Fernández",
-      "Rodrigo De Paul": "Rodrigo De Paul",
-      "Cristian Romero": "Cristian Romero",
-      "Nicolás Otamendi": "Nicolás Otamendi",
-      "Paulo Dybala": "Paulo Dybala",
-      "Sergio Agüero": "Sergio Agüero",
-      "Luis Díaz": "Luis Díaz (Colombian footballer)",
-      "James Rodríguez": "James Rodríguez",
-      "Radamel Falcao": "Radamel Falcao",
-      "Juan Cuadrado": "Juan Cuadrado",
-      "Davinson Sánchez": "Davinson Sánchez",
-      "David Ospina": "David Ospina",
-      "Jhon Durán": "Jhon Durán",
-      "Daniel Muñoz": "Daniel Muñoz (footballer)",
-      "Federico Valverde": "Federico Valverde",
-      "Darwin Núñez": "Darwin Núñez",
-      "Ronald Araújo": "Ronald Araújo",
-      "Edinson Cavani": "Edinson Cavani",
-      "Diego Forlán": "Diego Forlán",
-      "Virgil van Dijk": "Virgil van Dijk",
-      "Frenkie de Jong": "Frenkie de Jong",
-      "Matthijs de Ligt": "Matthijs de Ligt",
-      "Cody Gakpo": "Cody Gakpo",
-      "Xavi Simons": "Xavi Simons",
-      "Bruno Fernandes": "Bruno Fernandes",
-      "Bernardo Silva": "Bernardo Silva",
-      "Rúben Dias": "Rúben Dias",
-      "Rafael Leão": "Rafael Leão",
-      "Pepe": "Pepe (footballer, born 1983)",
-      "Bukayo Saka": "Bukayo Saka",
-      "Phil Foden": "Phil Foden",
-      "Cole Palmer": "Cole Palmer",
-      "Declan Rice": "Declan Rice",
-      "Trent Alexander-Arnold": "Trent Alexander-Arnold",
-      "Kyle Walker": "Kyle Walker",
-      "John Stones": "John Stones",
-      "Jordan Pickford": "Jordan Pickford",
-      "Jamal Musiala": "Jamal Musiala",
-      "Florian Wirtz": "Florian Wirtz",
-      "Antonio Rüdiger": "Antonio Rüdiger",
-      "Joshua Kimmich": "Joshua Kimmich",
-      "Manuel Neuer": "Manuel Neuer",
-      "Thomas Müller": "Thomas Müller",
-      "Kai Havertz": "Kai Havertz",
-      "Ousmane Dembélé": "Ousmane Dembélé",
-      "Aurélien Tchouaméni": "Aurélien Tchouaméni",
-      "Eduardo Camavinga": "Eduardo Camavinga",
-      "William Saliba": "William Saliba",
-      "Jules Koundé": "Jules Koundé",
-      "Theo Hernández": "Theo Hernandez",
-      "Mike Maignan": "Mike Maignan",
-      "N'Golo Kanté": "N'Golo Kanté",
-      "Karim Benzema": "Karim Benzema"
-    };
-
-    const CACHE_FOTOS_WIKI = JSON.parse(localStorage.getItem("futhub_wiki_img_cache") || "{}");
+    const CACHE_FOTOS_WIKI = JSON.parse(localStorage.getItem("futhub_wiki_img_cache_v2") || "{}");
+    const PROMESAS_FOTO = {};
 
     function guardarCacheFotosWiki() {
-      try { localStorage.setItem("futhub_wiki_img_cache", JSON.stringify(CACHE_FOTOS_WIKI)); } catch (e) {}
+      try { localStorage.setItem("futhub_wiki_img_cache_v2", JSON.stringify(CACHE_FOTOS_WIKI)); } catch (e) {}
     }
 
     function crearAvatarInicialesDataUri(nombre) {
@@ -1254,46 +1235,56 @@
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
-    async function consultarResumenWiki(lang, titulo) {
-      const url = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(titulo)}?origin=*`;
-      const res = await fetch(url);
+    async function buscarImagenMediaWiki(lang, consulta) {
+      const endpoint = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(consulta)}&gsrlimit=4&prop=pageimages&pithumbsize=300&format=json&origin=*`;
+      const res = await fetch(endpoint);
       if (!res.ok) return null;
       const data = await res.json();
-      if (data && data.thumbnail && data.thumbnail.source) {
-        return data.thumbnail.source;
+      if (!data.query || !data.query.pages) return null;
+      const paginas = Object.values(data.query.pages).sort((a, b) => (a.index || 99) - (b.index || 99));
+      for (const p of paginas) {
+        if (p.thumbnail && p.thumbnail.source) {
+          return p.thumbnail.source;
+        }
       }
       return null;
     }
 
+    function resolverFotoJugador(nombre) {
+      const limpio = (nombre || "").trim();
+      if (!limpio) return Promise.resolve(null);
+      if (CACHE_FOTOS_WIKI[limpio]) return Promise.resolve(CACHE_FOTOS_WIKI[limpio]);
+      if (PROMESAS_FOTO[limpio]) return PROMESAS_FOTO[limpio];
+
+      PROMESAS_FOTO[limpio] = (async () => {
+        try {
+          let foto = await buscarImagenMediaWiki("en", `${limpio} footballer`);
+          if (!foto) foto = await buscarImagenMediaWiki("es", `${limpio} futbolista`);
+          if (!foto) foto = await buscarImagenMediaWiki("en", limpio);
+          if (foto) {
+            CACHE_FOTOS_WIKI[limpio] = foto;
+            guardarCacheFotosWiki();
+          }
+          return foto;
+        } catch (e) {
+          return null;
+        } finally {
+          delete PROMESAS_FOTO[limpio];
+        }
+      })();
+
+      return PROMESAS_FOTO[limpio];
+    }
+
     async function hidratarFotoWiki(imgEl, nombre) {
       if (!imgEl || !nombre) return;
-      const limpio = nombre.trim();
-      if (CACHE_FOTOS_WIKI[limpio] && CACHE_FOTOS_WIKI[limpio] !== "NONE") {
-        imgEl.src = CACHE_FOTOS_WIKI[limpio];
-        return;
-      }
-      try {
-        let foto = null;
-        if (WIKI_TITULOS_CUSTOM[limpio]) {
-          foto = await consultarResumenWiki("en", WIKI_TITULOS_CUSTOM[limpio]);
-        }
-        if (!foto) {
-          foto = await consultarResumenWiki("es", limpio);
-        }
-        if (!foto) {
-          foto = await consultarResumenWiki("en", limpio);
-        }
-        if (foto) {
-          CACHE_FOTOS_WIKI[limpio] = foto;
-          guardarCacheFotosWiki();
-          imgEl.src = foto;
-        }
-      } catch (e) {}
+      const foto = await resolverFotoJugador(nombre);
+      if (foto) imgEl.src = foto;
     }
 
     function obtenerFotoInicial(nombre, fotoPropia) {
       const limpio = (nombre || "").trim();
-      if (CACHE_FOTOS_WIKI[limpio] && CACHE_FOTOS_WIKI[limpio] !== "NONE") return CACHE_FOTOS_WIKI[limpio];
+      if (CACHE_FOTOS_WIKI[limpio]) return CACHE_FOTOS_WIKI[limpio];
       if (fotoPropia && fotoPropia.startsWith("http") && !fotoPropia.includes("127.0.0.1") && !fotoPropia.includes("localhost")) {
         return fotoPropia;
       }

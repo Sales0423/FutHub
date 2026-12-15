@@ -277,7 +277,7 @@ const JUGADORES_DB = [
   { id: 1147, nombre: "Jhon Córdoba", nacionalidad: "Colombia", posiciones: ["DC"], clubes: [], titulos: [], alias: ["Jhon Cordoba"] },
   { id: 1148, nombre: "Carlos Bacca", nacionalidad: "Colombia", posiciones: ["DC"], clubes: ["AC Milan", "Sevilla", "Villarreal", "Junior de Barranquilla"], titulos: ["Europa League"], alias: ["Bacca"] },
   { id: 1149, nombre: "Mateus Uribe", nacionalidad: "Colombia", posiciones: ["MC", "MCD"], clubes: ["FC Porto", "Atlético Nacional"], titulos: ["Copa Libertadores"], alias: ["Mateus Uribe"] },
-  { id: 1150, nombre: "Wilmar Barrios", nacionalidad: "Colombia", posiciones: ["MCD"], clubes: ["Boca Juniors"], titulos: [], alias: ["Wilmar Barrios"] }
+  { id: 1150, nombre: "Wilmar Barrios", nacionalidad: "Colombia", posiciones: ["MCD"], clubes: ["Boca Juniors"], titulos: [], alias: ["Wilmar Barrios"] },
   // Selección World Cup & Clubes Europeos (ampliación 2026)
   { id: 1151, nombre: "Mohammed Kudus", nacionalidad: "Ghana", posiciones: ["MCO", "ED", "MD", "MC"], clubes: ["West Ham United", "Ajax"], titulos: [], alias: ["Kudus"] },
   { id: 1152, nombre: "Thomas Partey", nacionalidad: "Ghana", posiciones: ["MCD", "MC", "LD"], clubes: ["Arsenal", "Atlético de Madrid"], titulos: ["Europa League"], alias: ["Partey"] },

@@ -529,8 +529,95 @@ function apiObtenerPartidaBuscaminas() {
 }
 
 // ==========================================
-// FUNCIONES DE LÓGICA LOCAL (SIN SERVIDOR)
+// POOL DE RETOS: TOP 10
 // ==========================================
+const POOL_TOP10 = [
+  {
+    titulo: "Top 10 máximos goleadores históricos de la UEFA Champions League",
+    etiquetaDato: "Goles UCL",
+    lista: [
+      { nombre: "Cristiano Ronaldo", dato: "140 goles" },
+      { nombre: "Lionel Messi", dato: "129 goles" },
+      { nombre: "Robert Lewandowski", dato: "105 goles" },
+      { nombre: "Karim Benzema", dato: "90 goles" },
+      { nombre: "Raúl González", dato: "71 goles" },
+      { nombre: "Kylian Mbappé", dato: "62 goles" },
+      { nombre: "Thomas Müller", dato: "57 goles" },
+      { nombre: "Ruud van Nistelrooy", dato: "56 goles" },
+      { nombre: "Erling Haaland", dato: "56 goles" },
+      { nombre: "Mohamed Salah", dato: "53 goles" }
+    ]
+  },
+  {
+    titulo: "Top 10 fichajes más caros de la historia del fútbol",
+    etiquetaDato: "Traspaso",
+    lista: [
+      { nombre: "Neymar Jr", dato: "222 M€" },
+      { nombre: "Kylian Mbappé", dato: "180 M€" },
+      { nombre: "Philippe Coutinho", dato: "135 M€" },
+      { nombre: "Ousmane Dembélé", dato: "135 M€" },
+      { nombre: "João Félix", dato: "127 M€" },
+      { nombre: "Enzo Fernández", dato: "121 M€" },
+      { nombre: "Antoine Griezmann", dato: "120 M€" },
+      { nombre: "Jack Grealish", dato: "117 M€" },
+      { nombre: "Cristiano Ronaldo", dato: "117 M€" },
+      { nombre: "Declan Rice", dato: "116 M€" }
+    ]
+  },
+  {
+    titulo: "Top 10 máximas medias de EA Sports FC 26",
+    etiquetaDato: "Media FC 26",
+    lista: [
+      { nombre: "Kylian Mbappé", dato: "91 GRL" },
+      { nombre: "Rodri", dato: "91 GRL" },
+      { nombre: "Erling Haaland", dato: "91 GRL" },
+      { nombre: "Jude Bellingham", dato: "90 GRL" },
+      { nombre: "Vinícius Júnior", dato: "90 GRL" },
+      { nombre: "Lamine Yamal", dato: "90 GRL" },
+      { nombre: "Mohamed Salah", dato: "90 GRL" },
+      { nombre: "Harry Kane", dato: "90 GRL" },
+      { nombre: "Virgil van Dijk", dato: "90 GRL" },
+      { nombre: "Ousmane Dembélé", dato: "90 GRL" }
+    ]
+  },
+  {
+    titulo: "Top 10 máximos goleadores históricos de la Selección Colombia",
+    etiquetaDato: "Goles Selección",
+    lista: [
+      { nombre: "Radamel Falcao", dato: "36 goles" },
+      { nombre: "James Rodríguez", dato: "29 goles" },
+      { nombre: "Arnoldo Iguarán", dato: "25 goles" },
+      { nombre: "Faustino Asprilla", dato: "20 goles" },
+      { nombre: "Luis Díaz", dato: "19 goles" },
+      { nombre: "Freddy Rincón", dato: "17 goles" },
+      { nombre: "Carlos Bacca", dato: "16 goles" },
+      { nombre: "Teófilo Gutiérrez", dato: "15 goles" },
+      { nombre: "Víctor Aristizábal", dato: "15 goles" },
+      { nombre: "Adolfo Valencia", dato: "14 goles" }
+    ]
+  },
+  {
+    titulo: "Top 10 jugadores con más Balones de Oro / Podios históricos",
+    etiquetaDato: "Balones de Oro",
+    lista: [
+      { nombre: "Lionel Messi", dato: "8 🏆" },
+      { nombre: "Cristiano Ronaldo", dato: "5 🏆" },
+      { nombre: "Michel Platini", dato: "3 🏆" },
+      { nombre: "Johan Cruyff", dato: "3 🏆" },
+      { nombre: "Marco van Basten", dato: "3 🏆" },
+      { nombre: "Franz Beckenbauer", dato: "2 🏆" },
+      { nombre: "Ronaldo Nazário", dato: "2 🏆" },
+      { nombre: "Alfredo Di Stéfano", dato: "2 🏆" },
+      { nombre: "Karl-Heinz Rummenigge", dato: "2 🏆" },
+      { nombre: "Kevin Keegan", dato: "2 🏆" }
+    ]
+  }
+];
+
+function apiObtenerRetoTop10() {
+  const dia = obtenerIndiceDia();
+  return POOL_TOP10[dia % POOL_TOP10.length];
+}
 
 function obtenerIndiceDia() {
   return Math.floor(Date.now() / 86400000);
@@ -545,14 +632,36 @@ function apiBuscarJugadores(q) {
   if (query.length < 2) return [];
   const empiezan = [];
   const contienen = [];
-  for (const j of JUGADORES_DB) {
-    const nombreN = normalizarTexto(j.nombre);
+  const vistos = new Set();
+
+  const todos = [...JUGADORES_DB];
+  POOL_TOP10.forEach((reto, rIdx) => {
+    reto.lista.forEach((item, iIdx) => {
+      const existe = todos.some(j => normalizarTexto(j.nombre) === normalizarTexto(item.nombre));
+      if (!existe) {
+        todos.push({
+          id: 90000 + rIdx * 20 + iIdx,
+          nombre: item.nombre,
+          nacionalidad: "",
+          posiciones: [],
+          alias: [item.nombre]
+        });
+      }
+    });
+  });
+
+  for (const j of todos) {
+    const key = normalizarTexto(j.nombre);
+    if (vistos.has(key)) continue;
+    const nombreN = key;
     const aliasN = (j.alias || []).map(normalizarTexto);
     const item = { id: j.id, nombre: j.nombre.trim(), pais: j.nacionalidad, posiciones: j.posiciones || [] };
     if (nombreN.startsWith(query) || aliasN.some(a => a.startsWith(query))) {
       empiezan.push(item);
+      vistos.add(key);
     } else if (nombreN.includes(query) || aliasN.some(a => a.includes(query))) {
       contienen.push(item);
+      vistos.add(key);
     }
   }
   return [...empiezan, ...contienen].slice(0, 8);

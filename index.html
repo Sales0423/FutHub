@@ -956,7 +956,31 @@
           </div>
         </div>
       </div>
-
+      <!-- TARJETA 4B: FUTHUB11 CLUBS -->
+      <div class="game-card-wrap">
+        <div class="card-streak-pill zero" id="streakPillF11C">0 🔥</div>
+        <div class="game-card" id="cardF11C" onclick="abrirF11ClubsDesdeHub()">
+          <div class="card-preview" style="background: linear-gradient(135deg, #0b132b 0%, #1c2541 100%);">
+            <span class="preview-badge live" id="badgeF11C">Disponible</span>
+            <div id="stampF11C"></div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:8px; font-weight:900;">
+              <div style="display:flex; align-items:center; gap:8px; background:#0b1622; border:1.5px solid #fbbf24; padding:5px 12px; border-radius:10px;">
+                <img src="https://a.espncdn.com/i/teamlogos/soccer/500/86.png" style="width:22px; height:22px; object-fit:contain;" alt="Club">
+                <span style="font-size:0.72rem; color:#fde68a;">CLUB ALEATORIO</span>
+              </div>
+              <div style="display:flex; gap:12px;">
+                <span style="width:30px; height:30px; border-radius:50%; border:1.5px solid #fbbf24; display:flex; align-items:center; justify-content:center; font-size:0.65rem;">DC</span>
+                <span style="width:30px; height:30px; border-radius:50%; border:1.5px solid #10b981; background:rgba(16,185,129,0.2); display:flex; align-items:center; justify-content:center; font-size:0.65rem; color:#6ee7b7;">MC</span>
+                <span style="width:30px; height:30px; border-radius:50%; border:1.5px solid #fbbf24; display:flex; align-items:center; justify-content:center; font-size:0.65rem;">POR</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Jugar FutHub11 Clubs</h3>
+            <p>Te sale un club europeo aleatorio y ubicas un futbolista que jugó ahí en su posición.</p>
+          </div>
+        </div>
+      </div>
       <!-- TARJETA 5: BUSCA FUTBOLERO -->
       <div class="game-card-wrap">
         <div class="card-streak-pill zero" id="streakPillMines">0 🔥</div>
@@ -1132,6 +1156,12 @@
           <li>Solo hay <strong>1 reto diario</strong> de FútFactos.</li>
         </ul>
         <div class="selector-group">
+          <span class="selector-label">Elige el modo de selecciones:</span>
+          <div class="pill-row" id="pillsDifF11">
+            <button class="choice-pill active" onclick="selDifF11('normal', this)">🌍 Normal (Top 10)</button>
+            <button class="choice-pill" onclick="selDifF11('worldcup', this)">🏆 World Cup (Ampliado)</button>
+          </div>
+        </div>
           <span class="selector-label">Elige el tiempo:</span>
           <div class="pill-row" id="pillsTiempoFactos">
             <button class="choice-pill active" onclick="selTiempoFactos(0, this)">Sin tiempo</button>
@@ -1145,46 +1175,90 @@
     </div>
   </section>
 
-  <!-- VISTA 2D: BRIEFING FUTHUB11 -->
-  <section class="setup-box" id="vistaSetupF11">
+ <!-- VISTA 2D-B: BRIEFING FUTHUB11 CLUBS -->
+  <section class="setup-box" id="vistaSetupF11C">
     <div class="setup-layout">
-      <div class="example-board" style="background:#071722; border-color:#06b6d4; text-align:center;">
-        <div class="example-caption" style="color:#67e8f9;">Mecánica FutHub11</div>
+      <div class="example-board" style="background:#0b132b; border-color:#fbbf24; text-align:center;">
+        <div class="example-caption" style="color:#fde68a;">Mecánica FutHub11 Clubs</div>
         <div style="display:flex; flex-direction:column; align-items:center; gap:12px; padding:8px 4px;">
-          <div style="background:#0b1622; border:1.5px solid #06b6d4; border-radius:10px; padding:6px 14px;">
-            <img src="https://flagcdn.com/w80/fr.png" style="width:36px; border-radius:3px;" alt="Francia">
-            <div style="font-size:0.65rem; font-weight:900;">FRANCIA</div>
+          <div style="background:#0b1622; border:1.5px solid #fbbf24; border-radius:10px; padding:6px 14px;">
+            <img src="https://a.espncdn.com/i/teamlogos/soccer/500/83.png" style="width:34px; height:34px; object-fit:contain;" alt="FC Barcelona">
+            <div style="font-size:0.65rem; font-weight:900; color:#fde68a;">FC BARCELONA</div>
           </div>
-          <div style="font-size:0.75rem; color:#cbd5e1; font-weight:700;">Escribes: <strong style="color:#6ee7b7;">Kylian Mbappé</strong></div>
+          <div style="font-size:0.75rem; color:#cbd5e1; font-weight:700;">Escribes: <strong style="color:#6ee7b7;">Lionel Messi</strong></div>
           <div style="display:flex; gap:18px;">
-            <div style="width:46px; height:46px; border-radius:50%; border:2px solid #fbbf24; background:rgba(251,191,36,0.2); display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:900; color:#fef08a;">EI</div>
+            <div style="width:46px; height:46px; border-radius:50%; border:2px solid #fbbf24; background:rgba(251,191,36,0.2); display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:900; color:#fef08a;">ED</div>
             <div style="width:46px; height:46px; border-radius:50%; border:2px solid #fbbf24; background:rgba(251,191,36,0.2); display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:900; color:#fef08a;">DC</div>
           </div>
-          <div style="font-size:0.68rem; color:#67e8f9; font-weight:800;">Si juega varias posiciones, tú eliges dónde ubicarlo</div>
+          <div style="font-size:0.68rem; color:#fde68a; font-weight:800;">Cuenta cualquier etapa de su carrera en ese club</div>
         </div>
       </div>
       <div class="setup-controls">
-        <h2>🏟️ FutHub11</h2>
-        <p class="setup-desc">Completa los <strong>11 puestos</strong> de la formación del día. En cada turno te aparece una <strong>bandera aleatoria</strong> y debes nombrar un futbolista de ese país.</p>
+        <h2>🛡️ FutHub11 Clubs</h2>
+        <p class="setup-desc">Arma tu once titular con <strong>escudos aleatorios</strong>. En cada turno aparece un club y debes nombrar un jugador que haya pasado por ese equipo.</p>
         <ul class="setup-bullets">
-          <li>El futbolista se ubica en su <strong>posición real</strong> (ej. Mbappé va de <code>DC</code> o <code>EI</code>).</li>
-          <li>Si puede jugar en <strong>varias posiciones libres</strong> de la formación, los círculos válidos se iluminan y tú eliges dónde ponerlo.</li>
-          <li>Tienes <strong>3 saltos de bandera</strong> disponibles por partido.</li>
+          <li>El jugador debe haber militado en ese club y encajar en un <strong>puesto libre</strong> de la formación.</li>
+          <li>Escoge el nivel de los clubes entre <strong>Champions</strong>, <strong>Europa League</strong> o <strong>Conference</strong>.</li>
+          <li>Tienes <strong>3 saltos de club</strong> disponibles por partido.</li>
         </ul>
         <div class="selector-group">
-          <span class="selector-label">Elige el tiempo:</span>
-          <div class="pill-row" id="pillsTiempoF11">
-            <button class="choice-pill active" onclick="selTiempoF11(0, this)">Sin tiempo</button>
-            <button class="choice-pill" onclick="selTiempoF11(120, this)">120s</button>
-            <button class="choice-pill" onclick="selTiempoF11(90, this)">90s</button>
-            <button class="choice-pill" onclick="selTiempoF11(60, this)">60s</button>
+          <span class="selector-label">Elige la dificultad de clubes:</span>
+          <div class="pill-row" id="pillsDifF11C">
+            <button class="choice-pill active" onclick="selDifF11C('champions', this)">🏆 Champions</button>
+            <button class="choice-pill" onclick="selDifF11C('europa', this)">🟠 Europa League</button>
+            <button class="choice-pill" onclick="selDifF11C('conference', this)">🟢 Conference</button>
           </div>
         </div>
-        <button class="btn-start-game" onclick="comenzarNuevoF11()">Jugar FutHub11 →</button>
+        <div class="selector-group">
+          <span class="selector-label">Elige el tiempo:</span>
+          <div class="pill-row" id="pillsTiempoF11C">
+            <button class="choice-pill active" onclick="selTiempoF11C(0, this)">Sin tiempo</button>
+            <button class="choice-pill" onclick="selTiempoF11C(120, this)">120s</button>
+            <button class="choice-pill" onclick="selTiempoF11C(90, this)">90s</button>
+            <button class="choice-pill" onclick="selTiempoF11C(60, this)">60s</button>
+          </div>
+        </div>
+        <button class="btn-start-game" onclick="comenzarNuevoF11Clubs()">Jugar FutHub11 Clubs →</button>
       </div>
     </div>
   </section>
-
+  <!-- VISTA 3D-B: TABLERO FUTHUB11 CLUBS -->
+  <section class="game-area" id="vistaJuegoF11C">
+    <div class="stats-bar">
+      <div class="timer-box" id="timerBoxF11C">⏱ <span id="relojF11C">∞ Libre</span></div>
+      <span class="f11-header-pill" id="f11CFormacionLabel" style="border-color:#fbbf24; color:#fde68a; background:rgba(251,191,36,0.14);">4-3-3</span>
+      <span>Once: <strong id="aciertosF11C">0</strong>/11</span>
+      <button class="btn-giveup" id="btnGiveUpF11C" onclick="rendirseF11Clubs()">🏳️ Give Up</button>
+    </div>
+    <div class="f11-top-hud" id="f11CTopHud">
+      <div class="f11-flag-card" style="border-color:#fbbf24;">
+        <img id="f11CClubEscudo" src="" alt="Escudo" style="width:42px; height:42px; object-fit:contain;">
+        <span id="f11CClubNombre">CLUB</span>
+      </div>
+      <div class="f11-search-box">
+        <div class="f11-search-row">
+          <input id="buscadorF11C" placeholder="Busca un jugador de este club..." oninput="buscarF11Clubs(this.value)" onkeydown="manejarTeclaF11Clubs(event)" autocomplete="off">
+          <button class="btn-skip-f11" id="btnSkipF11C" onclick="saltarClubF11()">⏭️ Saltar (3)</button>
+        </div>
+        <div class="f11-suggestions" id="sugerenciasF11C"></div>
+      </div>
+    </div>
+    <div class="status-banner" id="statusBannerF11C" style="margin-top:0; margin-bottom:10px;"></div>
+    <div class="pitch-container" id="pitchContainerC">
+      <svg class="pitch-svg" viewBox="0 0 560 560" preserveAspectRatio="none">
+        <rect x="14" y="14" width="532" height="532" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+        <line x1="14" y1="280" x2="546" y2="280" stroke="#fbbf24" stroke-width="2"/>
+        <circle cx="280" cy="280" r="56" fill="none" stroke="#fbbf24" stroke-width="2"/>
+        <circle cx="280" cy="280" r="4" fill="#fbbf24"/>
+        <rect x="145" y="14" width="270" height="82" fill="none" stroke="#fbbf24" stroke-width="2"/>
+        <rect x="210" y="14" width="140" height="32" fill="none" stroke="#fbbf24" stroke-width="2"/>
+        <rect x="145" y="464" width="270" height="82" fill="none" stroke="#fbbf24" stroke-width="2"/>
+        <rect x="210" y="514" width="140" height="32" fill="none" stroke="#fbbf24" stroke-width="2"/>
+      </svg>
+      <div id="pitchNodesLayerC"></div>
+    </div>
+    <button class="btn-share" id="btnShareF11C" onclick="compartirF11Clubs()">📋 Compartir resultado</button>
+  </section>
   <!-- VISTA 2E: BRIEFING BUSCAMINAS FUTBOLERO -->
   <section class="setup-box" id="vistaSetupMines">
     <div class="setup-layout">

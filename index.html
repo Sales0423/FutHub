@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FutHub — Minijuegos Diarios de Fútbol Online Gratis (FutHub11, Grid y Trayectoria)</title>
-  <meta name="description" content="Juega gratis cada día a FutHub: arma tu once con banderas aleatorias en FutHub11, completa el FutHub Grid, adivina futbolistas por trayectoria y compite en FútFactos.">
-  <meta name="keywords" content="minijuegos de futbol, juegos de futbol diarios, futhub, futhub11, futbol 11 juego, grid de futbol, adivinar futbolista trayectoria, juegos de futbol online gratis">
+  <title>FutHub — Minijuegos Diarios de Fútbol Online Gratis (FutHub11, Grid, Buscaminas y Trayectoria)</title>
+  <meta name="description" content="Juega gratis cada día a FutHub: arma tu once con banderas aleatorias en FutHub11, completa el FutHub Grid, supera el Buscaminas Futbolero, adivina futbolistas por trayectoria y compite en FútFactos.">
+  <meta name="keywords" content="minijuegos de futbol, juegos de futbol diarios, futhub, futhub11, futbol 11 juego, grid de futbol, buscaminas futbolero, adivinar futbolista trayectoria, juegos de futbol online gratis">
   <meta property="og:title" content="⚽ FutHub — Desafíos Diarios de Fútbol">
-  <meta property="og:description" content="4 minijuegos diarios de fútbol en tu navegador: FutHub11, FutHub Grid, Trayectoria y FútFactos. ¡Supera el marcador del día!">
+  <meta property="og:description" content="5 minijuegos diarios de fútbol en tu navegador: FutHub11, FutHub Grid, Buscaminas Futbolero, Trayectoria y FútFactos. ¡Supera el marcador del día!">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FutHub" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>" />
@@ -16,7 +16,7 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "FutHub",
-    "alternateName": ["FutHub Grid", "FutHub11", "FutHub Minijuegos de Fútbol"],
+    "alternateName": ["FutHub Grid", "FutHub11", "Buscaminas Futbolero", "FutHub Minijuegos de Fútbol"],
     "url": "https://futhubgames.vercel.app/"
   }
   </script>
@@ -141,6 +141,7 @@
     }
     .mg-cell.head { background: #0f172a; border-color: transparent; }
     .mg-cell.ok { background: rgba(16, 185, 129, 0.28); border-color: var(--accent); color: #6ee7b7; }
+    .mg-cell.bomb { background: rgba(239, 68, 68, 0.28); border-color: var(--error); color: #fca5a5; }
     .preview-badge {
       position: absolute; top: 10px; left: 10px; font-size: 0.66rem; font-weight: 800;
       padding: 3px 8px; border-radius: 99px; text-transform: uppercase; z-index: 2;
@@ -191,6 +192,7 @@
     .ex-cell img.ex-crest { width: 28px; height: 28px; object-fit: contain; }
     .ex-cell img.ex-flag { width: 26px; height: 18px; object-fit: cover; border-radius: 2px; }
     .ex-cell.ex-filled { background: rgba(16, 185, 129, 0.18); border-color: var(--accent); color: #6ee7b7; }
+    .ex-cell.ex-bomb { background: rgba(239, 68, 68, 0.22); border-color: var(--error); color: #fca5a5; }
     .ex-avatar {
       width: 22px; height: 22px; border-radius: 50%; background: #064e3b; color: #6ee7b7;
       display: flex; align-items: center; justify-content: center; font-size: 0.58rem;
@@ -224,9 +226,9 @@
 
     .game-area { display: none; flex-direction: column; align-items: center; width: 100%; }
     .stats-bar {
-      display: flex; gap: 16px; align-items: center; background: var(--card);
+      display: flex; gap: 14px; align-items: center; background: var(--card);
       border: 1px solid #293548; padding: 8px 18px; border-radius: 99px;
-      margin-bottom: 16px; font-weight: 700; font-size: 0.92rem; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 14px; font-weight: 700; font-size: 0.9rem; flex-wrap: wrap; justify-content: center;
     }
     .timer-box { font-variant-numeric: tabular-nums; font-size: 1.05rem; color: #6ee7b7; }
     .timer-box.danger { color: #f87171; animation: pulse 0.7s infinite; }
@@ -564,6 +566,135 @@
     .pitch-node.solved-slot .node-label { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.5); }
     .pitch-node.revealed-slot .node-label { color: #fcd34d; border-color: rgba(245, 158, 11, 0.5); }
 
+    /* ==========================================
+       ESTILOS MINIJUEGO 5: BUSCAMINAS FUTBOLERO
+       ========================================== */
+    .mines-goal-wrap {
+      width: 100%; max-width: 560px; background: #0f172a; border: 1px solid #26334d;
+      border-radius: 14px; padding: 10px 14px; margin-bottom: 12px;
+    }
+    .mines-goal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; font-weight: 800; margin-bottom: 6px; color: #cbd5e1;
+    }
+    .mines-goal-bar {
+      width: 100%; height: 10px; background: #1e293b; border-radius: 99px; overflow: hidden;
+    }
+    .mines-goal-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #34d399);
+      border-radius: 99px; transition: width 0.35s ease, background 0.35s;
+    }
+    .mines-goal-fill.goal-met {
+      background: linear-gradient(90deg, #fbbf24, #10b981);
+    }
+
+    .mines-topic-banner {
+      width: 100%; max-width: 560px; background: var(--card); border: 2px solid #293548;
+      border-radius: 16px; padding: 14px 18px; text-align: center; margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .mines-topic-banner h3 {
+      margin: 0; font-size: 1.18rem; font-weight: 900; color: #ffffff;
+    }
+    .mines-sub-row {
+      width: 100%; max-width: 560px; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .mines-hits-label {
+      font-size: 0.88rem; font-weight: 900; color: #cbd5e1; letter-spacing: 0.5px;
+    }
+    .mines-hits-label span { color: var(--accent); }
+
+    .btn-var-mines {
+      background: rgba(56, 189, 248, 0.14); border: 1.5px solid #38bdf8; color: #7dd3fc;
+      padding: 6px 13px; border-radius: 99px; font-weight: 900; font-size: 0.8rem;
+      cursor: pointer; transition: 0.18s;
+    }
+    .btn-var-mines:hover:not(:disabled) { background: rgba(56, 189, 248, 0.28); }
+    .btn-var-mines.armed {
+      background: #38bdf8; color: #082f49; box-shadow: 0 0 16px rgba(56, 189, 248, 0.75);
+      animation: targetGlow 0.9s infinite alternate;
+    }
+    .btn-var-mines:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .mines-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      width: 100%; max-width: 560px;
+    }
+    @media (max-width: 440px) {
+      .mines-grid { gap: 7px; }
+    }
+
+    .mine-card {
+      background: #131c31; border: 2px solid #26334d; border-radius: 14px;
+      overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+      transition: transform 0.14s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+      user-select: none; position: relative;
+    }
+    .mine-card:hover:not(.revealed) {
+      transform: translateY(-3px); border-color: #64748b;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+    }
+    .mine-card.var-armed:hover:not(.revealed) {
+      border-color: #38bdf8; box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+    }
+    .mine-card.safe {
+      border-color: var(--accent); background: #064e3b; cursor: default;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
+    }
+    .mine-card.bomb {
+      border-color: var(--error); background: #450a0a; cursor: default;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
+      animation: shake 0.35s;
+    }
+    .mine-card.var-saved {
+      border-color: #38bdf8; background: #0c4a6e; cursor: default;
+    }
+    .mine-card.missed-safe {
+      border-color: #475569; opacity: 0.65; cursor: default;
+    }
+
+    .mine-photo-box {
+      width: 100%; aspect-ratio: 1 / 1.02; background: #e2e8f0; position: relative; overflow: hidden;
+    }
+    .mine-photo-box img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;
+    }
+    .mine-badge-overlay {
+      position: absolute; top: 6px; right: 6px; width: 24px; height: 24px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 900; box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    .mine-badge-overlay.ok { background: var(--accent); color: #042f2e; }
+    .mine-badge-overlay.boom { background: var(--error); color: white; }
+    .mine-badge-overlay.var { background: #38bdf8; color: #082f49; font-size: 0.62rem; }
+
+    .mine-name-bar {
+      background: #0b1222; color: #f8fafc; padding: 7px 4px; text-align: center;
+      font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3px;
+      line-height: 1.15; min-height: 36px; display: flex; align-items: center; justify-content: center;
+    }
+    .mine-card.safe .mine-name-bar { background: #064e3b; color: #6ee7b7; }
+    .mine-card.bomb .mine-name-bar { background: #450a0a; color: #fca5a5; }
+    .mine-card.var-saved .mine-name-bar { background: #0c4a6e; color: #7dd3fc; }
+
+    .mines-actions-bar {
+      width: 100%; max-width: 560px; display: flex; gap: 10px; margin-top: 14px;
+    }
+    .btn-cashout {
+      flex: 1; background: var(--accent); color: #042f2e; border: none; border-radius: 12px;
+      padding: 13px 16px; font-weight: 900; font-size: 0.95rem; cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn-cashout:hover:not(:disabled) { background: #34d399; transform: translateY(-2px); }
+    .btn-cashout:disabled { background: #1e293b; color: #64748b; cursor: not-allowed; }
+
+    .btn-next-round-mines {
+      flex: 1; background: #fbbf24; color: #1e1b04; border: none; border-radius: 12px;
+      padding: 13px 16px; font-weight: 900; font-size: 0.95rem; cursor: pointer; display: none;
+    }
+    .btn-next-round-mines:hover { background: #f59e0b; }
+
     .search-dock { width: 100%; max-width: 560px; margin-top: 12px; position: relative; }
     .search-dock input {
       width: 100%; padding: 13px 16px; border-radius: 12px; border: 2px solid #334155;
@@ -682,7 +813,7 @@
             <span class="preview-badge live" id="badgeFactos">Disponible</span>
             <div id="stampFactos"></div>
             <div style="display:flex; align-items:center; gap:10px; font-weight:900;">
-              <div style="background:#1e293b; border:1px solid #334155; padding:8px 12px; border-radius:8px; color:#6ee7b7;">850 ⚽</div>
+              <div style="background:#1e293b; border:1px solid #334155; padding:8px 12px; border-radius:8px; color:#6ee7b7;">895 ⚽</div>
               <span style="color:#fbbf24; font-size:0.78rem;">VS</span>
               <div style="background:#1e293b; border:1px solid #10b981; padding:8px 12px; border-radius:8px; color:#fbbf24;">▲ / ▼</div>
             </div>
@@ -718,14 +849,42 @@
           </div>
         </div>
       </div>
+
+      <!-- TARJETA 5: BUSCAMINAS FUTBOLERO -->
+      <div class="game-card-wrap">
+        <div class="card-streak-pill zero" id="streakPillMines">0 🔥</div>
+        <div class="game-card" id="cardMines" onclick="abrirMinesDesdeHub()">
+          <div class="card-preview">
+            <span class="preview-badge live" id="badgeMines">Disponible</span>
+            <div id="stampMines"></div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+              <div class="mini-grid">
+                <div class="mg-cell ok">✓</div>
+                <div class="mg-cell">👤</div>
+                <div class="mg-cell ok">✓</div>
+                <div class="mg-cell bomb">💣</div>
+                <div class="mg-cell">👤</div>
+                <div class="mg-cell ok">✓</div>
+                <div class="mg-cell">👤</div>
+                <div class="mg-cell ok">✓</div>
+              </div>
+              <span style="font-size:0.7rem; font-weight:900; color:#fbbf24; letter-spacing:0.5px;">META: 45 PTS · 5 RONDAS</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Buscaminas Futbolero</h3>
+            <p>Elige a los 12 jugadores correctos sin pisar las 4 minas. Alcanza la meta en 5 rondas.</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <footer class="seo-footer">
       <h2>¿Qué es FutHub? Minijuegos diarios de fútbol gratis en tu navegador</h2>
       <p>
-        <strong>FutHub</strong> reúne cuatro desafíos diarios de trivia y táctica futbolística sin descargas ni registros:
+        <strong>FutHub</strong> reúne cinco desafíos diarios de trivia y táctica futbolística sin descargas ni registros:
         arma tu alineación titular con banderas aleatorias en <strong>FutHub11</strong>, resuelve cruces de clubes y trofeos en <strong>FutHub Grid</strong>,
-        adivina jugadores históricos por sus camisetas en <strong>Trayectoria</strong> y demuestra quién tiene más goles o títulos en <strong>FútFactos</strong>.
+        esquiva impostores en el <strong>Buscaminas Futbolero</strong>, adivina jugadores históricos por sus camisetas en <strong>Trayectoria</strong> y demuestra quién tiene más goles o títulos en <strong>FútFactos</strong>.
       </p>
     </footer>
   </section>
@@ -819,7 +978,7 @@
           <div style="background:#131c31; border:1px solid #26334d; border-radius:12px; padding:10px;">
             <div style="font-weight:900; font-size:0.85rem;">Karim Benzema</div>
             <div style="font-size:0.7rem; color:#94a3b8;">Goles oficiales</div>
-            <div style="font-size:1.35rem; font-weight:900; color:#fbbf24;">485</div>
+            <div style="font-size:1.35rem; font-weight:900; color:#fbbf24;">515</div>
           </div>
           <div style="font-size:0.75rem; font-weight:900; color:#10b981;">VS</div>
           <div style="background:#131c31; border:1px solid #10b981; border-radius:12px; padding:10px;">
@@ -889,6 +1048,43 @@
           </div>
         </div>
         <button class="btn-start-game" onclick="comenzarNuevoF11()">Jugar FutHub11 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA 2E: BRIEFING BUSCAMINAS FUTBOLERO -->
+  <section class="setup-box" id="vistaSetupMines">
+    <div class="setup-layout">
+      <div class="example-board">
+        <div class="example-caption">Cuadrícula 4×4 (12 OK · 4 Minas)</div>
+        <div class="ex-grid">
+          <div class="ex-cell ex-filled">✓<br>CR7</div>
+          <div class="ex-cell">Bruno</div>
+          <div class="ex-cell ex-bomb">💣<br>Mina</div>
+          <div class="ex-cell ex-filled">✓<br>Nani</div>
+          <div class="ex-cell">Porro</div>
+          <div class="ex-cell ex-filled">✓<br>Leão</div>
+          <div class="ex-cell">Ugarte</div>
+          <div class="ex-cell">Mendes</div>
+          <div class="ex-cell ex-filled">✓<br>Acuña</div>
+          <div class="ex-cell">Patrício</div>
+          <div class="ex-cell">Bellerín</div>
+          <div class="ex-cell">Gyökeres</div>
+        </div>
+        <div style="text-align:center; margin-top:10px; font-size:0.72rem; font-weight:900; color:#fbbf24;">
+          12/12 = +3 PTS BONUS (15 PTS)
+        </div>
+      </div>
+      <div class="setup-controls">
+        <h2>💣 Buscaminas Futbolero</h2>
+        <p class="setup-desc">Supera <strong>5 rondas</strong> temáticas. En cada ronda hay 16 cartas: <strong>12 futbolistas cumplen la consigna</strong> y <strong>4 son minas</strong>.</p>
+        <ul class="setup-bullets">
+          <li><strong>Meta diaria: 45 puntos.</strong> Cada acierto suma +1 pt al pozo de la ronda.</li>
+          <li>Pulsa <strong>Plantarse</strong> para asegurar tus puntos antes de pisar una mina. Si pisas una mina, pierdes lo acumulado <em>en esa ronda</em>.</li>
+          <li>Si sacas los <strong>12/12</strong>, ganas un <strong>bonus de +3 pts</strong> (15 pts).</li>
+          <li>Cuentas con <strong>2 Escudos VAR</strong> por partida para anular minas.</li>
+        </ul>
+        <button class="btn-start-game" onclick="comenzarNuevoMines()">Iniciar Buscaminas →</button>
       </div>
     </div>
   </section>
@@ -1037,7 +1233,54 @@
     <button class="btn-share" id="btnShareF11" onclick="compartirF11()">📋 Compartir resultado</button>
   </section>
 
-<!-- CARGA DE DATOS LOCALES -->
+  <!-- VISTA 3E: TABLERO BUSCAMINAS FUTBOLERO -->
+  <section class="game-area" id="vistaJuegoMines">
+    <div class="stats-bar">
+      <span>RONDA <strong id="minesRondaNum">1</strong>/5</span>
+      <span>Asegurados: <strong id="minesPuntosBanco" style="color:#6ee7b7;">0</strong> pts</span>
+      <span>Pozo ronda: <strong id="minesPuntosPozo" style="color:#fbbf24;">+0</strong></span>
+    </div>
+
+    <div class="round-dots" id="roundDotsMines">
+      <div class="r-dot active" id="mdot-0"></div>
+      <div class="r-dot" id="mdot-1"></div>
+      <div class="r-dot" id="mdot-2"></div>
+      <div class="r-dot" id="mdot-3"></div>
+      <div class="r-dot" id="mdot-4"></div>
+    </div>
+
+    <div class="mines-goal-wrap">
+      <div class="mines-goal-header">
+        <span>🎯 META DEL DÍA: <strong id="minesMetaTxt">45</strong> PTS</span>
+        <span id="minesProgresoTxt">0 / 45 pts</span>
+      </div>
+      <div class="mines-goal-bar">
+        <div class="mines-goal-fill" id="minesGoalFill"></div>
+      </div>
+    </div>
+
+    <div class="mines-topic-banner">
+      <h3 id="minesTituloRonda">Consigna de la ronda</h3>
+    </div>
+
+    <div class="mines-sub-row">
+      <div class="mines-hits-label">ACIERTOS: <span id="minesAciertosRonda">0</span> / 12</div>
+      <button class="btn-var-mines" id="btnVarMines" onclick="activarVarMines()">🛡️ Escudo VAR (2)</button>
+    </div>
+
+    <div class="mines-grid" id="minesGrid"></div>
+
+    <div class="status-banner" id="statusBannerMines"></div>
+
+    <div class="mines-actions-bar" id="minesActionsBar">
+      <button class="btn-cashout" id="btnCashoutMines" onclick="plantarseRondaMines()" disabled>💰 Plantarse (+0 pts)</button>
+      <button class="btn-next-round-mines" id="btnNextRoundMines" onclick="siguienteRondaMines()">Siguiente Ronda →</button>
+    </div>
+
+    <button class="btn-share" id="btnShareMines" onclick="compartirMines()">📋 Compartir resultado</button>
+  </section>
+
+  <!-- CARGA DE DATOS LOCALES -->
   <script src="game-data.js"></script>
   <script>
     // ==========================================
@@ -1045,45 +1288,18 @@
     // ==========================================
     (function sincronizarDatosActuales() {
       const CORRECCIONES_JUGADORES = {
-        "Luis Díaz": {
-          clubes_add: ["Bayern Munich"],
-          club_actual: "Bayern Munich",
-          titulos_min: 11
-        },
-        "Harry Kane": {
-          clubes_add: ["Bayern Munich"],
-          club_actual: "Bayern Munich",
-          titulos_min: 5 // Bundesliga 2025 y 2026, DFB Pokal 2026, Supercopa 2025 y 2026
-        },
-        "Kylian Mbappé": {
-          clubes_add: ["Real Madrid"],
-          club_actual: "Real Madrid"
-        },
-        "Julián Álvarez": {
-          clubes_add: ["Atlético de Madrid"],
-          club_actual: "Atlético de Madrid"
-        },
-        "Dani Olmo": {
-          clubes_add: ["FC Barcelona"],
-          club_actual: "FC Barcelona"
-        },
-        "Trent Alexander-Arnold": {
-          clubes_add: ["Real Madrid"],
-          club_actual: "Real Madrid"
-        },
-        "Florian Wirtz": {
-          clubes_add: ["Liverpool"],
-          club_actual: "Liverpool"
-        },
-        "Jhon Durán": {
-          clubes_add: ["Al-Nassr"],
-          club_actual: "Al-Nassr"
-        }
+        "Luis Díaz": { clubes_add: ["Bayern Munich"], club_actual: "Bayern Munich", titulos_min: 11 },
+        "Harry Kane": { clubes_add: ["Bayern Munich"], club_actual: "Bayern Munich", titulos_min: 5 },
+        "Kylian Mbappé": { clubes_add: ["Real Madrid"], club_actual: "Real Madrid" },
+        "Julián Álvarez": { clubes_add: ["Atlético de Madrid"], club_actual: "Atlético de Madrid" },
+        "Dani Olmo": { clubes_add: ["FC Barcelona"], club_actual: "FC Barcelona" },
+        "Trent Alexander-Arnold": { clubes_add: ["Real Madrid"], club_actual: "Real Madrid" },
+        "Florian Wirtz": { clubes_add: ["Liverpool"], club_actual: "Liverpool" },
+        "Jhon Durán": { clubes_add: ["Al-Nassr"], club_actual: "Al-Nassr" }
       };
 
       const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 
-      // Recorre cualquier array global en game-data.js que contenga jugadores o duelos
       Object.keys(window).forEach((k) => {
         const val = window[k];
         if (!Array.isArray(val) || val.length === 0) return;
@@ -1091,7 +1307,6 @@
         val.forEach((item) => {
           if (!item || typeof item !== "object") return;
 
-          // 1. Si el objeto es un futbolista de la base de datos
           if (item.nombre) {
             const nombreLimpio = item.nombre.trim();
             const fix = CORRECCIONES_JUGADORES[nombreLimpio];
@@ -1108,7 +1323,6 @@
             }
           }
 
-          // 2. Si el objeto es un duelo de FútFactos (izq / der)
           ["izq", "der"].forEach((lado) => {
             const p = item[lado];
             if (p && p.nombre && norm(p.nombre) === "harry kane") {
@@ -1128,6 +1342,7 @@
     const CLAVE_TRAY_HOY = `futhub_tray_unico_${FECHA_HOY}`;
     const CLAVE_FACTOS_HOY = `futhub_factos_unico_${FECHA_HOY}`;
     const CLAVE_F11_HOY = `futhub11_unico_${FECHA_HOY}`;
+    const CLAVE_MINES_HOY = `futhub_mines_unico_${FECHA_HOY}`;
 
     // ==========================================
     // 1. ESCUDOS REALES ACTUALES (CDN ESPN)
@@ -1387,7 +1602,8 @@
         ["grid", "streakPillGrid"],
         ["tray", "streakPillTray"],
         ["factos", "streakPillFactos"],
-        ["f11", "streakPillF11"]
+        ["f11", "streakPillF11"],
+        ["mines", "streakPillMines"]
       ];
       mapa.forEach(([clave, elId]) => {
         const val = obtenerRachaJuego(clave);
@@ -1453,14 +1669,27 @@
         badge11.innerText = `${stF11.aciertos}/11 · Cerrado hoy`;
         stamp11.innerHTML = stF11.ganoPartida ? `<div class="result-stamp win">✓</div>` : `<div class="result-stamp loss">✕</div>`;
       } else { badge11.className = "preview-badge paused"; badge11.innerText = `⏸ ${stF11.aciertos}/11 titulares`; }
+
+      const stMines = obtenerEstadoHoyMines();
+      const cardM = document.getElementById("cardMines"), badgeM = document.getElementById("badgeMines"), stampM = document.getElementById("stampMines");
+      cardM.classList.remove("completed-card"); stampM.innerHTML = "";
+      if (!stMines) { badgeM.className = "preview-badge live"; badgeM.innerText = "Disponible"; }
+      else if (stMines.juegoTerminado) {
+        cardM.classList.add("completed-card"); badgeM.className = "preview-badge finished";
+        badgeM.innerText = `${stMines.puntosBanco}/${stMines.meta} pts · Cerrado hoy`;
+        stampM.innerHTML = stMines.ganoPartida ? `<div class="result-stamp win">✓</div>` : `<div class="result-stamp loss">✕</div>`;
+      } else { badgeM.className = "preview-badge paused"; badgeM.innerText = `⏸ Ronda ${stMines.rondaActual + 1}/5 (${stMines.puntosBanco} pts)`; }
     }
 
     function mostrarVista(id) {
-      ["vistaHub", "vistaSetupGrid", "vistaSetupTray", "vistaSetupFactos", "vistaSetupF11", "vistaJuegoGrid", "vistaJuegoTray", "vistaJuegoFactos", "vistaJuegoF11"].forEach(v => {
+      [
+        "vistaHub", "vistaSetupGrid", "vistaSetupTray", "vistaSetupFactos", "vistaSetupF11", "vistaSetupMines",
+        "vistaJuegoGrid", "vistaJuegoTray", "vistaJuegoFactos", "vistaJuegoF11", "vistaJuegoMines"
+      ].forEach(v => {
         document.getElementById(v).style.display = "none";
       });
       const el = document.getElementById(id);
-      const esJuego = ["vistaJuegoGrid", "vistaJuegoTray", "vistaJuegoFactos", "vistaJuegoF11"].includes(id);
+      const esJuego = ["vistaJuegoGrid", "vistaJuegoTray", "vistaJuegoFactos", "vistaJuegoF11", "vistaJuegoMines"].includes(id);
       el.style.display = esJuego ? "flex" : "block";
       document.getElementById("btnBack").style.visibility = id === "vistaHub" ? "hidden" : "visible";
     }
@@ -1470,6 +1699,7 @@
       if (!trayTerminado && document.getElementById("vistaJuegoTray").style.display === "flex") { clearInterval(trayIntervalo); guardarEstadoTray(); }
       if (!factosTerminado && document.getElementById("vistaJuegoFactos").style.display === "flex") { clearInterval(factosIntervalo); guardarEstadoFactos(); }
       if (!f11Terminado && document.getElementById("vistaJuegoF11").style.display === "flex") { clearInterval(f11Intervalo); guardarEstadoF11(); }
+      if (!minesTerminado && document.getElementById("vistaJuegoMines").style.display === "flex") { guardarEstadoMines(); }
       actualizarTarjetasHub();
       mostrarVista("vistaHub");
     }

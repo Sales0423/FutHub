@@ -567,7 +567,7 @@
     .pitch-node.revealed-slot .node-label { color: #fcd34d; border-color: rgba(245, 158, 11, 0.5); }
 
     /* ==========================================
-       ESTILOS MINIJUEGO 5: BUSCAMINAS FUTBOLERO
+       ESTILOS MINIJUEGO 5: BUSCA FUTBOLERO
        ========================================== */
     .mines-goal-wrap {
       width: 100%; max-width: 560px; background: #0f172a; border: 1px solid #26334d;
@@ -905,7 +905,7 @@
         </div>
       </div>
 
-      <!-- TARJETA 5: BUSCAMINAS FUTBOLERO -->
+      <!-- TARJETA 5: BUSCA FUTBOLERO -->
       <div class="game-card-wrap">
         <div class="card-streak-pill zero" id="streakPillMines">0 🔥</div>
         <div class="game-card" id="cardMines" onclick="abrirMinesDesdeHub()">
@@ -926,15 +926,14 @@
               <span style="font-size:0.7rem; font-weight:900; color:#fbbf24; letter-spacing:0.5px;">META: 45 PTS · 5 RONDAS</span>
             </div>
           </div>
-          <div class="card-body">
+         <div class="card-body">
             <h3>Buscaminas Futbolero</h3>
             <p>Elige a los 12 jugadores correctos sin pisar las 4 minas. Alcanza la meta en 5 rondas.</p>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- TARJETA 6: TOP 10 -->
+      <!-- TARJETA 6: TOP 10 -->
       <div class="game-card-wrap">
         <div class="card-streak-pill zero" id="streakPillTop10">0 🔥</div>
         <div class="game-card" id="cardTop10" onclick="abrirTop10DesdeHub()">
@@ -959,7 +958,10 @@
           </div>
         </div>
       </div>
-      <h2>¿Qué es FutHub? Minijuegos diarios de fútbol gratis en tu navegador</h2>
+    </div>
+
+    <footer class="seo-footer">
+      <h2>¿Qué es FutHub? Minijuegos diarios de fútbol gratis en tu navegador</h2>      
       <p>
         <strong>FutHub</strong> reúne cinco desafíos diarios de trivia y táctica futbolística sin descargas ni registros:
         arma tu alineación titular con banderas aleatorias en <strong>FutHub11</strong>, resuelve cruces de clubes y trofeos en <strong>FutHub Grid</strong>,
@@ -1691,7 +1693,6 @@
         ["f11", "streakPillF11"],
         ["mines", "streakPillMines"],
         ["top10", "streakPillTop10"]
-      ];
       ];
       mapa.forEach(([clave, elId]) => {
         const val = obtenerRachaJuego(clave);

@@ -695,8 +695,8 @@
     }
     .btn-next-round-mines:hover { background: #f59e0b; }
 
-    /* ==========================================
-       ESTILOS MINIJUEGO 6: TOP 10
+/* ==========================================
+       ESTILOS MINIJUEGO 6: TOP 10 (PODIO F1 + LISTA)
        ========================================== */
     .top10-banner {
       width: 100%; max-width: 600px; background: var(--card); border: 2px solid #293548;
@@ -704,51 +704,103 @@
       box-shadow: 0 8px 24px rgba(0,0,0,0.4);
     }
     .top10-banner h3 { margin: 0; font-size: 1.12rem; font-weight: 900; color: #ffffff; }
-    .top10-list {
-      width: 100%; max-width: 600px; display: grid; grid-template-columns: 1fr 1fr; gap: 9px;
+
+    /* Podio 2 - 1 - 3 */
+    .top10-podium {
+      width: 100%; max-width: 600px;
+      display: grid; grid-template-columns: 1fr 1.12fr 1fr;
+      gap: 10px; align-items: end; margin-bottom: 12px;
     }
-    @media (max-width: 520px) {
-      .top10-list { grid-template-columns: 1fr; }
+    .podium-slot {
+      background: #131c31; border: 2px solid #26334d; border-radius: 16px;
+      padding: 10px 8px; display: flex; flex-direction: column;
+      justify-content: space-between; align-items: center; text-align: center;
+      position: relative; transition: 0.25s; overflow: hidden;
+    }
+    .podium-slot.rank-1 {
+      min-height: 178px;
+      border-color: rgba(251, 191, 36, 0.55);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.12) 0%, #131c31 100%);
+    }
+    .podium-slot.rank-2 { min-height: 154px; border-color: rgba(203, 213, 225, 0.45); }
+    .podium-slot.rank-3 { min-height: 138px; border-color: rgba(217, 119, 6, 0.45); }
+
+    .podium-slot.solved {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.24) 0%, #0b2922 100%);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.18);
+    }
+    .podium-slot.revealed {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.2) 0%, #271b0c 100%);
+      border-color: var(--warn);
+    }
+
+    .podium-top-row {
+      width: 100%; display: flex; align-items: center; justify-content: flex-start; gap: 7px;
+    }
+    .podium-rank-num {
+      font-size: 1.05rem; font-weight: 900; line-height: 1;
+    }
+    .podium-slot.rank-1 .podium-rank-num { color: #fbbf24; font-size: 1.2rem; }
+    .podium-slot.rank-2 .podium-rank-num { color: #e2e8f0; }
+    .podium-slot.rank-3 .podium-rank-num { color: #f59e0b; }
+
+    .podium-flag {
+      width: 24px; height: 16px; object-fit: cover; border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+    .podium-avatar {
+      width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: top center;
+      border: 2px solid rgba(255,255,255,0.3); background: #0f172a; margin: 4px 0;
+    }
+    .podium-slot.rank-1 .podium-avatar { width: 60px; height: 60px; border-color: #fbbf24; }
+    .podium-name {
+      font-size: 0.8rem; font-weight: 900; color: #f8fafc; line-height: 1.15;
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .podium-slot.solved .podium-name { color: #6ee7b7; }
+    .podium-slot.revealed .podium-name { color: #fcd34d; }
+    .podium-stat {
+      background: #0b1222; border: 1px solid #334155; color: #fbbf24;
+      padding: 2px 8px; border-radius: 7px; font-size: 0.72rem; font-weight: 900; margin-top: 3px;
+    }
+    .podium-mystery {
+      font-size: 1.5rem; font-weight: 900; color: #334155; margin: auto 0;
+    }
+
+    /* Lista del 4 al 10 */
+    .top10-list {
+      width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 7px;
     }
     .top10-row {
-      background: #131c31; border: 2px solid #26334d; border-radius: 13px;
-      padding: 8px 12px; display: flex; align-items: center; gap: 10px;
-      min-height: 54px; transition: 0.25s;
+      background: #131c31; border: 2px solid #26334d; border-radius: 999px;
+      padding: 6px 14px; display: flex; align-items: center; gap: 10px;
+      min-height: 46px; transition: 0.25s;
     }
-    .top10-row.solved {
-      background: rgba(16, 185, 129, 0.16); border-color: var(--accent);
-    }
-    .top10-row.revealed {
-      background: rgba(245, 158, 11, 0.14); border-color: var(--warn);
-    }
+    .top10-row.solved { background: rgba(16, 185, 129, 0.16); border-color: var(--accent); }
+    .top10-row.revealed { background: rgba(245, 158, 11, 0.14); border-color: var(--warn); }
     .top10-rank {
-      width: 28px; height: 28px; border-radius: 8px; background: #0f172a;
-      border: 1px solid #334155; color: #94a3b8; font-weight: 900; font-size: 0.85rem;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 24px; text-align: center; color: #94a3b8; font-weight: 900; font-size: 0.9rem; flex-shrink: 0;
     }
-    .top10-row.rank-1 .top10-rank { background: rgba(251, 191, 36, 0.2); border-color: #fbbf24; color: #fbbf24; }
-    .top10-row.rank-2 .top10-rank { background: rgba(226, 232, 240, 0.18); border-color: #cbd5e1; color: #f8fafc; }
-    .top10-row.rank-3 .top10-rank { background: rgba(217, 119, 6, 0.22); border-color: #f59e0b; color: #fcd34d; }
-
+    .top10-row-flag {
+      width: 24px; height: 16px; object-fit: cover; border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.18); flex-shrink: 0;
+    }
     .top10-avatar {
-      width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: top center;
+      width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: top center;
       border: 1.5px solid rgba(255,255,255,0.25); background: #0f172a; flex-shrink: 0;
     }
-    .top10-info {
-      flex: 1; min-width: 0; display: flex; flex-direction: column;
-    }
+    .top10-info { flex: 1; min-width: 0; display: flex; align-items: center; }
     .top10-name {
-      font-size: 0.84rem; font-weight: 900; color: #f8fafc;
+      font-size: 0.86rem; font-weight: 900; color: #f8fafc;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .top10-row.solved .top10-name { color: #6ee7b7; }
     .top10-row.revealed .top10-name { color: #fcd34d; }
-    .top10-placeholder {
-      font-size: 0.8rem; font-weight: 700; color: #475569; letter-spacing: 1px;
-    }
+    .top10-placeholder { font-size: 0.8rem; font-weight: 700; color: #475569; letter-spacing: 1.5px; }
     .top10-stat {
       background: #0b1222; border: 1px solid #334155; color: #fbbf24;
-      padding: 3px 8px; border-radius: 8px; font-size: 0.74rem; font-weight: 900;
+      padding: 3px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: 900;
       white-space: nowrap; flex-shrink: 0;
     }
     .search-dock input {
@@ -1417,6 +1469,7 @@
       <div class="suggestions" id="sugerenciasTop10"></div>
     </div>
 
+    <div class="top10-podium" id="top10Podium"></div>
     <div class="top10-list" id="top10List"></div>
 
     <button class="btn-share" id="btnShareTop10" onclick="compartirTop10()">📋 Compartir resultado</button>
@@ -1518,15 +1571,34 @@
       }
       return crearEscudoSvgFallback(limpio);
     }
-
     // ==========================================
     // 2. BUSCADOR INTELIGENTE DE FOTOS (WIKIPEDIA QUERY API)
     // ==========================================
-    const CACHE_FOTOS_WIKI = JSON.parse(localStorage.getItem("futhub_wiki_img_cache_v2") || "{}");
+    const CACHE_FOTOS_WIKI = JSON.parse(localStorage.getItem("futhub_wiki_img_cache_v3") || "{}");
     const PROMESAS_FOTO = {};
 
+    // Desambiguación exacta de homónimos famosos en Wikipedia
+    const WIKI_QUERY_OVERRIDES = {
+      "luis suarez": "Luis Suárez (footballer, born 1987)",
+      "luis javier suarez": "Luis Suárez (footballer, born 1997)",
+      "ronaldo": "Ronaldo (Brazilian footballer)",
+      "ronaldo nazario": "Ronaldo (Brazilian footballer)",
+      "rodri": "Rodri (footballer, born 1996)",
+      "pepe": "Pepe (footballer, born 1983)",
+      "vitinha": "Vitinha (footballer, born February 2000)",
+      "ousmane dembele": "Ousmane Dembélé",
+      "mousa dembele": "Mousa Dembélé",
+      "gabriel jesus": "Gabriel Jesus",
+      "gabriel magalhaes": "Gabriel Magalhães",
+      "marquinhos": "Marquinhos (footballer, born 1994)",
+      "ferland mendy": "Ferland Mendy",
+      "edouard mendy": "Édouard Mendy",
+      "kaka": "Kaká",
+      "pele": "Pelé"
+    };
+
     function guardarCacheFotosWiki() {
-      try { localStorage.setItem("futhub_wiki_img_cache_v2", JSON.stringify(CACHE_FOTOS_WIKI)); } catch (e) {}
+      try { localStorage.setItem("futhub_wiki_img_cache_v3", JSON.stringify(CACHE_FOTOS_WIKI)); } catch (e) {}
     }
 
     function crearAvatarInicialesDataUri(nombre) {
@@ -1538,8 +1610,10 @@
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
-    async function buscarImagenMediaWiki(lang, consulta) {
-      const endpoint = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(consulta)}&gsrlimit=4&prop=pageimages&pithumbsize=300&format=json&origin=*`;
+    async function buscarImagenMediaWiki(lang, consulta, esTituloExacto = false) {
+      const endpoint = esTituloExacto
+        ? `https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(consulta)}&prop=pageimages&pithumbsize=300&redirects=1&format=json&origin=*`
+        : `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(consulta)}&gsrlimit=4&prop=pageimages&pithumbsize=300&format=json&origin=*`;
       const res = await fetch(endpoint);
       if (!res.ok) return null;
       const data = await res.json();
@@ -1561,7 +1635,13 @@
 
       PROMESAS_FOTO[limpio] = (async () => {
         try {
-          let foto = await buscarImagenMediaWiki("en", `${limpio} footballer`);
+          const norm = limpio.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+          const override = WIKI_QUERY_OVERRIDES[norm];
+          let foto = null;
+          if (override) {
+            foto = await buscarImagenMediaWiki("en", override, true);
+          }
+          if (!foto) foto = await buscarImagenMediaWiki("en", `${limpio} footballer`);
           if (!foto) foto = await buscarImagenMediaWiki("es", `${limpio} futbolista`);
           if (!foto) foto = await buscarImagenMediaWiki("en", limpio);
           if (foto) {
@@ -1593,7 +1673,6 @@
       }
       return crearAvatarInicialesDataUri(limpio);
     }
-
     // Ejemplo visual del Grid con escudos reales
     document.getElementById("exampleGridMini").innerHTML = `
       <div class="ex-cell ex-corner">FUTHUB<br>GRID</div>
@@ -2907,15 +2986,75 @@
       }, 1000);
     }
 
+   function obtenerBanderaItemTop10(item) {
+      if (item.bandera) return item.bandera;
+      if (typeof JUGADORES_DB !== "undefined") {
+        const norm = normalizarTexto(item.nombre);
+        const encontrado = JUGADORES_DB.find(j => normalizarTexto(j.nombre) === norm);
+        if (encontrado && encontrado.bandera) return encontrado.bandera;
+      }
+      return "";
+    }
+
     function renderizarListaTop10() {
       document.getElementById("aciertosTop10").innerText = top10Aciertos;
       document.getElementById("top10Titulo").innerText = top10Reto.titulo;
+
+      const podiumEl = document.getElementById("top10Podium");
       const listEl = document.getElementById("top10List");
+      podiumEl.innerHTML = "";
       listEl.innerHTML = "";
 
-      top10Reto.lista.forEach((item, idx) => {
+      // 1) Podio superior en orden visual: #2 (izq), #1 (centro), #3 (der)
+      [1, 0, 2].forEach(idx => {
+        const item = top10Reto.lista[idx];
+        if (!item) return;
         const acertado = top10AcertadosIdx.includes(idx);
         const revelado = top10Terminado && !acertado;
+        const banderaUrl = obtenerBanderaItemTop10(item);
+        const flagHtml = banderaUrl ? `<img class="podium-flag" src="${banderaUrl}" alt="">` : "";
+
+        const slot = document.createElement("div");
+        slot.className = `podium-slot rank-${idx + 1}`;
+        if (acertado) slot.classList.add("solved");
+        else if (revelado) slot.classList.add("revealed");
+
+        if (acertado || revelado) {
+          const limpio = item.nombre.trim();
+          const fallback = crearAvatarInicialesDataUri(limpio);
+          const fotoUrl = obtenerFotoInicial(limpio, "");
+          slot.innerHTML = `
+            <div class="podium-top-row">
+              <span class="podium-rank-num">${idx + 1}</span>
+              ${flagHtml}
+            </div>
+            <img class="podium-avatar" src="${fotoUrl}" alt="${limpio}" onerror="this.onerror=null;this.src='${fallback}'">
+            <div class="podium-name" title="${limpio}">${limpio}</div>
+            <div class="podium-stat">${item.dato}</div>
+          `;
+          const img = slot.querySelector("img.podium-avatar");
+          if (fotoUrl.startsWith("data:image")) hidratarFotoWiki(img, limpio);
+        } else {
+          slot.innerHTML = `
+            <div class="podium-top-row">
+              <span class="podium-rank-num">${idx + 1}</span>
+              ${flagHtml}
+            </div>
+            <div class="podium-mystery">?</div>
+            <div class="podium-stat" style="color:#64748b;">???</div>
+          `;
+        }
+        podiumEl.appendChild(slot);
+      });
+
+      // 2) Filas del #4 al #10
+      for (let idx = 3; idx < top10Reto.lista.length; idx++) {
+        const item = top10Reto.lista[idx];
+        const acertado = top10AcertadosIdx.includes(idx);
+        const revelado = top10Terminado && !acertado;
+        const banderaUrl = obtenerBanderaItemTop10(item);
+        const flagHtml = banderaUrl ? `<img class="top10-row-flag" src="${banderaUrl}" alt="">` : "";
+
         const row = document.createElement("div");
         row.className = `top10-row rank-${idx + 1}`;
         if (acertado) row.classList.add("solved");
@@ -2927,17 +3066,19 @@
           const fotoUrl = obtenerFotoInicial(limpio, "");
           row.innerHTML = `
             <div class="top10-rank">${idx + 1}</div>
+            ${flagHtml}
             <img class="top10-avatar" src="${fotoUrl}" alt="${limpio}" onerror="this.onerror=null;this.src='${fallback}'">
             <div class="top10-info">
               <div class="top10-name" title="${limpio}">${limpio}</div>
             </div>
             <div class="top10-stat">${item.dato}</div>
           `;
-          const img = row.querySelector("img");
+          const img = row.querySelector("img.top10-avatar");
           if (fotoUrl.startsWith("data:image")) hidratarFotoWiki(img, limpio);
         } else {
           row.innerHTML = `
             <div class="top10-rank">${idx + 1}</div>
+            ${flagHtml}
             <div class="top10-info">
               <div class="top10-placeholder">• • • • • • • •</div>
             </div>
@@ -2945,7 +3086,7 @@
           `;
         }
         listEl.appendChild(row);
-      });
+      }
     }
 
     function cargarTop10(conReloj, segundosIniciales, estadoPrevio) {

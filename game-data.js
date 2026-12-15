@@ -107,7 +107,7 @@ const JUGADORES_DB = [
   { id: 37, nombre: "Pepe", nacionalidad: "Portugal", posiciones: ["DFC"], clubes: ["Real Madrid", "FC Porto"], titulos: ["Champions League", "LaLiga"], alias: ["Pepe"] },
   { id: 38, nombre: "Xabi Alonso", nacionalidad: "España", posiciones: ["MCD", "MC"], clubes: ["Real Madrid", "Liverpool", "Bayern Munich", "Real Sociedad"], titulos: ["Champions League", "LaLiga", "Bundesliga"], alias: ["Xabi Alonso"] },
 
-  // Plantilla por país y posición (actualizada 2026)
+  // Plantilla por país y posición (2026)
   { id: 1001, nombre: "Diogo Costa", nacionalidad: "Portugal", posiciones: ["POR"], clubes: ["FC Porto"], titulos: [], alias: ["Diogo Costa"] },
   { id: 1002, nombre: "Rúben Dias", nacionalidad: "Portugal", posiciones: ["DFC"], clubes: ["Manchester City", "Benfica"], titulos: ["Champions League", "Premier League"], alias: ["Ruben Dias"] },
   { id: 1004, nombre: "João Cancelo", nacionalidad: "Portugal", posiciones: ["LD", "LI"], clubes: ["Manchester City", "FC Barcelona", "Bayern Munich", "Juventus", "Al-Hilal"], titulos: ["Premier League", "Bundesliga"], alias: ["Joao Cancelo", "Cancelo"] },
@@ -135,7 +135,7 @@ const JUGADORES_DB = [
   { id: 1026, nombre: "Dani Alves", nacionalidad: "Brasil", posiciones: ["LD", "MD"], clubes: ["FC Barcelona", "Juventus", "Paris Saint-Germain", "Sevilla"], titulos: ["Champions League", "LaLiga", "Serie A"], alias: ["Dani Alves"] },
   { id: 1027, nombre: "Casemiro", nacionalidad: "Brasil", posiciones: ["MCD", "MC"], clubes: ["Real Madrid", "Manchester United", "FC Porto"], titulos: ["Champions League", "LaLiga"], alias: ["Casemiro"] },
   { id: 1028, nombre: "Rodrygo", nacionalidad: "Brasil", posiciones: ["ED", "EI", "DC"], clubes: ["Real Madrid", "Santos"], titulos: ["Champions League", "LaLiga"], alias: ["Rodrygo"] },
-  { id: 1029, nombre: "Raphinha", nacionalidad: "Brasil", posiciones: ["ED", "MD", "EI"], clubes: ["FC Barcelona"], titulos: ["LaLiga"], alias: ["Raphinha"] },
+  { id: 1029, nombre: "Raphinha", nacionalidad: "Brasil", posiciones: ["ED", "MD", "EI"], clubes: ["FC Barcelona", "Sporting CP"], titulos: ["LaLiga"], alias: ["Raphinha"] },
 
   { id: 1030, nombre: "Mike Maignan", nacionalidad: "Francia", posiciones: ["POR"], clubes: ["AC Milan", "Paris Saint-Germain", "Lille"], titulos: ["Serie A"], alias: ["Maignan"] },
   { id: 1031, nombre: "William Saliba", nacionalidad: "Francia", posiciones: ["DFC"], clubes: ["Arsenal"], titulos: [], alias: ["Saliba"] },
@@ -201,7 +201,7 @@ const JUGADORES_DB = [
   { id: 1082, nombre: "Cody Gakpo", nacionalidad: "Países Bajos", posiciones: ["EI", "MI", "DC"], clubes: ["Liverpool", "PSV Eindhoven"], titulos: ["Premier League"], alias: ["Gakpo"] },
   { id: 1083, nombre: "Denzel Dumfries", nacionalidad: "Países Bajos", posiciones: ["LD", "MD"], clubes: ["Inter de Milán", "PSV Eindhoven"], titulos: ["Serie A"], alias: ["Dumfries"] },
 
-  // Ampliación de plantilla por selecciones y clubes
+  // Ampliación de plantilla
   { id: 1084, nombre: "Thibaut Courtois", nacionalidad: "Bélgica", posiciones: ["POR"], clubes: ["Real Madrid", "Chelsea", "Atlético de Madrid"], titulos: ["Champions League", "LaLiga", "Premier League"], alias: ["Courtois"] },
   { id: 1085, nombre: "Kevin De Bruyne", nacionalidad: "Bélgica", posiciones: ["MCO", "MC"], clubes: ["Napoli", "Manchester City", "Chelsea"], titulos: ["Champions League", "Premier League"], alias: ["De Bruyne", "KDB"] },
   { id: 1086, nombre: "Romelu Lukaku", nacionalidad: "Bélgica", posiciones: ["DC"], clubes: ["Napoli", "Inter de Milán", "Chelsea", "Manchester United"], titulos: ["Serie A"], alias: ["Lukaku"] },
@@ -332,7 +332,6 @@ const POOL_TRAYECTORIA = {
   ]
 };
 
-// Estadísticas actualizadas a 2026
 const FACTOS_JUGADORES = [
   { nombre: "Cristiano Ronaldo", goles: 965, titulos: 36, ucl_goles: 140 },
   { nombre: "Lionel Messi", goles: 895, titulos: 48, ucl_goles: 129 },
@@ -434,80 +433,100 @@ const FORMACIONES_F11 = [
 const PAISES_F11 = ["Portugal", "Argentina", "Brasil", "Francia", "Colombia", "España", "Alemania", "Inglaterra", "Uruguay", "Países Bajos"];
 
 // ==========================================
-// POOL DE RONDAS BUSCAMINAS FUTBOLERO (4x4: 12 aciertos, 4 minas)
+// POOL DE RONDAS: BUSCAMINAS FUTBOLERO (12 OK + 4 MINAS)
 // ==========================================
 const POOL_BUSCAMINAS = [
   {
-    titulo: "Jugaron en el Sporting de Lisboa",
-    meta: 45,
+    titulo: "Jugaron en el Liverpool",
     correctos: [
-      "Cristiano Ronaldo", "Bruno Fernandes", "Viktor Gyökeres", "Nani",
-      "Rui Patrício", "Pedro Porro", "Rafael Leão", "Nuno Mendes",
-      "Manuel Ugarte", "Marcos Acuña", "Héctor Bellerín", "João Palhinha"
+      "Luis Díaz", "Mohamed Salah", "Virgil van Dijk", "Alisson Becker",
+      "Trent Alexander-Arnold", "Luis Suárez", "Philippe Coutinho", "Xabi Alonso",
+      "Javier Mascherano", "Roberto Firmino", "Fabinho", "Darwin Núñez"
     ],
-    minas: ["Enzo Fernández", "Éder Militão", "Raphinha", "Victor Lindelöf"]
+    minas: ["Kevin De Bruyne", "Sergio Agüero", "Eden Hazard", "Bruno Fernandes"]
   },
   {
-    titulo: "Jugaron en el Liverpool FC",
-    meta: 45,
+    titulo: "Jugaron en el Sporting de Lisboa",
     correctos: [
-      "Luis Díaz", "Mohamed Salah", "Luis Suárez", "Virgil van Dijk",
-      "Trent Alexander-Arnold", "Alexis Mac Allister", "Alisson Becker", "Philippe Coutinho",
-      "Xabi Alonso", "Javier Mascherano", "Thiago Alcántara", "Roberto Firmino"
+      "Cristiano Ronaldo", "Bruno Fernandes", "Nani", "Rafael Leão",
+      "Rui Patrício", "Nuno Mendes", "Manuel Ugarte", "Marcos Acuña",
+      "Raphinha", "Pedro Porro", "Viktor Gyökeres", "João Palhinha"
     ],
-    minas: ["Kevin De Bruyne", "Harry Kane", "Bukayo Saka", "Rodri"]
+    minas: ["Enzo Fernández", "Éder Militão", "Ángel Di María", "Pepe"]
   },
   {
     titulo: "Ganaron la UEFA Champions League",
-    meta: 45,
     correctos: [
-      "Lionel Messi", "Cristiano Ronaldo", "Karim Benzema", "Luka Modrić",
-      "Toni Kroos", "Neymar Jr", "Vinícius Júnior", "Erling Haaland",
-      "Robert Lewandowski", "Kevin De Bruyne", "Rodri", "N'Golo Kanté"
+      "Lionel Messi", "Cristiano Ronaldo", "Luka Modrić", "Toni Kroos",
+      "Karim Benzema", "Neymar Jr", "Vinícius Júnior", "Robert Lewandowski",
+      "Erling Haaland", "Jude Bellingham", "Rodri", "N'Golo Kanté"
     ],
-    minas: ["Zlatan Ibrahimović", "Gianluigi Buffon", "Antoine Griezmann", "Harry Kane"]
-  },
-  {
-    titulo: "Jugaron en el FC Barcelona",
-    meta: 45,
-    correctos: [
-      "Lionel Messi", "Neymar Jr", "Luis Suárez", "Robert Lewandowski",
-      "Ronaldinho", "Andrés Iniesta", "Xavi Hernández", "Sergio Busquets",
-      "Pedri", "Lamine Yamal", "Dani Olmo", "Frenkie de Jong"
-    ],
-    minas: ["Luka Modrić", "Karim Benzema", "Vinícius Júnior", "Toni Kroos"]
-  },
-  {
-    titulo: "Jugaron en River Plate",
-    meta: 45,
-    correctos: [
-      "Radamel Falcao", "Julián Álvarez", "Enzo Fernández", "Javier Mascherano",
-      "Gonzalo Higuaín", "Esteban Cambiasso", "Marcos Acuña", "Juan Fernando Quintero",
-      "Alexis Sánchez", "Rafael Santos Borré", "Exequiel Palacios", "Franco Armani"
-    ],
-    minas: ["Leandro Paredes", "Rodrigo Bentancur", "Edinson Cavani", "Carlos Tevez"]
+    minas: ["Kylian Mbappé", "Gianluigi Buffon", "Zlatan Ibrahimović", "Antoine Griezmann"]
   },
   {
     titulo: "Jugaron en el Real Madrid",
-    meta: 45,
     correctos: [
       "Cristiano Ronaldo", "Kylian Mbappé", "Jude Bellingham", "Vinícius Júnior",
-      "James Rodríguez", "Ángel Di María", "Karim Benzema", "Luka Modrić",
-      "Sergio Ramos", "Iker Casillas", "Marcelo", "Federico Valverde"
+      "James Rodríguez", "Ángel Di María", "Toni Kroos", "Luka Modrić",
+      "Sergio Ramos", "Marcelo", "Casemiro", "Iker Casillas"
     ],
-    minas: ["Neymar Jr", "Luis Suárez", "Ronaldinho", "Antoine Griezmann"]
+    minas: ["Lionel Messi", "Neymar Jr", "Luis Suárez", "Antoine Griezmann"]
+  },
+  {
+    titulo: "Jugaron en el FC Barcelona",
+    correctos: [
+      "Lionel Messi", "Neymar Jr", "Luis Suárez", "Ronaldinho",
+      "Andrés Iniesta", "Xavi Hernández", "Sergio Busquets", "Gerard Piqué",
+      "Pedri", "Lamine Yamal", "Robert Lewandowski", "Frenkie de Jong"
+    ],
+    minas: ["Karim Benzema", "Toni Kroos", "Luka Modrić", "Sergio Ramos"]
+  },
+  {
+    titulo: "Jugaron en el Paris Saint-Germain",
+    correctos: [
+      "Lionel Messi", "Neymar Jr", "Kylian Mbappé", "Ángel Di María",
+      "Ronaldinho", "Zlatan Ibrahimović", "Edinson Cavani", "Marquinhos",
+      "Ousmane Dembélé", "Vitinha", "Nuno Mendes", "Thiago Silva"
+    ],
+    minas: ["Karim Benzema", "Robert Lewandowski", "Erling Haaland", "Luka Modrić"]
   },
   {
     titulo: "Jugaron en el Bayern Munich",
-    meta: 45,
     correctos: [
-      "Luis Díaz", "Harry Kane", "James Rodríguez", "Robert Lewandowski",
-      "Manuel Neuer", "Thomas Müller", "Joshua Kimmich", "Jamal Musiala",
-      "Toni Kroos", "Xabi Alonso", "Arjen Robben", "Arturo Vidal"
+      "Luis Díaz", "Harry Kane", "Robert Lewandowski", "Manuel Neuer",
+      "Thomas Müller", "Joshua Kimmich", "Jamal Musiala", "Toni Kroos",
+      "James Rodríguez", "Arjen Robben", "Arturo Vidal", "Xabi Alonso"
     ],
-    minas: ["Erling Haaland", "Jude Bellingham", "Marco Reus", "Florian Wirtz"]
+    minas: ["Erling Haaland", "Jude Bellingham", "Marco Reus", "Mats Hummels"]
   }
 ];
+
+function apiObtenerPartidaBuscaminas() {
+  const dia = obtenerIndiceDia();
+  const pool = [...POOL_BUSCAMINAS];
+  let seed = dia + 777;
+  for (let i = pool.length - 1; i > 0; i--) {
+    seed = (seed * 9301 + 49297) % 233280;
+    const j = Math.floor((seed / 233280) * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+
+  const rondas = pool.slice(0, 5).map((r, rIdx) => {
+    const cartas = [
+      ...r.correctos.map((nombre, i) => ({ id: `ok-${rIdx}-${i}`, nombre, esMina: false })),
+      ...r.minas.map((nombre, i) => ({ id: `bomb-${rIdx}-${i}`, nombre, esMina: true }))
+    ];
+    let s = dia * 31 + rIdx * 97 + 19;
+    for (let i = cartas.length - 1; i > 0; i--) {
+      s = (s * 9301 + 49297) % 233280;
+      const j = Math.floor((s / 233280) * (i + 1));
+      [cartas[i], cartas[j]] = [cartas[j], cartas[i]];
+    }
+    return { titulo: r.titulo, cartas };
+  });
+
+  return { meta: 45, rondas };
+}
 
 // ==========================================
 // FUNCIONES DE LÓGICA LOCAL (SIN SERVIDOR)
@@ -725,30 +744,4 @@ function apiObtenerSolucionesF11(usadosIds) {
     }
   });
   return soluciones;
-}
-
-function apiObtenerRondasBuscaminas() {
-  const dia = obtenerIndiceDia();
-  const total = POOL_BUSCAMINAS.length;
-  const rondas = [];
-
-  for (let r = 0; r < 5; r++) {
-    const escenario = POOL_BUSCAMINAS[(dia + r) % total];
-    const cartas = [
-      ...escenario.correctos.map(nombre => ({ nombre, esMina: false })),
-      ...escenario.minas.map(nombre => ({ nombre, esMina: true }))
-    ];
-    // Barajado determinístico por día y ronda
-    let seed = (dia + 1) * 7919 + (r + 1) * 104729;
-    for (let i = cartas.length - 1; i > 0; i--) {
-      seed = (seed * 9301 + 49297) % 233280;
-      const j = Math.floor((seed / 233280) * (i + 1));
-      [cartas[i], cartas[j]] = [cartas[j], cartas[i]];
-    }
-    rondas.push({
-      titulo: escenario.titulo,
-      cartas
-    });
-  }
-  return { meta: 45, rondas };
 }

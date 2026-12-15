@@ -17,7 +17,7 @@
     "@type": "WebSite",
     "name": "FutHub",
     "alternateName": ["FutHub Grid", "FutHub11", "FutHub Minijuegos de Fútbol"],
-    "url": "https://futhub-six.vercel.app/"
+    "url": "https://futhubgames.vercel.app/"
   }
   </script>
   <style>
@@ -83,22 +83,41 @@
 
     .hub { width: 100%; max-width: 840px; }
     .games-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px;
+      padding-top: 8px;
     }
     @media (max-width: 420px) {
       .games-grid { grid-template-columns: 1fr; }
     }
+    .game-card-wrap {
+      position: relative;
+      transition: transform 0.18s;
+    }
+    .game-card-wrap:hover {
+      transform: translateY(-5px);
+    }
+    .card-streak-pill {
+      position: absolute; top: -10px; right: -8px; z-index: 6;
+      background: #34a873; color: #ffffff; border: 2px solid #6ee7b7;
+      border-radius: 999px; padding: 4px 12px; font-weight: 900; font-size: 0.85rem;
+      display: flex; align-items: center; gap: 4px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+    .card-streak-pill.zero {
+      background: #1e293b; color: #94a3b8; border-color: #334155;
+    }
     .game-card {
       background: var(--card); border: 2px solid #26334d; border-radius: 18px;
-      overflow: hidden; cursor: pointer; transition: transform 0.18s, border-color 0.2s, box-shadow 0.2s;
-      display: flex; flex-direction: column; position: relative;
+      overflow: hidden; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s, filter 0.2s;
+      display: flex; flex-direction: column; position: relative; height: 100%;
     }
-    .game-card:hover:not(.locked) {
-      transform: translateY(-5px); border-color: var(--accent);
+    .game-card-wrap:hover .game-card:not(.locked) {
+      border-color: var(--accent);
       box-shadow: 0 12px 28px rgba(16, 185, 129, 0.15);
     }
-    .game-card.completed-card { filter: grayscale(0.85); border-color: #334155; }
-    .game-card.completed-card:hover { filter: grayscale(0.4); transform: translateY(-3px); }
+    .game-card.completed-card { filter: grayscale(0.75); border-color: #334155; }
+    .game-card-wrap:hover .game-card.completed-card { filter: grayscale(0.35); }
 
     .result-stamp {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
@@ -123,7 +142,7 @@
     .mg-cell.head { background: #0f172a; border-color: transparent; }
     .mg-cell.ok { background: rgba(16, 185, 129, 0.28); border-color: var(--accent); color: #6ee7b7; }
     .preview-badge {
-      position: absolute; top: 10px; right: 10px; font-size: 0.68rem; font-weight: 800;
+      position: absolute; top: 10px; left: 10px; font-size: 0.66rem; font-weight: 800;
       padding: 3px 8px; border-radius: 99px; text-transform: uppercase; z-index: 2;
     }
     .preview-badge.live { background: var(--accent-glow); color: #6ee7b7; border: 1px solid var(--accent); }
@@ -169,7 +188,7 @@
       line-height: 1.1;
     }
     .ex-cell.ex-corner { background: #0f172a; color: var(--accent); font-size: 0.58rem; }
-    .ex-cell img.ex-crest { width: 26px; height: 26px; object-fit: contain; }
+    .ex-cell img.ex-crest { width: 28px; height: 28px; object-fit: contain; }
     .ex-cell img.ex-flag { width: 26px; height: 18px; object-fit: cover; border-radius: 2px; }
     .ex-cell.ex-filled { background: rgba(16, 185, 129, 0.18); border-color: var(--accent); color: #6ee7b7; }
     .ex-avatar {
@@ -218,35 +237,42 @@
     }
     .btn-giveup:hover { background: var(--error); color: white; }
 
+    /* TABLERO GRID AMPLIADO */
     .grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-      width: 100%; max-width: 470px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      width: 100%; max-width: 560px;
     }
     .header-cell {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; font-weight: 900; padding: 8px; color: #f8fafc;
-      background: rgba(19, 28, 49, 0.85); border: 1px solid #26334d;
-      border-radius: 14px; min-height: 88px; gap: 4px;
+      text-align: center; font-weight: 900; padding: 10px 6px; color: #f8fafc;
+      background: rgba(19, 28, 49, 0.9); border: 1px solid #26334d;
+      border-radius: 16px; min-height: 104px; gap: 6px;
     }
-    .header-cell img.crest { width: 46px; height: 46px; object-fit: contain; }
+    .header-cell img.crest {
+      width: 56px; height: 56px; object-fit: contain;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+    }
     .header-cell .crest-label {
-      font-size: 0.62rem; font-weight: 800; color: #cbd5e1; line-height: 1.1;
-      max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      font-size: 0.66rem; font-weight: 800; color: #cbd5e1; line-height: 1.1;
+      max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-    .header-cell img.flag { width: 48px; height: 34px; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
-    .trophy-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-    .trophy-icon { font-size: 1.55rem; line-height: 1; filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.4)); }
+    .header-cell img.flag {
+      width: 56px; height: 38px; object-fit: cover; border-radius: 5px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.45);
+    }
+    .trophy-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+    .trophy-icon { font-size: 1.8rem; line-height: 1; filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.4)); }
     .trophy-title {
-      font-size: 0.63rem; font-weight: 900; letter-spacing: 0.4px;
+      font-size: 0.68rem; font-weight: 900; letter-spacing: 0.4px;
       text-transform: uppercase; color: #fbbf24; line-height: 1.15;
     }
     .corner { background: transparent; border: none; }
 
     .cell {
-      background: var(--card); border: 2px solid #293548; border-radius: 14px;
-      min-height: 96px; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; text-align: center; padding: 6px;
-      font-weight: 700; font-size: 0.78rem; gap: 5px;
+      background: var(--card); border: 2px solid #293548; border-radius: 16px;
+      min-height: 114px; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; padding: 8px;
+      font-weight: 700; font-size: 0.84rem; gap: 6px;
       transition: transform 0.15s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
     .cell.solved { background: rgba(16, 185, 129, 0.18); border-color: var(--accent); color: #6ee7b7; }
@@ -262,8 +288,8 @@
     }
 
     .player-avatar {
-      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
-      border: 2px solid rgba(255,255,255,0.25); background: #0f172a;
+      width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: top center;
+      border: 2px solid rgba(255,255,255,0.28); background: #0f172a;
     }
 
     .tray-arena {
@@ -290,7 +316,7 @@
       box-shadow: 0 0 28px rgba(16, 185, 129, 0.45);
     }
     .mystery-center.failed-center { border-color: var(--error); background: #450a0a; }
-    .mystery-center img { width: 100%; height: 100%; object-fit: cover; }
+    .mystery-center img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
     .mystery-name-tag {
       position: absolute; bottom: 0; left: 0; right: 0;
       background: rgba(8, 13, 26, 0.9); color: #6ee7b7;
@@ -404,7 +430,7 @@
       border: 3px solid #334155; background: #0f172a; display: flex;
       align-items: center; justify-content: center; margin-bottom: 10px;
     }
-    .facto-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .facto-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
     .facto-name { font-size: 1.15rem; font-weight: 900; color: white; margin-bottom: 4px; }
     .facto-cat { font-size: 0.8rem; color: var(--muted); font-weight: 700; margin-bottom: 14px; }
 
@@ -521,7 +547,7 @@
       border-color: var(--warn); background: #451a03;
     }
 
-    .node-player-img { width: 100%; height: 100%; object-fit: cover; }
+    .node-player-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 
     .node-mini-flag {
       position: absolute; bottom: 0; right: 0; width: 20px; height: 14px;
@@ -538,7 +564,7 @@
     .pitch-node.solved-slot .node-label { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.5); }
     .pitch-node.revealed-slot .node-label { color: #fcd34d; border-color: rgba(245, 158, 11, 0.5); }
 
-    .search-dock { width: 100%; max-width: 470px; margin-top: 12px; position: relative; }
+    .search-dock { width: 100%; max-width: 560px; margin-top: 12px; position: relative; }
     .search-dock input {
       width: 100%; padding: 13px 16px; border-radius: 12px; border: 2px solid #334155;
       background: #0f172a; color: white; font-size: 1rem; font-weight: 600; outline: none;
@@ -589,7 +615,6 @@
       <div class="sb-team"><span class="sb-badge home"></span>TÚ</div>
       <div class="sb-score" id="marcadorGlobal">0 - 0</div>
       <div class="sb-team">RETOS<span class="sb-badge away"></span></div>
-      <div class="sb-score" id="rachaGlobal" style="color:#fb923c; border-left:1px solid #334155;" title="Días seguidos ganando al menos 1 reto">🔥 0</div>
     </div>
   </div>
 
@@ -601,84 +626,96 @@
   <!-- VISTA 1: HUB -->
   <section class="hub" id="vistaHub">
     <div class="games-grid">
-      <div class="game-card" id="cardGrid" onclick="abrirGridDesdeHub()">
-        <div class="card-preview">
-          <span class="preview-badge live" id="badgeGrid">Disponible</span>
-          <div id="stampGrid"></div>
-          <div class="mini-grid">
-            <div class="mg-cell head"></div>
-            <div class="mg-cell head">🛡️</div>
-            <div class="mg-cell head">🛡️</div>
-            <div class="mg-cell head">🏆</div>
-            <div class="mg-cell head">🇧🇷</div>
-            <div class="mg-cell ok">✓</div>
-            <div class="mg-cell"></div>
-            <div class="mg-cell ok">✓</div>
-            <div class="mg-cell head">🇦🇷</div>
-            <div class="mg-cell"></div>
-            <div class="mg-cell ok">✓</div>
-            <div class="mg-cell"></div>
-          </div>
-        </div>
-        <div class="card-body">
-          <h3>Jugar FutHub Grid</h3>
-          <p>Cruza escudos, selecciones y trofeos para completar las 9 casillas.</p>
-        </div>
-      </div>
-
-      <div class="game-card" id="cardTray" onclick="abrirTrayectoriaDesdeHub()">
-        <div class="card-preview">
-          <span class="preview-badge live" id="badgeTray">Disponible</span>
-          <div id="stampTray"></div>
-          <div style="display:flex; align-items:center; gap:8px; font-weight:800; font-size:0.85rem;">
-            <span style="background:#0c2638; border:1px solid #0891b2; padding:6px 9px; border-radius:8px;">👕</span>
-            <span style="color:#06b6d4;">━━</span>
-            <span style="background:#1e293b; border:2px solid #10b981; padding:7px 11px; border-radius:10px; color:#6ee7b7; font-weight:900;">?</span>
-            <span style="color:#334155;">━━</span>
-            <span style="background:#1e293b; border:1px solid #334155; padding:6px 9px; border-radius:8px; color:#64748b;">?</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <h3>Jugar Trayectoria</h3>
-          <p>Descubre al futbolista oculto revelando las camisetas de sus clubes.</p>
-        </div>
-      </div>
-
-      <div class="game-card" id="cardFactos" onclick="abrirFactosDesdeHub()">
-        <div class="card-preview">
-          <span class="preview-badge live" id="badgeFactos">Disponible</span>
-          <div id="stampFactos"></div>
-          <div style="display:flex; align-items:center; gap:10px; font-weight:900;">
-            <div style="background:#1e293b; border:1px solid #334155; padding:8px 12px; border-radius:8px; color:#6ee7b7;">850 ⚽</div>
-            <span style="color:#fbbf24; font-size:0.78rem;">VS</span>
-            <div style="background:#1e293b; border:1px solid #10b981; padding:8px 12px; border-radius:8px; color:#fbbf24;">▲ / ▼</div>
-          </div>
-        </div>
-        <div class="card-body">
-          <h3>Jugar FútFactos</h3>
-          <p>Supera 5 duelos cara a cara (con 1 Escudo VAR) para llevarte el punto.</p>
-        </div>
-      </div>
-
-      <div class="game-card" id="cardF11" onclick="abrirF11DesdeHub()">
-        <div class="card-preview" style="background: linear-gradient(135deg, #071722 0%, #0f293a 100%);">
-          <span class="preview-badge live" id="badgeF11">Disponible</span>
-          <div id="stampF11"></div>
-          <div style="display:flex; flex-direction:column; align-items:center; gap:8px; font-weight:900;">
-            <div style="display:flex; align-items:center; gap:8px; background:#0b1622; border:1.5px solid #06b6d4; padding:5px 12px; border-radius:10px;">
-              <img src="https://flagcdn.com/w80/nl.png" style="width:26px; border-radius:2px;" alt="Bandera">
-              <span style="font-size:0.72rem; color:#67e8f9;">PAÍS ALEATORIO</span>
-            </div>
-            <div style="display:flex; gap:12px;">
-              <span style="width:30px; height:30px; border-radius:50%; border:1.5px solid #06b6d4; display:flex; align-items:center; justify-content:center; font-size:0.65rem;">DC</span>
-              <span style="width:30px; height:30px; border-radius:50%; border:1.5px solid #10b981; background:rgba(16,185,129,0.2); display:flex; align-items:center; justify-content:center; font-size:0.65rem; color:#6ee7b7;">MCO</span>
-              <span style="width:30px; height:30px; border-radius:50%; border:1.5px solid #06b6d4; display:flex; align-items:center; justify-content:center; font-size:0.65rem;">DFC</span>
+      <div class="game-card-wrap">
+        <div class="card-streak-pill zero" id="streakPillGrid">0 🔥</div>
+        <div class="game-card" id="cardGrid" onclick="abrirGridDesdeHub()">
+          <div class="card-preview">
+            <span class="preview-badge live" id="badgeGrid">Disponible</span>
+            <div id="stampGrid"></div>
+            <div class="mini-grid">
+              <div class="mg-cell head"></div>
+              <div class="mg-cell head">🛡️</div>
+              <div class="mg-cell head">🛡️</div>
+              <div class="mg-cell head">🏆</div>
+              <div class="mg-cell head">🇧🇷</div>
+              <div class="mg-cell ok">✓</div>
+              <div class="mg-cell"></div>
+              <div class="mg-cell ok">✓</div>
+              <div class="mg-cell head">🇦🇷</div>
+              <div class="mg-cell"></div>
+              <div class="mg-cell ok">✓</div>
+              <div class="mg-cell"></div>
             </div>
           </div>
+          <div class="card-body">
+            <h3>Jugar FutHub Grid</h3>
+            <p>Cruza escudos, selecciones y trofeos para completar las 9 casillas.</p>
+          </div>
         </div>
-        <div class="card-body">
-          <h3>Jugar FutHub11</h3>
-          <p>Te sale una bandera aleatoria y ubicas un futbolista de ese país en su posición real.</p>
+      </div>
+
+      <div class="game-card-wrap">
+        <div class="card-streak-pill zero" id="streakPillTray">0 🔥</div>
+        <div class="game-card" id="cardTray" onclick="abrirTrayectoriaDesdeHub()">
+          <div class="card-preview">
+            <span class="preview-badge live" id="badgeTray">Disponible</span>
+            <div id="stampTray"></div>
+            <div style="display:flex; align-items:center; gap:8px; font-weight:800; font-size:0.85rem;">
+              <span style="background:#0c2638; border:1px solid #0891b2; padding:6px 9px; border-radius:8px;">👕</span>
+              <span style="color:#06b6d4;">━━</span>
+              <span style="background:#1e293b; border:2px solid #10b981; padding:7px 11px; border-radius:10px; color:#6ee7b7; font-weight:900;">?</span>
+              <span style="color:#334155;">━━</span>
+              <span style="background:#1e293b; border:1px solid #334155; padding:6px 9px; border-radius:8px; color:#64748b;">?</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Jugar Trayectoria</h3>
+            <p>Descubre al futbolista oculto revelando las camisetas de sus clubes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-card-wrap">
+        <div class="card-streak-pill zero" id="streakPillFactos">0 🔥</div>
+        <div class="game-card" id="cardFactos" onclick="abrirFactosDesdeHub()">
+          <div class="card-preview">
+            <span class="preview-badge live" id="badgeFactos">Disponible</span>
+            <div id="stampFactos"></div>
+            <div style="display:flex; align-items:center; gap:10px; font-weight:900;">
+              <div style="background:#1e293b; border:1px solid #334155; padding:8px 12px; border-radius:8px; color:#6ee7b7;">850 ⚽</div>
+              <span style="color:#fbbf24; font-size:0.78rem;">VS</span>
+              <div style="background:#1e293b; border:1px solid #10b981; padding:8px 12px; border-radius:8px; color:#fbbf24;">▲ / ▼</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Jugar FútFactos</h3>
+            <p>Supera 5 duelos cara a cara (con 1 Escudo VAR) para llevarte el punto.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-card-wrap">
+        <div class="card-streak-pill zero" id="streakPillF11">0 🔥</div>
+        <div class="game-card" id="cardF11" onclick="abrirF11DesdeHub()">
+          <div class="card-preview" style="background: linear-gradient(135deg, #071722 0%, #0f293a 100%);">
+            <span class="preview-badge live" id="badgeF11">Disponible</span>
+            <div id="stampF11"></div>
+            <div style="display:flex; flex-direction:column; align-items:center; gap:8px; font-weight:900;">
+              <div style="display:flex; align-items:center; gap:8px; background:#0b1622; border:1.5px solid #06b6d4; padding:5px 12px; border-radius:10px;">
+                <img src="https://flagcdn.com/w80/nl.png" style="width:26px; border-radius:2px;" alt="Bandera">
+                <span style="font-size:0.72rem; color:#67e8f9;">PAÍS ALEATORIO</span>
+              </div>
+              <div style="display:flex; gap:12px;">
+                <span style="width:30px; height:30px; border-radius:50%; border:1.5px solid #06b6d4; display:flex; align-items:center; justify-content:center; font-size:0.65rem;">DC</span>
+                <span style="width:30px; height:30px; border-radius:50%; border:1.5px solid #10b981; background:rgba(16,185,129,0.2); display:flex; align-items:center; justify-content:center; font-size:0.65rem; color:#6ee7b7;">MCO</span>
+                <span style="width:30px; height:30px; border-radius:50%; border:1.5px solid #06b6d4; display:flex; align-items:center; justify-content:center; font-size:0.65rem;">DFC</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Jugar FutHub11</h3>
+            <p>Te sale una bandera aleatoria y ubicas un futbolista de ese país en su posición real.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -1004,78 +1041,210 @@
   <script src="game-data.js"></script>
   <script>
     const FECHA_HOY = new Date().toISOString().slice(0, 10);
+    const AYER_ISO = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
     const CLAVE_GRID_HOY = `futhub_grid_unico_${FECHA_HOY}`;
     const CLAVE_TRAY_HOY = `futhub_tray_unico_${FECHA_HOY}`;
     const CLAVE_FACTOS_HOY = `futhub_factos_unico_${FECHA_HOY}`;
     const CLAVE_F11_HOY = `futhub11_unico_${FECHA_HOY}`;
 
     // ==========================================
-    // HELPER DE ESCUDOS SVG Y FOTOS WIKIMEDIA
+    // 1. ESCUDOS REALES ACTUALES (CDN ESPN)
     // ==========================================
-    const COLORES_CLUBES = {
-      "Real Madrid": ["#ffffff", "#febe10", "RMA"],
-      "FC Barcelona": ["#a50044", "#004d98", "FCB"],
-      "Atlético de Madrid": ["#cb3524", "#ffffff", "ATM"],
-      "Manchester City": ["#6cabdd", "#1c2c5b", "MCI"],
-      "Manchester United": ["#da291c", "#fbe122", "MUN"],
-      "Liverpool": ["#c8102e", "#00b2a9", "LIV"],
-      "Arsenal": ["#ef0107", "#ffffff", "ARS"],
-      "Chelsea": ["#034694", "#ffffff", "CHE"],
-      "Tottenham Hotspur": ["#ffffff", "#132257", "TOT"],
-      "Bayern Munich": ["#dc052d", "#0066b2", "FCB"],
-      "Borussia Dortmund": ["#fde100", "#111111", "BVB"],
-      "Bayer Leverkusen": ["#e32221", "#111111", "B04"],
-      "Paris Saint-Germain": ["#004170", "#da291c", "PSG"],
-      "AS Monaco": ["#e51b23", "#ffffff", "ASM"],
-      "Olympique de Lyon": ["#ffffff", "#da291c", "OL"],
-      "Juventus": ["#111111", "#ffffff", "JUV"],
-      "Inter de Milán": ["#010e80", "#000000", "INT"],
-      "AC Milan": ["#fb090b", "#000000", "ACM"],
-      "Napoli": ["#12a0d7", "#ffffff", "NAP"],
-      "AS Roma": ["#8e1f2f", "#f0bc42", "ROM"],
-      "Fiorentina": ["#482e92", "#ffffff", "FIO"],
-      "Ajax": ["#d2122e", "#ffffff", "AJA"],
-      "PSV Eindhoven": ["#ed1c24", "#ffffff", "PSV"],
-      "FC Porto": ["#003893", "#ffffff", "FCP"],
-      "Benfica": ["#e83030", "#ffffff", "SLB"],
-      "Sporting CP": ["#008057", "#ffffff", "SCP"],
-      "River Plate": ["#ffffff", "#e4002b", "CARP"],
-      "Boca Juniors": ["#003b94", "#f3b229", "CABJ"],
-      "Flamengo": ["#c52613", "#000000", "FLA"],
-      "Santos": ["#ffffff", "#111111", "SAN"],
-      "Palmeiras": ["#006437", "#ffffff", "PAL"],
-      "Sevilla": ["#ffffff", "#d4021d", "SEV"],
-      "Real Sociedad": ["#0067b1", "#ffffff", "RSO"],
-      "Athletic Club": ["#ee2523", "#ffffff", "ATH"],
-      "Junior de Barranquilla": ["#e30613", "#ffffff", "JUN"],
-      "Atlético Nacional": ["#008f39", "#ffffff", "NAL"],
-      "Al-Hilal": ["#0055a5", "#ffffff", "HIL"],
-      "Al-Nassr": ["#febe10", "#003399", "NAS"],
-      "Inter Miami": ["#f7b5cd", "#111111", "MIA"]
+    const ESPN_CLUB_IDS = {
+      "Real Madrid": 86,
+      "FC Barcelona": 83,
+      "Atlético de Madrid": 1068,
+      "Sevilla": 243,
+      "Real Sociedad": 89,
+      "Athletic Club": 93,
+      "Villarreal": 102,
+      "Real Betis": 244,
+      "Valencia": 94,
+      "Manchester City": 382,
+      "Manchester United": 360,
+      "Liverpool": 364,
+      "Arsenal": 359,
+      "Chelsea": 363,
+      "Tottenham Hotspur": 367,
+      "Newcastle United": 361,
+      "Aston Villa": 362,
+      "West Ham United": 371,
+      "Bayern Munich": 132,
+      "Borussia Dortmund": 124,
+      "Bayer Leverkusen": 131,
+      "RB Leipzig": 11420,
+      "Paris Saint-Germain": 160,
+      "AS Monaco": 174,
+      "Olympique de Lyon": 167,
+      "Olympique de Marsella": 176,
+      "Lille": 166,
+      "Juventus": 111,
+      "Inter de Milán": 110,
+      "AC Milan": 103,
+      "Napoli": 114,
+      "AS Roma": 104,
+      "Lazio": 112,
+      "Fiorentina": 109,
+      "Atalanta": 105,
+      "Ajax": 139,
+      "PSV Eindhoven": 148,
+      "Feyenoord": 142,
+      "FC Porto": 437,
+      "Benfica": 1929,
+      "Sporting CP": 2250,
+      "River Plate": 16,
+      "Boca Juniors": 5,
+      "Racing Club": 15,
+      "Independiente": 11,
+      "Flamengo": 819,
+      "Santos": 2674,
+      "Palmeiras": 2029,
+      "São Paulo": 2026,
+      "Corinthians": 874,
+      "Fluminense": 3445,
+      "Grêmio": 6273,
+      "Junior de Barranquilla": 5277,
+      "Atlético Nacional": 5272,
+      "Millonarios": 5273,
+      "Al-Hilal": 929,
+      "Al-Nassr": 817,
+      "Inter Miami": 20232
     };
 
-    function crearEscudoSvgDataUri(club) {
+    function crearEscudoSvgFallback(club) {
       const limpio = (club || "").trim();
-      const cfg = COLORES_CLUBES[limpio];
-      const c1 = cfg ? cfg[0] : "#1e293b";
-      const c2 = cfg ? cfg[1] : "#38bdf8";
-      const sigla = cfg ? cfg[2] : (limpio.replace(/[^A-Z]/g, "").slice(0, 3) || limpio.slice(0, 3).toUpperCase());
-      const textoColor = (c1 === "#ffffff" || c1 === "#fde100" || c1 === "#febe10" || c1 === "#f7b5cd") ? "#0f172a" : "#ffffff";
+      const sigla = limpio.replace(/[^A-Z]/g, "").slice(0, 3) || limpio.slice(0, 3).toUpperCase();
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-        <path d="M32 4 L56 14 V31 C56 47 44 56 32 60 C20 56 8 47 8 31 V14 Z" fill="${c1}" stroke="${c2}" stroke-width="5" stroke-linejoin="round"/>
-        <text x="32" y="38" font-family="Arial,sans-serif" font-weight="900" font-size="14" text-anchor="middle" fill="${textoColor}">${sigla}</text>
+        <path d="M32 4 L56 14 V31 C56 47 44 56 32 60 C20 56 8 47 8 31 V14 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="5" stroke-linejoin="round"/>
+        <text x="32" y="38" font-family="Arial,sans-serif" font-weight="900" font-size="14" text-anchor="middle" fill="#ffffff">${sigla}</text>
       </svg>`;
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
-    function obtenerEscudoSeguro(club, urlOriginal) {
+    function obtenerUrlEscudoReal(club, urlOriginal) {
+      const limpio = (club || "").trim();
+      const espnId = ESPN_CLUB_IDS[limpio];
+      if (espnId) {
+        return `https://a.espncdn.com/i/teamlogos/soccer/500/${espnId}.png`;
+      }
       if (urlOriginal && urlOriginal.startsWith("http") && !urlOriginal.includes("127.0.0.1") && !urlOriginal.includes("localhost")) {
         return urlOriginal;
       }
-      return crearEscudoSvgDataUri(club);
+      return crearEscudoSvgFallback(limpio);
     }
 
-    const CACHE_FOTOS_WIKI = {};
+    // ==========================================
+    // 2. FOTOS DE FUTBOLISTAS (WIKIPEDIA ES + EN)
+    // ==========================================
+    const WIKI_TITULOS_CUSTOM = {
+      "Lionel Messi": "Lionel Messi",
+      "Cristiano Ronaldo": "Cristiano Ronaldo",
+      "Ederson": "Ederson (footballer)",
+      "Ángel Di María": "Ángel Di María",
+      "Julián Álvarez": "Julián Álvarez",
+      "Erling Haaland": "Erling Haaland",
+      "Rodrygo": "Rodrygo",
+      "Dani Alves": "Dani Alves",
+      "Dani Carvajal": "Dani Carvajal",
+      "Luis Suárez": "Luis Suárez",
+      "Vinícius Júnior": "Vinícius Júnior",
+      "Kylian Mbappé": "Kylian Mbappé",
+      "Neymar": "Neymar",
+      "Neymar Jr": "Neymar",
+      "Rodri": "Rodri (footballer, born 1996)",
+      "Pedri": "Pedri",
+      "Gavi": "Gavi (footballer)",
+      "Lamine Yamal": "Lamine Yamal",
+      "Jude Bellingham": "Jude Bellingham",
+      "Kevin De Bruyne": "Kevin De Bruyne",
+      "Mohamed Salah": "Mohamed Salah",
+      "Robert Lewandowski": "Robert Lewandowski",
+      "Harry Kane": "Harry Kane",
+      "Antoine Griezmann": "Antoine Griezmann",
+      "Luka Modrić": "Luka Modrić",
+      "Toni Kroos": "Toni Kroos",
+      "Sergio Ramos": "Sergio Ramos",
+      "Gerard Piqué": "Gerard Piqué",
+      "Andrés Iniesta": "Andrés Iniesta",
+      "Xavi Hernández": "Xavi",
+      "Zinedine Zidane": "Zinedine Zidane",
+      "Ronaldinho": "Ronaldinho",
+      "Ronaldo Nazário": "Ronaldo (Brazilian footballer)",
+      "Kaká": "Kaká",
+      "Cafú": "Cafu",
+      "Roberto Carlos": "Roberto Carlos",
+      "Marcelo": "Marcelo (footballer, born 1988)",
+      "Casemiro": "Casemiro",
+      "Alisson Becker": "Alisson Becker",
+      "Marquinhos": "Marquinhos",
+      "Éder Militão": "Éder Militão",
+      "Raphinha": "Raphinha",
+      "Gabriel Jesus": "Gabriel Jesus",
+      "Richarlison": "Richarlison",
+      "Emiliano Martínez": "Emiliano Martínez",
+      "Lautaro Martínez": "Lautaro Martínez",
+      "Alexis Mac Allister": "Alexis Mac Allister",
+      "Enzo Fernández": "Enzo Fernández",
+      "Rodrigo De Paul": "Rodrigo De Paul",
+      "Cristian Romero": "Cristian Romero",
+      "Nicolás Otamendi": "Nicolás Otamendi",
+      "Paulo Dybala": "Paulo Dybala",
+      "Sergio Agüero": "Sergio Agüero",
+      "Luis Díaz": "Luis Díaz (Colombian footballer)",
+      "James Rodríguez": "James Rodríguez",
+      "Radamel Falcao": "Radamel Falcao",
+      "Juan Cuadrado": "Juan Cuadrado",
+      "Davinson Sánchez": "Davinson Sánchez",
+      "David Ospina": "David Ospina",
+      "Jhon Durán": "Jhon Durán",
+      "Daniel Muñoz": "Daniel Muñoz (footballer)",
+      "Federico Valverde": "Federico Valverde",
+      "Darwin Núñez": "Darwin Núñez",
+      "Ronald Araújo": "Ronald Araújo",
+      "Edinson Cavani": "Edinson Cavani",
+      "Diego Forlán": "Diego Forlán",
+      "Virgil van Dijk": "Virgil van Dijk",
+      "Frenkie de Jong": "Frenkie de Jong",
+      "Matthijs de Ligt": "Matthijs de Ligt",
+      "Cody Gakpo": "Cody Gakpo",
+      "Xavi Simons": "Xavi Simons",
+      "Bruno Fernandes": "Bruno Fernandes",
+      "Bernardo Silva": "Bernardo Silva",
+      "Rúben Dias": "Rúben Dias",
+      "Rafael Leão": "Rafael Leão",
+      "Pepe": "Pepe (footballer, born 1983)",
+      "Bukayo Saka": "Bukayo Saka",
+      "Phil Foden": "Phil Foden",
+      "Cole Palmer": "Cole Palmer",
+      "Declan Rice": "Declan Rice",
+      "Trent Alexander-Arnold": "Trent Alexander-Arnold",
+      "Kyle Walker": "Kyle Walker",
+      "John Stones": "John Stones",
+      "Jordan Pickford": "Jordan Pickford",
+      "Jamal Musiala": "Jamal Musiala",
+      "Florian Wirtz": "Florian Wirtz",
+      "Antonio Rüdiger": "Antonio Rüdiger",
+      "Joshua Kimmich": "Joshua Kimmich",
+      "Manuel Neuer": "Manuel Neuer",
+      "Thomas Müller": "Thomas Müller",
+      "Kai Havertz": "Kai Havertz",
+      "Ousmane Dembélé": "Ousmane Dembélé",
+      "Aurélien Tchouaméni": "Aurélien Tchouaméni",
+      "Eduardo Camavinga": "Eduardo Camavinga",
+      "William Saliba": "William Saliba",
+      "Jules Koundé": "Jules Koundé",
+      "Theo Hernández": "Theo Hernandez",
+      "Mike Maignan": "Mike Maignan",
+      "N'Golo Kanté": "N'Golo Kanté",
+      "Karim Benzema": "Karim Benzema"
+    };
+
+    const CACHE_FOTOS_WIKI = JSON.parse(localStorage.getItem("futhub_wiki_img_cache") || "{}");
+
+    function guardarCacheFotosWiki() {
+      try { localStorage.setItem("futhub_wiki_img_cache", JSON.stringify(CACHE_FOTOS_WIKI)); } catch (e) {}
+    }
+
     function crearAvatarInicialesDataUri(nombre) {
       const ini = (nombre || "?").trim().split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase();
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
@@ -1085,22 +1254,39 @@
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
+    async function consultarResumenWiki(lang, titulo) {
+      const url = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(titulo)}?origin=*`;
+      const res = await fetch(url);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data && data.thumbnail && data.thumbnail.source) {
+        return data.thumbnail.source;
+      }
+      return null;
+    }
+
     async function hidratarFotoWiki(imgEl, nombre) {
       if (!imgEl || !nombre) return;
       const limpio = nombre.trim();
-      if (CACHE_FOTOS_WIKI[limpio]) {
-        if (CACHE_FOTOS_WIKI[limpio] !== "NONE") imgEl.src = CACHE_FOTOS_WIKI[limpio];
+      if (CACHE_FOTOS_WIKI[limpio] && CACHE_FOTOS_WIKI[limpio] !== "NONE") {
+        imgEl.src = CACHE_FOTOS_WIKI[limpio];
         return;
       }
       try {
-        const res = await fetch(`https://es.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(limpio)}`);
-        if (!res.ok) { CACHE_FOTOS_WIKI[limpio] = "NONE"; return; }
-        const data = await res.json();
-        if (data.thumbnail && data.thumbnail.source) {
-          CACHE_FOTOS_WIKI[limpio] = data.thumbnail.source;
-          imgEl.src = data.thumbnail.source;
-        } else {
-          CACHE_FOTOS_WIKI[limpio] = "NONE";
+        let foto = null;
+        if (WIKI_TITULOS_CUSTOM[limpio]) {
+          foto = await consultarResumenWiki("en", WIKI_TITULOS_CUSTOM[limpio]);
+        }
+        if (!foto) {
+          foto = await consultarResumenWiki("es", limpio);
+        }
+        if (!foto) {
+          foto = await consultarResumenWiki("en", limpio);
+        }
+        if (foto) {
+          CACHE_FOTOS_WIKI[limpio] = foto;
+          guardarCacheFotosWiki();
+          imgEl.src = foto;
         }
       } catch (e) {}
     }
@@ -1114,12 +1300,12 @@
       return crearAvatarInicialesDataUri(limpio);
     }
 
-    // Ejemplo visual del Grid
+    // Ejemplo visual del Grid con escudos reales
     document.getElementById("exampleGridMini").innerHTML = `
       <div class="ex-cell ex-corner">FUTHUB<br>GRID</div>
-      <div class="ex-cell"><img class="ex-crest" src="${crearEscudoSvgDataUri('Real Madrid')}" alt="Real Madrid"></div>
-      <div class="ex-cell"><img class="ex-crest" src="${crearEscudoSvgDataUri('FC Barcelona')}" alt="Barcelona"></div>
-      <div class="ex-cell"><img class="ex-crest" src="${crearEscudoSvgDataUri('Manchester City')}" alt="Man City"></div>
+      <div class="ex-cell"><img class="ex-crest" src="${obtenerUrlEscudoReal('Real Madrid')}" alt="Real Madrid"></div>
+      <div class="ex-cell"><img class="ex-crest" src="${obtenerUrlEscudoReal('FC Barcelona')}" alt="Barcelona"></div>
+      <div class="ex-cell"><img class="ex-crest" src="${obtenerUrlEscudoReal('Manchester City')}" alt="Man City"></div>
       <div class="ex-cell"><img class="ex-flag" src="https://flagcdn.com/w80/br.png" alt="Brasil"></div>
       <div class="ex-cell ex-filled"><div class="ex-avatar">VJ</div>Vinícius</div>
       <div class="ex-cell"></div>
@@ -1177,27 +1363,52 @@
     document.getElementById("exJersey1").innerHTML = crearSvgCamiseta("AC Milan") + `<div style="font-size:0.62rem;font-weight:800;">AC MILAN</div>`;
     document.getElementById("exJersey2").innerHTML = crearSvgCamiseta("FC Barcelona") + `<div style="font-size:0.62rem;font-weight:800;">BARCELONA</div>`;
 
+    // ==========================================
+    // 3. RACHAS INDIVIDUALES POR MINIJUEGO
+    // ==========================================
     let golesFavor = parseInt(localStorage.getItem("futhub_gf") || "0");
     let golesContra = parseInt(localStorage.getItem("futhub_gc") || "0");
-    const AYER_ISO = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    let rachaDias = parseInt(localStorage.getItem("futhub_racha") || "0");
-    const ultimoDiaGanado = localStorage.getItem("futhub_ultimo_win") || "";
-    if (ultimoDiaGanado && ultimoDiaGanado !== FECHA_HOY && ultimoDiaGanado !== AYER_ISO) {
-      rachaDias = 0;
-      localStorage.setItem("futhub_racha", "0");
-    }
-    document.getElementById("rachaGlobal").innerText = `🔥 ${rachaDias}`;
 
-    function registrarVictoriaRacha() {
-      const ult = localStorage.getItem("futhub_ultimo_win") || "";
-      if (ult !== FECHA_HOY) {
-        rachaDias = (ult === AYER_ISO) ? rachaDias + 1 : 1;
-        localStorage.setItem("futhub_racha", String(rachaDias));
-        localStorage.setItem("futhub_ultimo_win", FECHA_HOY);
-        document.getElementById("rachaGlobal").innerText = `🔥 ${rachaDias}`;
+    function obtenerRachaJuego(claveJuego) {
+      let racha = parseInt(localStorage.getItem(`futhub_racha_${claveJuego}`) || "0");
+      const ult = localStorage.getItem(`futhub_win_${claveJuego}`) || "";
+      if (ult && ult !== FECHA_HOY && ult !== AYER_ISO) {
+        racha = 0;
+        localStorage.setItem(`futhub_racha_${claveJuego}`, "0");
       }
+      return racha;
     }
+
+    function registrarVictoriaJuego(claveJuego) {
+      const ult = localStorage.getItem(`futhub_win_${claveJuego}`) || "";
+      let racha = obtenerRachaJuego(claveJuego);
+      if (ult !== FECHA_HOY) {
+        racha = (ult === AYER_ISO) ? racha + 1 : 1;
+        localStorage.setItem(`futhub_racha_${claveJuego}`, String(racha));
+        localStorage.setItem(`futhub_win_${claveJuego}`, FECHA_HOY);
+      }
+      actualizarPildorasRacha();
+      return racha;
+    }
+
+    function actualizarPildorasRacha() {
+      const mapa = [
+        ["grid", "streakPillGrid"],
+        ["tray", "streakPillTray"],
+        ["factos", "streakPillFactos"],
+        ["f11", "streakPillF11"]
+      ];
+      mapa.forEach(([clave, elId]) => {
+        const val = obtenerRachaJuego(clave);
+        const pill = document.getElementById(elId);
+        if (!pill) return;
+        pill.innerText = `${val} 🔥`;
+        pill.classList.toggle("zero", val === 0);
+      });
+    }
+
     actualizarMarcadorVisual(false);
+    actualizarPildorasRacha();
     actualizarTarjetasHub();
 
     function actualizarMarcadorVisual(animar) {
@@ -1210,6 +1421,8 @@
     }
 
     function actualizarTarjetasHub() {
+      actualizarPildorasRacha();
+
       const stGrid = obtenerEstadoHoyGrid();
       const cardG = document.getElementById("cardGrid"), badgeG = document.getElementById("badgeGrid"), stampG = document.getElementById("stampGrid");
       cardG.classList.remove("completed-card"); stampG.innerHTML = "";
@@ -1292,8 +1505,8 @@
 
     function renderEncabezado(item) {
       if (item.tipo === "club") {
-        const fallbackSvg = crearEscudoSvgDataUri(item.valor);
-        const src = obtenerEscudoSeguro(item.valor, item.img);
+        const fallbackSvg = crearEscudoSvgFallback(item.valor);
+        const src = obtenerUrlEscudoReal(item.valor, item.img);
         return `<img class="crest" src="${src}" alt="${item.valor}" title="${item.valor}" onerror="this.onerror=null;this.src='${fallbackSvg}'"><span class="crest-label">${item.valor}</span>`;
       }
       if (item.tipo === "pais") {
@@ -1460,7 +1673,7 @@
       if (gano) {
         golesFavor++;
         localStorage.setItem("futhub_gf", golesFavor);
-        registrarVictoriaRacha();
+        registrarVictoriaJuego("grid");
       } else {
         golesContra++;
         localStorage.setItem("futhub_gc", golesContra);
@@ -1474,7 +1687,8 @@
         for (let c = 0; c < 3; c++) { const info = celdasGuardadas[`${f}-${c}`]; linea += info && info.tipo === "solved" ? "🟩" : "⬛"; }
         filas.push(linea);
       }
-      const texto = `⚽ FutHub Grid [${dificultadActual.toUpperCase()}] (${aciertos}/9) | 🔥 Racha: ${rachaDias} | Marcador ${golesFavor}-${golesContra}\n${filas.join("\n")}\nJuega en: ${window.location.href}`;
+      const rachaG = obtenerRachaJuego("grid");
+      const texto = `⚽ FutHub Grid [${dificultadActual.toUpperCase()}] (${aciertos}/9) | 🔥 Racha Grid: ${rachaG} | Marcador ${golesFavor}-${golesContra}\n${filas.join("\n")}\nJuega en: ${window.location.href}`;
       navigator.clipboard.writeText(texto);
       alert("¡Resultado copiado!\n\n" + texto);
     }
@@ -1601,7 +1815,7 @@
       if (gano) {
         golesFavor++;
         localStorage.setItem("futhub_gf", golesFavor);
-        registrarVictoriaRacha();
+        registrarVictoriaJuego("tray");
       } else {
         golesContra++;
         localStorage.setItem("futhub_gc", golesContra);
@@ -1611,7 +1825,8 @@
     function compartirTray() {
       const intentosUsados = 4 - trayIntentos + (trayGano ? 1 : 0);
       const estadoTxt = trayGano ? `Adivinado en ${intentosUsados}/4 intentos` : "No adivinado (X/4)";
-      const texto = `🛤️ FutHub Trayectoria [${trayDifActual.toUpperCase()}] — ${estadoTxt} | 🔥 Racha: ${rachaDias} | Marcador ${golesFavor}-${golesContra}\nJuega en: ${window.location.href}`;
+      const rachaT = obtenerRachaJuego("tray");
+      const texto = `🛤️ FutHub Trayectoria [${trayDifActual.toUpperCase()}] — ${estadoTxt} | 🔥 Racha Trayectoria: ${rachaT} | Marcador ${golesFavor}-${golesContra}\nJuega en: ${window.location.href}`;
       navigator.clipboard.writeText(texto);
       alert("¡Resultado copiado!\n\n" + texto);
     }
@@ -1757,7 +1972,7 @@
       if (gano) {
         golesFavor++;
         localStorage.setItem("futhub_gf", golesFavor);
-        registrarVictoriaRacha();
+        registrarVictoriaJuego("factos");
         const sello = factosAciertos === 5 ? "5/5 PERFECTO" : "4/5 CON ESCUDO VAR";
         setMensajeFactos(`🏆 ¡Reto superado (${sello})! Sumas 1 gol al marcador.`, "ok");
       } else {
@@ -1768,7 +1983,8 @@
     }
     function compartirFactos() {
       const cuadritos = [0, 1, 2, 3, 4].map(i => factosHistorial[i] === "won" ? "🟩" : factosHistorial[i] === "lost" ? "🟨" : factosHistorial[i] === "fatal" ? "🟥" : "⬛").join("");
-      const texto = `⚡ FutHub FútFactos (${factosAciertos}/5) | 🔥 Racha: ${rachaDias} | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
+      const rachaF = obtenerRachaJuego("factos");
+      const texto = `⚡ FutHub FútFactos (${factosAciertos}/5) | 🔥 Racha FútFactos: ${rachaF} | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
       navigator.clipboard.writeText(texto);
       alert("¡Resultado copiado!\n\n" + texto);
     }
@@ -1956,7 +2172,7 @@
       if (gano) {
         golesFavor++;
         localStorage.setItem("futhub_gf", golesFavor);
-        registrarVictoriaRacha();
+        registrarVictoriaJuego("f11");
         setMensajeF11(`🏆 ¡FutHub11 completado (${f11Formacion.formacion})! Sumas 1 gol al marcador.`, "ok");
       } else {
         golesContra++;
@@ -1969,7 +2185,8 @@
         const info = f11SlotsGuardados[String(s.id)];
         return info && info.tipo === "solved" ? "🟩" : "⬛";
       }).join("");
-      const texto = `🏟️ FutHub11 [${f11Formacion.formacion}] (${f11Aciertos}/11) | 🔥 Racha: ${rachaDias} | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
+      const racha11 = obtenerRachaJuego("f11");
+      const texto = `🏟️ FutHub11 [${f11Formacion.formacion}] (${f11Aciertos}/11) | 🔥 Racha FutHub11: ${racha11} | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
       navigator.clipboard.writeText(texto);
       alert("¡Resultado copiado!\n\n" + texto);
     }

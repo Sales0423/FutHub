@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8"><!DOCTYPE html>
-<html lang="es">
-<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FutHub — Minijuegos Diarios de Fútbol Online Gratis (FutHub11, Grid, Buscaminas y Trayectoria)</title>
@@ -698,7 +695,7 @@
     }
     .btn-next-round-mines:hover { background: #f59e0b; }
 
-/* ==========================================
+    /* ==========================================
        ESTILOS MINIJUEGO 6: TOP 10 (PODIO F1 + LISTA)
        ========================================== */
     .top10-banner {
@@ -959,6 +956,7 @@
           </div>
         </div>
       </div>
+
       <!-- TARJETA 4B: FUTHUB11 CLUBS -->
       <div class="game-card-wrap">
         <div class="card-streak-pill zero" id="streakPillF11C">0 🔥</div>
@@ -984,6 +982,7 @@
           </div>
         </div>
       </div>
+
       <!-- TARJETA 5: BUSCA FUTBOLERO -->
       <div class="game-card-wrap">
         <div class="card-streak-pill zero" id="streakPillMines">0 🔥</div>
@@ -1005,7 +1004,7 @@
               <span style="font-size:0.7rem; font-weight:900; color:#fbbf24; letter-spacing:0.5px;">META: 45 PTS · 5 RONDAS</span>
             </div>
           </div>
-         <div class="card-body">
+          <div class="card-body">
             <h3>Buscaminas Futbolero</h3>
             <p>Elige a los 12 jugadores correctos sin pisar las 4 minas. Alcanza la meta en 5 rondas.</p>
           </div>
@@ -1040,7 +1039,7 @@
     </div>
 
     <footer class="seo-footer">
-      <h2>¿Qué es FutHub? Minijuegos diarios de fútbol gratis en tu navegador</h2>      
+      <h2>¿Qué es FutHub? Minijuegos diarios de fútbol gratis en tu navegador</h2>
       <p>
         <strong>FutHub</strong> reúne cinco desafíos diarios de trivia y táctica futbolística sin descargas ni registros:
         arma tu alineación titular con banderas aleatorias en <strong>FutHub11</strong>, resuelve cruces de clubes y trofeos en <strong>FutHub Grid</strong>,
@@ -1129,7 +1128,7 @@
     </div>
   </section>
 
- <!-- VISTA 2C: BRIEFING FÚTFACTOS -->
+  <!-- VISTA 2C: BRIEFING FÚTFACTOS -->
   <section class="setup-box" id="vistaSetupFactos">
     <div class="setup-layout">
       <div class="example-board" style="background:#171026; border-color:#5b21b6; text-align:center;">
@@ -1213,7 +1212,7 @@
     </div>
   </section>
 
-<!-- VISTA 2D-B: BRIEFING FUTHUB11 CLUBS -->
+  <!-- VISTA 2D-B: BRIEFING FUTHUB11 CLUBS -->
   <section class="setup-box" id="vistaSetupF11C">
     <div class="setup-layout">
       <div class="example-board" style="background:#1c1408; border-color:#b45309; text-align:center;">
@@ -1260,6 +1259,7 @@
       </div>
     </div>
   </section>
+
   <!-- VISTA 2E: BRIEFING BUSCAMINAS FUTBOLERO -->
   <section class="setup-box" id="vistaSetupMines">
     <div class="setup-layout">
@@ -1336,6 +1336,8 @@
       </div>
     </div>
   </section>
+
+  <!-- VISTA 3A: TABLERO GRID -->
   <section class="game-area" id="vistaJuegoGrid">
     <div class="stats-bar">
       <div class="timer-box" id="timerBox">⏱ <span id="reloj">∞ Libre</span></div>
@@ -1476,6 +1478,7 @@
     </div>
     <button class="btn-share" id="btnShareF11" onclick="compartirF11()">📋 Compartir resultado</button>
   </section>
+
   <!-- VISTA 3D-B: TABLERO FUTHUB11 CLUBS -->
   <section class="game-area" id="vistaJuegoF11C">
     <div class="stats-bar">
@@ -1582,6 +1585,7 @@
 
     <button class="btn-share" id="btnShareTop10" onclick="compartirTop10()">📋 Compartir resultado</button>
   </section>
+
   <script src="game-data.js"></script>
   <script>
     const FECHA_HOY = new Date().toISOString().slice(0, 10);
@@ -1679,6 +1683,7 @@
       }
       return crearEscudoSvgFallback(limpio);
     }
+
     // ==========================================
     // 2. BUSCADOR INTELIGENTE DE FOTOS (WIKIPEDIA QUERY API)
     // ==========================================
@@ -1781,6 +1786,7 @@
       }
       return crearAvatarInicialesDataUri(limpio);
     }
+
     // Ejemplo visual del Grid con escudos reales
     document.getElementById("exampleGridMini").innerHTML = `
       <div class="ex-cell ex-corner">FUTHUB<br>GRID</div>
@@ -1872,7 +1878,7 @@
       return racha;
     }
 
-   function actualizarPildorasRacha() {
+    function actualizarPildorasRacha() {
       const mapa = [
         ["grid", "streakPillGrid"],
         ["tray", "streakPillTray"],
@@ -1974,7 +1980,7 @@
       } else { badge10.className = "preview-badge paused"; badge10.innerText = `⏸ ${stTop10.aciertos}/10 encontrados`; }
     }
 
-   function mostrarVista(id) {
+    function mostrarVista(id) {
       [
         "vistaHub", "vistaSetupGrid", "vistaSetupTray", "vistaSetupFactos", "vistaSetupF11", "vistaSetupF11C", "vistaSetupMines", "vistaSetupTop10",
         "vistaJuegoGrid", "vistaJuegoTray", "vistaJuegoFactos", "vistaJuegoF11", "vistaJuegoF11C", "vistaJuegoMines", "vistaJuegoTop10"
@@ -1999,6 +2005,7 @@
       actualizarTarjetasHub();
       mostrarVista("vistaHub");
     }
+
     // ==========================================
     // MINIJUEGO 1: FUTHUB GRID
     // ==========================================
@@ -2913,6 +2920,7 @@
       navigator.clipboard.writeText(texto);
       alert("¡Resultado copiado!\n\n" + texto);
     }
+
     // ==========================================
     // MINIJUEGO 5: BUSCAMINAS FUTBOLERO
     // ==========================================
@@ -3245,7 +3253,7 @@
       alert("¡Resultado copiado!\n\n" + texto);
     }
 
-   // ==========================================
+    // ==========================================
     // MINIJUEGO 6: TOP 10
     // ==========================================
     let top10TiempoSel = 0, top10UsaTiempo = false, top10TiempoRestante = 0, top10Intervalo = null;
@@ -3313,7 +3321,7 @@
       }, 1000);
     }
 
-   function obtenerBanderaItemTop10(item) {
+    function obtenerBanderaItemTop10(item) {
       if (item.bandera) return item.bandera;
       if (typeof JUGADORES_DB !== "undefined") {
         const norm = normalizarTexto(item.nombre);
@@ -3516,8 +3524,9 @@
 
     function rendirseTop10(porTiempo = false) {
       if (top10Terminado) return;
+      clearInterval(top10Intervalo);
       if (!porTiempo) {
-        setMensajeTop10(`🏳️ Te rendiste con ${top10Aciertos}/10. Se exigían los 10 para sumar el punto.`, "err");
+        setMensajeTop10(`🏳️ Te rendiste con ${top10Aciertos}/10. Aquí tienes el ranking completo.`, "err");
       }
       finalizarTop10(false);
     }
@@ -3534,7 +3543,7 @@
         golesFavor++;
         localStorage.setItem("futhub_gf", golesFavor);
         registrarVictoriaJuego("top10");
-        setMensajeTop10(`🏆 ¡TOP 10 COMPLETO (10/10)! Sumas 1 gol al marcador.`, "ok");
+        setMensajeTop10(`🏆 ¡TOP 10 COMPLETADO (10/10)! Sumas 1 gol al marcador.`, "ok");
       } else {
         golesContra++;
         localStorage.setItem("futhub_gc", golesContra);
@@ -3545,16 +3554,21 @@
     }
 
     function compartirTop10() {
-      const fila1 = [0, 1, 2, 3, 4].map(i => top10AcertadosIdx.includes(i) ? "🟩" : "⬛").join("");
-      const fila2 = [5, 6, 7, 8, 9].map(i => top10AcertadosIdx.includes(i) ? "🟩" : "⬛").join("");
+      const cuadritos = top10Reto.lista.map((_, idx) => top10AcertadosIdx.includes(idx) ? "🟩" : "⬛").join("");
       const racha10 = obtenerRachaJuego("top10");
-      const texto = `🔟 FutHub Top 10 (${top10Aciertos}/10) | 🔥 Racha Top 10: ${racha10} | Marcador ${golesFavor}-${golesContra}\n${fila1}\n${fila2}\nJuega en: ${window.location.href}`;
+      const texto = `🔟 FutHub Top 10 (${top10Aciertos}/10) | 🔥 Racha: ${racha10} | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
       navigator.clipboard.writeText(texto);
       alert("¡Resultado copiado!\n\n" + texto);
     }
+
+    function formatearTiempo(seg) {
+      const s = Math.max(0, seg);
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    }
+
     actualizarMarcadorVisual(false);
-    actualizarPildorasRacha();
     actualizarTarjetasHub();
+    mostrarVista("vistaHub");
   </script>
 </body>
 </html>

@@ -1210,7 +1210,7 @@
     </div>
   </section>
 
-  <!-- VISTA 2D-B: BRIEFING FUTHUB11 CLUBS -->
+<!-- VISTA 2D-B: BRIEFING FUTHUB11 CLUBS -->
   <section class="setup-box" id="vistaSetupF11C">
     <div class="setup-layout">
       <div class="example-board" style="background:#1c1408; border-color:#b45309; text-align:center;">
@@ -1230,11 +1230,11 @@
       </div>
       <div class="setup-controls">
         <h2>🛡️ FutHub11 Clubs</h2>
-        <p class="setup-desc">Arma tu once titular con <strong>escudos de clubes</strong>. En cada turno sale un equipo y debes nombrar un jugador de su historia que encaje en la posición.</p>
+        <p class="setup-desc">Arma tu once titular con <strong>escudos de clubes europeos</strong>. En cada turno sale un equipo del viejo continente y debes nombrar un jugador de su historia que encaje en la posición.</p>
         <ul class="setup-bullets">
           <li><strong>Champions:</strong> Los gigantes históricos de Europa.</li>
           <li><strong>Europa League:</strong> Clubes competitivos y campeones continentales.</li>
-          <li><strong>Conference:</strong> Ligas variadas, América y clubes menos habituales.</li>
+          <li><strong>Conference:</strong> Ligas europeas variadas y clubes menos habituales.</li>
         </ul>
         <div class="selector-group">
           <span class="selector-label">Elige la dificultad de clubes:</span>
@@ -1475,6 +1475,11 @@
     </div>
     <button class="btn-share" id="btnShareF11" onclick="compartirF11()">📋 Compartir resultado</button>
   </section>
+  <div id="pitchNodesLayer"></div>
+    </div>
+    <button class="btn-share" id="btnShareF11" onclick="compartirF11()">📋 Compartir resultado</button>
+  </section>
+
   <!-- VISTA 3D-B: TABLERO FUTHUB11 CLUBS -->
   <section class="game-area" id="vistaJuegoF11C">
     <div class="stats-bar">
@@ -1873,15 +1878,15 @@
       return racha;
     }
 
-    function actualizarPildorasRacha() {
+   function actualizarPildorasRacha() {
       const mapa = [
         ["grid", "streakPillGrid"],
         ["tray", "streakPillTray"],
         ["factos", "streakPillFactos"],
         ["f11", "streakPillF11"],
+        ["f11c", "streakPillF11C"],
         ["mines", "streakPillMines"],
-        ["top10", "streakPillTop10"],
-        ["f11c", "streakPillF11C"]
+        ["top10", "streakPillTop10"]
       ];
       mapa.forEach(([clave, elId]) => {
         const val = obtenerRachaJuego(clave);
@@ -1902,7 +1907,6 @@
     }
 
     function actualizarTarjetasHub() {
-      obtenerEstadoHoyF11C()
       actualizarPildorasRacha();
 
       const stGrid = obtenerEstadoHoyGrid();
@@ -1945,6 +1949,16 @@
         stamp11.innerHTML = stF11.ganoPartida ? `<div class="result-stamp win">✓</div>` : `<div class="result-stamp loss">✕</div>`;
       } else { badge11.className = "preview-badge paused"; badge11.innerText = `⏸ ${stF11.aciertos}/11 titulares`; }
 
+      const stF11C = obtenerEstadoHoyF11C();
+      const card11C = document.getElementById("cardF11C"), badge11C = document.getElementById("badgeF11C"), stamp11C = document.getElementById("stampF11C");
+      card11C.classList.remove("completed-card"); stamp11C.innerHTML = "";
+      if (!stF11C) { badge11C.className = "preview-badge live"; badge11C.innerText = "Disponible"; }
+      else if (stF11C.juegoTerminado) {
+        card11C.classList.add("completed-card"); badge11C.className = "preview-badge finished";
+        badge11C.innerText = `${stF11C.aciertos}/11 · Cerrado hoy`;
+        stamp11C.innerHTML = stF11C.ganoPartida ? `<div class="result-stamp win">✓</div>` : `<div class="result-stamp loss">✕</div>`;
+      } else { badge11C.className = "preview-badge paused"; badge11C.innerText = `⏸ ${stF11C.aciertos}/11 titulares`; }
+
       const stMines = obtenerEstadoHoyMines();
       const cardM = document.getElementById("cardMines"), badgeM = document.getElementById("badgeMines"), stampM = document.getElementById("stampMines");
       cardM.classList.remove("completed-card"); stampM.innerHTML = "";
@@ -1954,6 +1968,7 @@
         badgeM.innerText = `${stMines.puntosBanco}/${stMines.meta} pts · Cerrado hoy`;
         stampM.innerHTML = stMines.ganoPartida ? `<div class="result-stamp win">✓</div>` : `<div class="result-stamp loss">✕</div>`;
       } else { badgeM.className = "preview-badge paused"; badgeM.innerText = `⏸ Ronda ${stMines.rondaActual + 1}/5 (${stMines.puntosBanco} pts)`; }
+
       const stTop10 = obtenerEstadoHoyTop10();
       const card10 = document.getElementById("cardTop10"), badge10 = document.getElementById("badgeTop10"), stamp10 = document.getElementById("stampTop10");
       card10.classList.remove("completed-card"); stamp10.innerHTML = "";

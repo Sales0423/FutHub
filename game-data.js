@@ -32,7 +32,9 @@ const BANDERAS = {
   "Dinamarca": "https://flagcdn.com/w80/dk.png",
   "Ecuador": "https://flagcdn.com/w80/ec.png"
 };
+
 const ESCUDOS_CLUBES = {
+  // Europa
   "Real Madrid": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
   "FC Barcelona": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
   "Manchester City": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
@@ -54,12 +56,27 @@ const ESCUDOS_CLUBES = {
   "Benfica": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
   "Ajax": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
   "AS Monaco": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+
+  // América (Sudamérica, Norteamérica y MLS)
   "River Plate": "https://a.espncdn.com/i/teamlogos/soccer/500/16.png",
+  "Boca Juniors": "https://a.espncdn.com/i/teamlogos/soccer/500/5.png",
+  "Racing Club": "https://a.espncdn.com/i/teamlogos/soccer/500/15.png",
+  "Independiente": "https://a.espncdn.com/i/teamlogos/soccer/500/11.png",
   "Flamengo": "https://a.espncdn.com/i/teamlogos/soccer/500/819.png",
   "Santos": "https://a.espncdn.com/i/teamlogos/soccer/500/2674.png",
+  "Palmeiras": "https://a.espncdn.com/i/teamlogos/soccer/500/2029.png",
+  "São Paulo": "https://a.espncdn.com/i/teamlogos/soccer/500/2026.png",
+  "Corinthians": "https://a.espncdn.com/i/teamlogos/soccer/500/874.png",
+  "Fluminense": "https://a.espncdn.com/i/teamlogos/soccer/500/3445.png",
+  "Grêmio": "https://a.espncdn.com/i/teamlogos/soccer/500/6273.png",
+  "Junior de Barranquilla": "https://a.espncdn.com/i/teamlogos/soccer/500/5277.png",
+  "Atlético Nacional": "https://a.espncdn.com/i/teamlogos/soccer/500/5272.png",
+  "Millonarios": "https://a.espncdn.com/i/teamlogos/soccer/500/5273.png",
+  "Inter Miami": "https://a.espncdn.com/i/teamlogos/soccer/500/20232.png",
+
+  // Otros
   "Al-Hilal": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
-  "Al-Nassr": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
-  "Inter Miami": "https://a.espncdn.com/i/teamlogos/soccer/500/20232.png"
+  "Al-Nassr": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png"
 };
 
 const FOTOS_JUGADORES = {};
@@ -80,12 +97,12 @@ const JUGADORES_DB = [
   { id: 1, nombre: "Lionel Messi", nacionalidad: "Argentina", posiciones: ["ED", "MCO", "DC"], clubes: ["FC Barcelona", "Paris Saint-Germain", "Inter Miami"], titulos: ["Champions League", "LaLiga"], alias: ["Messi", "Leo Messi"] },
   { id: 2, nombre: "Cristiano Ronaldo", nacionalidad: "Portugal", posiciones: ["DC", "EI"], clubes: ["Real Madrid", "Manchester United", "Juventus", "Sporting CP", "Al-Nassr"], titulos: ["Champions League", "LaLiga", "Premier League", "Serie A"], alias: ["CR7", "Cristiano"] },
   { id: 3, nombre: "Neymar Jr", nacionalidad: "Brasil", posiciones: ["EI", "MI", "MCO"], clubes: ["FC Barcelona", "Paris Saint-Germain", "Santos", "Al-Hilal"], titulos: ["Champions League", "LaLiga", "Copa Libertadores"], alias: ["Neymar"] },
-  { id: 4, nombre: "James Rodríguez", nacionalidad: "Colombia", posiciones: ["MCO", "ED", "MD", "MC"], clubes: ["Real Madrid", "Bayern Munich", "FC Porto", "AS Monaco"], titulos: ["Champions League", "LaLiga", "Bundesliga", "Europa League"], alias: ["James"] },
-  { id: 5, nombre: "Radamel Falcao", nacionalidad: "Colombia", posiciones: ["DC"], clubes: ["Atlético de Madrid", "FC Porto", "AS Monaco", "Manchester United", "Chelsea", "River Plate"], titulos: ["Europa League"], alias: ["Falcao", "El Tigre"] },
-  { id: 6, nombre: "Luis Díaz", nacionalidad: "Colombia", posiciones: ["EI", "MI", "ED"], clubes: ["Bayern Munich", "Liverpool", "FC Porto"], titulos: ["Premier League", "Bundesliga"], alias: ["Lucho Diaz", "Luis Diaz"] },
+  { id: 4, nombre: "James Rodríguez", nacionalidad: "Colombia", posiciones: ["MCO", "ED", "MD", "MC"], clubes: ["Real Madrid", "Bayern Munich", "FC Porto", "AS Monaco", "São Paulo"], titulos: ["Champions League", "LaLiga", "Bundesliga", "Europa League"], alias: ["James"] },
+  { id: 5, nombre: "Radamel Falcao", nacionalidad: "Colombia", posiciones: ["DC"], clubes: ["Atlético de Madrid", "FC Porto", "AS Monaco", "Manchester United", "Chelsea", "River Plate", "Millonarios"], titulos: ["Europa League"], alias: ["Falcao", "El Tigre"] },
+  { id: 6, nombre: "Luis Díaz", nacionalidad: "Colombia", posiciones: ["EI", "MI", "ED"], clubes: ["Bayern Munich", "Liverpool", "FC Porto", "Junior de Barranquilla"], titulos: ["Premier League", "Bundesliga"], alias: ["Lucho Diaz", "Luis Diaz"] },
   { id: 7, nombre: "Juan Cuadrado", nacionalidad: "Colombia", posiciones: ["LD", "MD", "ED"], clubes: ["Juventus", "Inter de Milán", "Chelsea", "Fiorentina", "Atalanta"], titulos: ["Serie A", "Premier League"], alias: ["Cuadrado"] },
   { id: 8, nombre: "Ángel Di María", nacionalidad: "Argentina", posiciones: ["ED", "MD", "EI", "MCO"], clubes: ["Real Madrid", "Paris Saint-Germain", "Manchester United", "Juventus", "Benfica"], titulos: ["Champions League", "LaLiga"], alias: ["Di Maria", "Fideo"] },
-  { id: 9, nombre: "Luis Suárez", nacionalidad: "Uruguay", posiciones: ["DC"], clubes: ["FC Barcelona", "Atlético de Madrid", "Liverpool", "Ajax", "Inter Miami"], titulos: ["Champions League", "LaLiga"], alias: ["Luis Suarez"] },
+  { id: 9, nombre: "Luis Suárez", nacionalidad: "Uruguay", posiciones: ["DC"], clubes: ["FC Barcelona", "Atlético de Madrid", "Liverpool", "Ajax", "Grêmio", "Inter Miami"], titulos: ["Champions League", "LaLiga"], alias: ["Luis Suarez"] },
   { id: 10, nombre: "Karim Benzema", nacionalidad: "Francia", posiciones: ["DC"], clubes: ["Real Madrid"], titulos: ["Champions League", "LaLiga"], alias: ["Benzema"] },
   { id: 11, nombre: "Robert Lewandowski", nacionalidad: "Polonia", posiciones: ["DC"], clubes: ["FC Barcelona", "Bayern Munich", "Borussia Dortmund"], titulos: ["Champions League", "LaLiga", "Bundesliga"], alias: ["Lewandowski"] },
   { id: 12, nombre: "Kylian Mbappé", nacionalidad: "Francia", posiciones: ["DC", "EI", "MI"], clubes: ["Real Madrid", "Paris Saint-Germain", "AS Monaco"], titulos: ["Champions League", "LaLiga"], alias: ["Mbappe"] },
@@ -93,25 +110,25 @@ const JUGADORES_DB = [
   { id: 14, nombre: "Vinícius Júnior", nacionalidad: "Brasil", posiciones: ["EI", "MI"], clubes: ["Real Madrid", "Flamengo"], titulos: ["Champions League", "LaLiga"], alias: ["Vinicius", "Vini Jr"] },
   { id: 15, nombre: "Toni Kroos", nacionalidad: "Alemania", posiciones: ["MC", "MCD"], clubes: ["Real Madrid", "Bayern Munich"], titulos: ["Champions League", "LaLiga", "Bundesliga"], alias: ["Kroos"] },
   { id: 16, nombre: "Luka Modrić", nacionalidad: "Croacia", posiciones: ["MC", "MCO"], clubes: ["Real Madrid", "AC Milan"], titulos: ["Champions League", "LaLiga"], alias: ["Modric"] },
-  { id: 17, nombre: "Ronaldinho", nacionalidad: "Brasil", posiciones: ["EI", "MI", "MCO"], clubes: ["FC Barcelona", "Paris Saint-Germain", "AC Milan", "Flamengo"], titulos: ["Champions League", "LaLiga", "Serie A", "Copa Libertadores"], alias: ["Ronaldinho Gaucho"] },
-  { id: 18, nombre: "Sergio Agüero", nacionalidad: "Argentina", posiciones: ["DC"], clubes: ["Manchester City", "Atlético de Madrid", "FC Barcelona"], titulos: ["Premier League", "Europa League"], alias: ["Kun Aguero", "Aguero"] },
+  { id: 17, nombre: "Ronaldinho", nacionalidad: "Brasil", posiciones: ["EI", "MI", "MCO"], clubes: ["FC Barcelona", "Paris Saint-Germain", "AC Milan", "Flamengo", "Grêmio"], titulos: ["Champions League", "LaLiga", "Serie A", "Copa Libertadores"], alias: ["Ronaldinho Gaucho"] },
+  { id: 18, nombre: "Sergio Agüero", nacionalidad: "Argentina", posiciones: ["DC"], clubes: ["Manchester City", "Atlético de Madrid", "FC Barcelona", "Independiente"], titulos: ["Premier League", "Europa League"], alias: ["Kun Aguero", "Aguero"] },
   { id: 19, nombre: "Philippe Coutinho", nacionalidad: "Brasil", posiciones: ["MCO", "EI", "MC"], clubes: ["FC Barcelona", "Liverpool", "Bayern Munich", "Inter de Milán"], titulos: ["Champions League", "LaLiga", "Bundesliga"], alias: ["Coutinho"] },
-  { id: 20, nombre: "Gabriel Jesus", nacionalidad: "Brasil", posiciones: ["DC", "ED"], clubes: ["Manchester City", "Arsenal"], titulos: ["Premier League", "Copa Libertadores"], alias: ["Gabriel Jesus"] },
-  { id: 21, nombre: "Danilo", nacionalidad: "Brasil", posiciones: ["LD", "DFC", "LI"], clubes: ["Real Madrid", "Manchester City", "Juventus", "FC Porto", "Flamengo"], titulos: ["Champions League", "LaLiga", "Premier League", "Serie A", "Copa Libertadores"], alias: ["Danilo"] },
-  { id: 22, nombre: "Carlos Tevez", nacionalidad: "Argentina", posiciones: ["DC", "MCO"], clubes: ["Manchester City", "Manchester United", "Juventus"], titulos: ["Champions League", "Premier League", "Serie A", "Copa Libertadores"], alias: ["Tevez"] },
-  { id: 23, nombre: "Javier Mascherano", nacionalidad: "Argentina", posiciones: ["MCD", "DFC"], clubes: ["FC Barcelona", "Liverpool", "River Plate"], titulos: ["Champions League", "LaLiga"], alias: ["Mascherano"] },
-  { id: 24, nombre: "Éder Militão", nacionalidad: "Brasil", posiciones: ["DFC", "LD"], clubes: ["Real Madrid", "FC Porto"], titulos: ["Champions League", "LaLiga"], alias: ["Militao", "Eder Militao"] },
+  { id: 20, nombre: "Gabriel Jesus", nacionalidad: "Brasil", posiciones: ["DC", "ED"], clubes: ["Manchester City", "Arsenal", "Palmeiras"], titulos: ["Premier League", "Copa Libertadores"], alias: ["Gabriel Jesus"] },
+  { id: 21, nombre: "Danilo", nacionalidad: "Brasil", posiciones: ["LD", "DFC", "LI"], clubes: ["Real Madrid", "Manchester City", "Juventus", "FC Porto", "Santos", "Flamengo"], titulos: ["Champions League", "LaLiga", "Premier League", "Serie A", "Copa Libertadores"], alias: ["Danilo"] },
+  { id: 22, nombre: "Carlos Tevez", nacionalidad: "Argentina", posiciones: ["DC", "MCO"], clubes: ["Manchester City", "Manchester United", "Juventus", "Boca Juniors", "Corinthians"], titulos: ["Champions League", "Premier League", "Serie A", "Copa Libertadores"], alias: ["Tevez"] },
+  { id: 23, nombre: "Javier Mascherano", nacionalidad: "Argentina", posiciones: ["MCD", "DFC"], clubes: ["FC Barcelona", "Liverpool", "River Plate", "Corinthians"], titulos: ["Champions League", "LaLiga"], alias: ["Mascherano"] },
+  { id: 24, nombre: "Éder Militão", nacionalidad: "Brasil", posiciones: ["DFC", "LD"], clubes: ["Real Madrid", "FC Porto", "São Paulo"], titulos: ["Champions League", "LaLiga"], alias: ["Militao", "Eder Militao"] },
   { id: 25, nombre: "Thiago Alcántara", nacionalidad: "España", posiciones: ["MC", "MCD"], clubes: ["FC Barcelona", "Bayern Munich", "Liverpool"], titulos: ["Champions League", "LaLiga", "Bundesliga"], alias: ["Thiago"] },
   { id: 26, nombre: "Arturo Vidal", nacionalidad: "Chile", posiciones: ["MC", "MCD"], clubes: ["FC Barcelona", "Bayern Munich", "Juventus", "Inter de Milán", "Flamengo"], titulos: ["LaLiga", "Bundesliga", "Serie A", "Copa Libertadores"], alias: ["Vidal"] },
-  { id: 27, nombre: "Alexis Sánchez", nacionalidad: "Chile", posiciones: ["DC", "EI", "ED"], clubes: ["FC Barcelona", "Arsenal", "Manchester United", "Inter de Milán"], titulos: ["LaLiga", "Serie A"], alias: ["Alexis Sanchez"] },
+  { id: 27, nombre: "Alexis Sánchez", nacionalidad: "Chile", posiciones: ["DC", "EI", "ED"], clubes: ["FC Barcelona", "Arsenal", "Manchester United", "Inter de Milán", "River Plate"], titulos: ["LaLiga", "Serie A"], alias: ["Alexis Sanchez"] },
   { id: 28, nombre: "Gonzalo Higuaín", nacionalidad: "Argentina", posiciones: ["DC"], clubes: ["Real Madrid", "Juventus", "AC Milan", "Chelsea", "River Plate", "Inter Miami"], titulos: ["LaLiga", "Serie A", "Europa League"], alias: ["Higuain"] },
   { id: 29, nombre: "Paulo Dybala", nacionalidad: "Argentina", posiciones: ["MCO", "DC", "ED"], clubes: ["Juventus", "AS Roma"], titulos: ["Serie A"], alias: ["Dybala"] },
-  { id: 30, nombre: "Lautaro Martínez", nacionalidad: "Argentina", posiciones: ["DC"], clubes: ["Inter de Milán"], titulos: ["Serie A"], alias: ["Lautaro"] },
-  { id: 31, nombre: "Diego Milito", nacionalidad: "Argentina", posiciones: ["DC"], clubes: ["Inter de Milán"], titulos: ["Champions League", "Serie A"], alias: ["Diego Milito"] },
-  { id: 32, nombre: "Esteban Cambiasso", nacionalidad: "Argentina", posiciones: ["MCD", "MC"], clubes: ["Real Madrid", "Inter de Milán", "River Plate"], titulos: ["Champions League", "LaLiga", "Serie A"], alias: ["Cambiasso"] },
-  { id: 33, nombre: "Lúcio", nacionalidad: "Brasil", posiciones: ["DFC"], clubes: ["Bayern Munich", "Juventus", "Inter de Milán", "Bayer Leverkusen"], titulos: ["Champions League", "Bundesliga", "Serie A"], alias: ["Lucio"] },
+  { id: 30, nombre: "Lautaro Martínez", nacionalidad: "Argentina", posiciones: ["DC"], clubes: ["Inter de Milán", "Racing Club"], titulos: ["Serie A"], alias: ["Lautaro"] },
+  { id: 31, nombre: "Diego Milito", nacionalidad: "Argentina", posiciones: ["DC"], clubes: ["Inter de Milán", "Racing Club"], titulos: ["Champions League", "Serie A"], alias: ["Diego Milito"] },
+  { id: 32, nombre: "Esteban Cambiasso", nacionalidad: "Argentina", posiciones: ["MCD", "MC"], clubes: ["Real Madrid", "Inter de Milán", "River Plate", "Independiente"], titulos: ["Champions League", "LaLiga", "Serie A"], alias: ["Cambiasso"] },
+  { id: 33, nombre: "Lúcio", nacionalidad: "Brasil", posiciones: ["DFC"], clubes: ["Bayern Munich", "Juventus", "Inter de Milán", "Bayer Leverkusen", "São Paulo", "Palmeiras"], titulos: ["Champions League", "Bundesliga", "Serie A"], alias: ["Lucio"] },
   { id: 34, nombre: "Maicon", nacionalidad: "Brasil", posiciones: ["LD"], clubes: ["Inter de Milán", "Manchester City", "AS Monaco"], titulos: ["Champions League", "Serie A"], alias: ["Maicon"] },
-  { id: 35, nombre: "Douglas Costa", nacionalidad: "Brasil", posiciones: ["ED", "EI"], clubes: ["Bayern Munich", "Juventus"], titulos: ["Bundesliga", "Serie A"], alias: ["Douglas Costa"] },
+  { id: 35, nombre: "Douglas Costa", nacionalidad: "Brasil", posiciones: ["ED", "EI"], clubes: ["Bayern Munich", "Juventus", "Grêmio", "Fluminense"], titulos: ["Bundesliga", "Serie A"], alias: ["Douglas Costa"] },
   { id: 36, nombre: "Rafinha Alcántara", nacionalidad: "Brasil", posiciones: ["MC", "MCO", "ED"], clubes: ["FC Barcelona", "Paris Saint-Germain", "Inter de Milán"], titulos: ["Champions League", "LaLiga"], alias: ["Rafinha"] },
   { id: 37, nombre: "Pepe", nacionalidad: "Portugal", posiciones: ["DFC"], clubes: ["Real Madrid", "FC Porto"], titulos: ["Champions League", "LaLiga"], alias: ["Pepe"] },
   { id: 38, nombre: "Xabi Alonso", nacionalidad: "España", posiciones: ["MCD", "MC"], clubes: ["Real Madrid", "Liverpool", "Bayern Munich", "Real Sociedad"], titulos: ["Champions League", "LaLiga", "Bundesliga"], alias: ["Xabi Alonso"] },
@@ -127,22 +144,22 @@ const JUGADORES_DB = [
   { id: 1009, nombre: "Rafael Leão", nacionalidad: "Portugal", posiciones: ["EI", "MI", "DC"], clubes: ["AC Milan", "Sporting CP"], titulos: ["Serie A"], alias: ["Rafael Leao", "Leao"] },
   { id: 1010, nombre: "João Neves", nacionalidad: "Portugal", posiciones: ["MC", "MCD"], clubes: ["Paris Saint-Germain", "Benfica"], titulos: ["Champions League"], alias: ["Joao Neves"] },
 
-  { id: 1011, nombre: "Emiliano Martínez", nacionalidad: "Argentina", posiciones: ["POR"], clubes: ["Arsenal", "Aston Villa"], titulos: [], alias: ["Dibu Martinez", "Dibu", "Emiliano Martinez"] },
+  { id: 1011, nombre: "Emiliano Martínez", nacionalidad: "Argentina", posiciones: ["POR"], clubes: ["Arsenal", "Aston Villa", "Independiente"], titulos: [], alias: ["Dibu Martinez", "Dibu", "Emiliano Martinez"] },
   { id: 1012, nombre: "Cristian Romero", nacionalidad: "Argentina", posiciones: ["DFC"], clubes: ["Juventus", "Tottenham Hotspur"], titulos: ["Europa League"], alias: ["Cuti Romero", "Cristian Romero"] },
   { id: 1013, nombre: "Nicolás Otamendi", nacionalidad: "Argentina", posiciones: ["DFC"], clubes: ["Manchester City", "Benfica", "FC Porto"], titulos: ["Premier League"], alias: ["Otamendi"] },
-  { id: 1014, nombre: "Nahuel Molina", nacionalidad: "Argentina", posiciones: ["LD", "MD"], clubes: ["Atlético de Madrid"], titulos: [], alias: ["Nahuel Molina"] },
-  { id: 1015, nombre: "Nicolás Tagliafico", nacionalidad: "Argentina", posiciones: ["LI"], clubes: ["Ajax", "Olympique de Lyon"], titulos: [], alias: ["Tagliafico"] },
-  { id: 1016, nombre: "Rodrigo De Paul", nacionalidad: "Argentina", posiciones: ["MC", "MD"], clubes: ["Atlético de Madrid"], titulos: [], alias: ["De Paul"] },
+  { id: 1014, nombre: "Nahuel Molina", nacionalidad: "Argentina", posiciones: ["LD", "MD"], clubes: ["Atlético de Madrid", "Boca Juniors"], titulos: [], alias: ["Nahuel Molina"] },
+  { id: 1015, nombre: "Nicolás Tagliafico", nacionalidad: "Argentina", posiciones: ["LI"], clubes: ["Ajax", "Olympique de Lyon", "Independiente"], titulos: [], alias: ["Tagliafico"] },
+  { id: 1016, nombre: "Rodrigo De Paul", nacionalidad: "Argentina", posiciones: ["MC", "MD"], clubes: ["Atlético de Madrid", "Racing Club"], titulos: [], alias: ["De Paul"] },
   { id: 1017, nombre: "Enzo Fernández", nacionalidad: "Argentina", posiciones: ["MC", "MCD"], clubes: ["Chelsea", "Benfica", "River Plate"], titulos: [], alias: ["Enzo Fernandez"] },
   { id: 1018, nombre: "Alexis Mac Allister", nacionalidad: "Argentina", posiciones: ["MC", "MCO", "MCD"], clubes: ["Liverpool"], titulos: ["Premier League"], alias: ["Mac Allister"] },
   { id: 1019, nombre: "Julián Álvarez", nacionalidad: "Argentina", posiciones: ["DC", "ED", "MCO"], clubes: ["Atlético de Madrid", "Manchester City", "River Plate"], titulos: ["Champions League", "Premier League", "Copa Libertadores"], alias: ["Julian Alvarez"] },
 
   { id: 1021, nombre: "Alisson Becker", nacionalidad: "Brasil", posiciones: ["POR"], clubes: ["Liverpool", "AS Roma"], titulos: ["Champions League", "Premier League"], alias: ["Alisson"] },
-  { id: 1022, nombre: "Ederson", nacionalidad: "Brasil", posiciones: ["POR"], clubes: ["Manchester City", "Benfica"], titulos: ["Champions League", "Premier League"], alias: ["Ederson"] },
-  { id: 1024, nombre: "Marquinhos", nacionalidad: "Brasil", posiciones: ["DFC", "MCD"], clubes: ["Paris Saint-Germain", "AS Roma"], titulos: ["Champions League"], alias: ["Marquinhos"] },
+  { id: 1022, nombre: "Ederson", nacionalidad: "Brasil", posiciones: ["POR"], clubes: ["Manchester City", "Benfica", "São Paulo"], titulos: ["Champions League", "Premier League"], alias: ["Ederson"] },
+  { id: 1024, nombre: "Marquinhos", nacionalidad: "Brasil", posiciones: ["DFC", "MCD"], clubes: ["Paris Saint-Germain", "AS Roma", "Corinthians"], titulos: ["Champions League"], alias: ["Marquinhos"] },
   { id: 1025, nombre: "Marcelo", nacionalidad: "Brasil", posiciones: ["LI", "MI"], clubes: ["Real Madrid", "Fluminense"], titulos: ["Champions League", "LaLiga", "Copa Libertadores"], alias: ["Marcelo"] },
-  { id: 1026, nombre: "Dani Alves", nacionalidad: "Brasil", posiciones: ["LD", "MD"], clubes: ["FC Barcelona", "Juventus", "Paris Saint-Germain", "Sevilla"], titulos: ["Champions League", "LaLiga", "Serie A"], alias: ["Dani Alves"] },
-  { id: 1027, nombre: "Casemiro", nacionalidad: "Brasil", posiciones: ["MCD", "MC"], clubes: ["Real Madrid", "Manchester United", "FC Porto"], titulos: ["Champions League", "LaLiga"], alias: ["Casemiro"] },
+  { id: 1026, nombre: "Dani Alves", nacionalidad: "Brasil", posiciones: ["LD", "MD"], clubes: ["FC Barcelona", "Juventus", "Paris Saint-Germain", "Sevilla", "São Paulo"], titulos: ["Champions League", "LaLiga", "Serie A"], alias: ["Dani Alves"] },
+  { id: 1027, nombre: "Casemiro", nacionalidad: "Brasil", posiciones: ["MCD", "MC"], clubes: ["Real Madrid", "Manchester United", "FC Porto", "São Paulo"], titulos: ["Champions League", "LaLiga"], alias: ["Casemiro"] },
   { id: 1028, nombre: "Rodrygo", nacionalidad: "Brasil", posiciones: ["ED", "EI", "DC"], clubes: ["Real Madrid", "Santos"], titulos: ["Champions League", "LaLiga"], alias: ["Rodrygo"] },
   { id: 1029, nombre: "Raphinha", nacionalidad: "Brasil", posiciones: ["ED", "MD", "EI"], clubes: ["FC Barcelona", "Sporting CP"], titulos: ["LaLiga"], alias: ["Raphinha"] },
 
@@ -157,12 +174,12 @@ const JUGADORES_DB = [
   { id: 10370, nombre: "Antoine Griezmann", nacionalidad: "Francia", posiciones: ["DC", "MCO", "ED"], clubes: ["Atlético de Madrid", "FC Barcelona", "Real Sociedad"], titulos: ["Europa League"], alias: ["Griezmann"] },
 
   { id: 1038, nombre: "David Ospina", nacionalidad: "Colombia", posiciones: ["POR"], clubes: ["Arsenal", "Napoli", "Al-Nassr", "Atlético Nacional"], titulos: [], alias: ["Ospina"] },
-  { id: 1039, nombre: "Camilo Vargas", nacionalidad: "Colombia", posiciones: ["POR"], clubes: [], titulos: [], alias: ["Camilo Vargas"] },
+  { id: 1039, nombre: "Camilo Vargas", nacionalidad: "Colombia", posiciones: ["POR"], clubes: ["Junior de Barranquilla"], titulos: [], alias: ["Camilo Vargas"] },
   { id: 1040, nombre: "Davinson Sánchez", nacionalidad: "Colombia", posiciones: ["DFC"], clubes: ["Ajax", "Tottenham Hotspur", "Atlético Nacional"], titulos: ["Copa Libertadores"], alias: ["Davinson Sanchez"] },
   { id: 1041, nombre: "Yerry Mina", nacionalidad: "Colombia", posiciones: ["DFC"], clubes: ["FC Barcelona", "Fiorentina", "Palmeiras"], titulos: ["LaLiga"], alias: ["Yerry Mina"] },
   { id: 1042, nombre: "Daniel Muñoz", nacionalidad: "Colombia", posiciones: ["LD", "MD"], clubes: ["Atlético Nacional"], titulos: [], alias: ["Daniel Munoz"] },
   { id: 1043, nombre: "Johan Mojica", nacionalidad: "Colombia", posiciones: ["LI", "MI"], clubes: ["Villarreal"], titulos: [], alias: ["Mojica"] },
-  { id: 1044, nombre: "Jefferson Lerma", nacionalidad: "Colombia", posiciones: ["MCD", "MC", "DFC"], clubes: [], titulos: [], alias: ["Lerma"] },
+  { id: 1044, nombre: "Jefferson Lerma", nacionalidad: "Colombia", posiciones: ["MCD", "MC", "DFC"], clubes: ["Atlético Nacional"], titulos: [], alias: ["Lerma"] },
   { id: 1045, nombre: "Richard Ríos", nacionalidad: "Colombia", posiciones: ["MC", "MCD"], clubes: ["Flamengo", "Palmeiras", "Benfica"], titulos: [], alias: ["Richard Rios"] },
   { id: 1046, nombre: "Jhon Arias", nacionalidad: "Colombia", posiciones: ["ED", "MD", "MC", "MCO"], clubes: ["Fluminense"], titulos: ["Copa Libertadores"], alias: ["Jhon Arias"] },
   { id: 10461, nombre: "Jhon Durán", nacionalidad: "Colombia", posiciones: ["DC"], clubes: ["Aston Villa", "Al-Nassr"], titulos: [], alias: ["Jhon Duran"] },
@@ -278,6 +295,7 @@ const JUGADORES_DB = [
   { id: 1148, nombre: "Carlos Bacca", nacionalidad: "Colombia", posiciones: ["DC"], clubes: ["AC Milan", "Sevilla", "Villarreal", "Junior de Barranquilla"], titulos: ["Europa League"], alias: ["Bacca"] },
   { id: 1149, nombre: "Mateus Uribe", nacionalidad: "Colombia", posiciones: ["MC", "MCD"], clubes: ["FC Porto", "Atlético Nacional"], titulos: ["Copa Libertadores"], alias: ["Mateus Uribe"] },
   { id: 1150, nombre: "Wilmar Barrios", nacionalidad: "Colombia", posiciones: ["MCD"], clubes: ["Boca Juniors"], titulos: [], alias: ["Wilmar Barrios"] },
+
   // Selección World Cup & Clubes Europeos (ampliación 2026)
   { id: 1151, nombre: "Mohammed Kudus", nacionalidad: "Ghana", posiciones: ["MCO", "ED", "MD", "MC"], clubes: ["West Ham United", "Ajax"], titulos: [], alias: ["Kudus"] },
   { id: 1152, nombre: "Thomas Partey", nacionalidad: "Ghana", posiciones: ["MCD", "MC", "LD"], clubes: ["Arsenal", "Atlético de Madrid"], titulos: ["Europa League"], alias: ["Partey"] },
@@ -326,8 +344,7 @@ const JUGADORES_DB = [
   { id: 1195, nombre: "Isco", nacionalidad: "España", posiciones: ["MCO", "MC", "EI"], clubes: ["Real Madrid", "Real Betis", "Sevilla"], titulos: ["Champions League", "LaLiga"], alias: ["Isco Alarcon"] },
   { id: 1196, nombre: "Alexandre Lacazette", nacionalidad: "Francia", posiciones: ["DC"], clubes: ["Arsenal", "Olympique de Lyon"], titulos: [], alias: ["Lacazette"] },
   { id: 1197, nombre: "Eden Hazard", nacionalidad: "Bélgica", posiciones: ["EI", "MI", "MCO"], clubes: ["Real Madrid", "Chelsea", "Lille"], titulos: ["Champions League", "LaLiga", "Premier League", "Europa League"], alias: ["Hazard"] },
-  { id: 1198, nombre: "Rafael Benítez / Pepe Reina", nacionalidad: "España", posiciones: ["POR"], clubes: ["Liverpool", "Napoli", "Bayern Munich", "AC Milan", "Lazio", "Villarreal"], titulos: ["Champions League", "Bundesliga"], alias: ["Pepe Reina", "Reina"] 
-  }
+  { id: 1198, nombre: "Pepe Reina", nacionalidad: "España", posiciones: ["POR"], clubes: ["Liverpool", "Napoli", "Bayern Munich", "AC Milan", "Lazio", "Villarreal"], titulos: ["Champions League", "Bundesliga"], alias: ["Pepe Reina", "Reina"] }
 ];
 
 function clubItem(nombre) {
@@ -901,6 +918,18 @@ const CLUBES_F11_POR_DIFICULTAD = {
     "Sporting CP", "Fiorentina", "Atalanta", "Lazio",
     "Real Betis", "Real Sociedad", "PSV Eindhoven", "Feyenoord",
     "Olympique de Lyon", "Lille", "West Ham United", "Athletic Club", "Valencia"
+  ]
+};
+
+// Base lista para el futuro modo FutHub11 América
+const CLUBES_AMERICA_F11 = {
+  libertadores: [
+    "Flamengo", "Palmeiras", "River Plate", "Boca Juniors",
+    "São Paulo", "Fluminense", "Atlético Nacional", "Grêmio", "Racing Club"
+  ],
+  clasicos_america: [
+    "Santos", "Corinthians", "Independiente", "Junior de Barranquilla",
+    "Millonarios", "Inter Miami"
   ]
 };
 

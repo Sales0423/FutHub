@@ -1126,42 +1126,30 @@
     </div>
   </section>
 
-  <!-- VISTA 2C: BRIEFING FÚTFACTOS -->
+ <!-- VISTA 2C: BRIEFING FÚTFACTOS -->
   <section class="setup-box" id="vistaSetupFactos">
     <div class="setup-layout">
-      <div class="example-board" style="text-align:center;">
-        <div class="example-caption">Duelo Cara a Cara</div>
-        <div style="display:flex; flex-direction:column; gap:8px; margin-top:6px;">
-          <div style="background:#131c31; border:1px solid #26334d; border-radius:12px; padding:10px;">
-            <div style="font-weight:900; font-size:0.85rem;">Karim Benzema</div>
-            <div style="font-size:0.7rem; color:#94a3b8;">Goles oficiales</div>
-            <div style="font-size:1.35rem; font-weight:900; color:#fbbf24;">515</div>
+      <div class="example-board" style="background:#171026; border-color:#5b21b6; text-align:center;">
+        <div class="example-caption" style="color:#c4b5fd;">Mecánica FútFactos</div>
+        <div style="display:flex; flex-direction:column; gap:10px; padding:6px 4px;">
+          <div style="background:#1e1b4b; border:1px solid #6366f1; border-radius:8px; padding:10px; font-size:0.8rem; color:#e0e7ff; font-weight:700;">
+            "¿Anotó más goles en Champions que Cristiano Ronaldo?"
           </div>
-          <div style="font-size:0.75rem; font-weight:900; color:#10b981;">VS</div>
-          <div style="background:#131c31; border:1px solid #10b981; border-radius:12px; padding:10px;">
-            <div style="font-weight:900; font-size:0.85rem;">Luis Suárez</div>
-            <div style="margin-top:6px; display:flex; gap:6px; justify-content:center;">
-              <span style="background:rgba(16,185,129,0.25); color:#6ee7b7; padding:3px 10px; border-radius:6px; font-size:0.72rem; font-weight:800;">▲ Más</span>
-              <span style="background:rgba(245,158,11,0.2); color:#fcd34d; padding:3px 10px; border-radius:6px; font-size:0.72rem; font-weight:800;">▼ Menos</span>
-            </div>
+          <div style="display:flex; gap:8px; justify-content:center;">
+            <span style="background:#065f46; color:#a7f3d0; padding:6px 14px; border-radius:6px; font-size:0.75rem; font-weight:800;">VERDADERO</span>
+            <span style="background:#7f1d1d; color:#fecaca; padding:6px 14px; border-radius:6px; font-size:0.75rem; font-weight:800;">FALSO ✓</span>
           </div>
+          <div style="font-size:0.7rem; color:#a5b4fc;">Responde rápido antes de que se agote el reloj</div>
         </div>
       </div>
       <div class="setup-controls">
         <h2>⚡ FútFactos</h2>
-        <p class="setup-desc">Enfréntate a una sucesión de <strong>5 duelos cara a cara</strong> comparando goles, títulos y récords reales entre futbolistas.</p>
+        <p class="setup-desc">Pon a prueba tu memoria futbolera con afirmaciones rápidas de <strong>Verdadero o Falso</strong> sobre récords, mundiales, clubes y leyendas.</p>
         <ul class="setup-bullets">
-          <li>Decide si el jugador de la derecha tiene <strong>▲ Más</strong> o <strong>▼ Menos</strong> que el de la izquierda.</li>
-          <li>Tienes <strong>1 Escudo VAR (1 fallo permitido)</strong>: avanza a través de los 5 duelos y gana <strong>4/5 o 5/5</strong> para llevarte el punto.</li>
-          <li>Solo hay <strong>1 reto diario</strong> de FútFactos.</li>
+          <li>Cada jornada trae una ronda nueva de <strong>datos y curiosidades</strong>.</li>
+          <li>Un solo fallo o quedarte sin tiempo termina el intento del día.</li>
         </ul>
         <div class="selector-group">
-          <span class="selector-label">Elige el modo de selecciones:</span>
-          <div class="pill-row" id="pillsDifF11">
-            <button class="choice-pill active" onclick="selDifF11('normal', this)">🌍 Normal (Top 10)</button>
-            <button class="choice-pill" onclick="selDifF11('worldcup', this)">🏆 World Cup (Ampliado)</button>
-          </div>
-        </div>
           <span class="selector-label">Elige el tiempo:</span>
           <div class="pill-row" id="pillsTiempoFactos">
             <button class="choice-pill active" onclick="selTiempoFactos(0, this)">Sin tiempo</button>
@@ -1170,36 +1158,83 @@
             <button class="choice-pill" onclick="selTiempoFactos(20, this)">20s</button>
           </div>
         </div>
-        <button class="btn-start-game" onclick="comenzarNuevoFactos()">Iniciar 5 Duelos →</button>
+        <button class="btn-start-game" onclick="comenzarNuevoFactos()">Empezar FútFactos →</button>
       </div>
     </div>
   </section>
 
- <!-- VISTA 2D-B: BRIEFING FUTHUB11 CLUBS -->
-  <section class="setup-box" id="vistaSetupF11C">
+  <!-- VISTA 2D: BRIEFING FUTHUB11 (SELECCIONES) -->
+  <section class="setup-box" id="vistaSetupF11">
     <div class="setup-layout">
-      <div class="example-board" style="background:#0b132b; border-color:#fbbf24; text-align:center;">
-        <div class="example-caption" style="color:#fde68a;">Mecánica FutHub11 Clubs</div>
+      <div class="example-board" style="background:#071722; border-color:#0e7490; text-align:center;">
+        <div class="example-caption" style="color:#67e8f9;">Mecánica FutHub11</div>
         <div style="display:flex; flex-direction:column; align-items:center; gap:12px; padding:8px 4px;">
-          <div style="background:#0b1622; border:1.5px solid #fbbf24; border-radius:10px; padding:6px 14px;">
-            <img src="https://a.espncdn.com/i/teamlogos/soccer/500/83.png" style="width:34px; height:34px; object-fit:contain;" alt="FC Barcelona">
-            <div style="font-size:0.65rem; font-weight:900; color:#fde68a;">FC BARCELONA</div>
+          <div style="background:#0b1622; border:1.5px solid #06b6d4; border-radius:10px; padding:6px 14px;">
+            <img src="https://flagcdn.com/w80/fr.png" style="width:42px; border-radius:3px;" alt="Francia">
+            <div style="font-size:0.65rem; font-weight:900; color:#f8fafc; margin-top:3px;">FRANCIA</div>
           </div>
-          <div style="font-size:0.75rem; color:#cbd5e1; font-weight:700;">Escribes: <strong style="color:#6ee7b7;">Lionel Messi</strong></div>
+          <div style="font-size:0.75rem; color:#cbd5e1; font-weight:700;">Escribes: <strong style="color:#6ee7b7;">Antoine Griezmann</strong></div>
           <div style="display:flex; gap:18px;">
-            <div style="width:46px; height:46px; border-radius:50%; border:2px solid #fbbf24; background:rgba(251,191,36,0.2); display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:900; color:#fef08a;">ED</div>
+            <div style="width:46px; height:46px; border-radius:50%; border:2px solid #fbbf24; background:rgba(251,191,36,0.2); display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:900; color:#fef08a;">MCO</div>
             <div style="width:46px; height:46px; border-radius:50%; border:2px solid #fbbf24; background:rgba(251,191,36,0.2); display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:900; color:#fef08a;">DC</div>
           </div>
-          <div style="font-size:0.68rem; color:#fde68a; font-weight:800;">Cuenta cualquier etapa de su carrera en ese club</div>
+          <div style="font-size:0.68rem; color:#fde68a; font-weight:800;">Si sirve en 2 puestos, eliges el círculo</div>
+        </div>
+      </div>
+      <div class="setup-controls">
+        <h2>🏟️ FutHub11</h2>
+        <p class="setup-desc">Arma tu once titular con <strong>banderas aleatorias</strong>. En cada turno aparece un país y debes nombrar un futbolista de esa nacionalidad que encaje en la formación.</p>
+        <ul class="setup-bullets">
+          <li>La formación del día cambia cada jornada (<strong>4-3-3</strong>, <strong>4-2-3-1</strong>, <strong>3-5-2</strong>, etc.).</li>
+          <li>Solo entran jugadores que <strong>jueguen realmente en esa posición</strong>.</li>
+          <li>Tienes <strong>3 saltos de bandera</strong> disponibles por partido.</li>
+        </ul>
+        <div class="selector-group">
+          <span class="selector-label">Elige el modo de selecciones:</span>
+          <div class="pill-row" id="pillsDifF11">
+            <button class="choice-pill active" onclick="selDifF11('normal', this)">🌍 Normal (Top 10)</button>
+            <button class="choice-pill" onclick="selDifF11('worldcup', this)">🏆 World Cup (Ampliado)</button>
+          </div>
+        </div>
+        <div class="selector-group">
+          <span class="selector-label">Elige el tiempo:</span>
+          <div class="pill-row" id="pillsTiempoF11">
+            <button class="choice-pill active" onclick="selTiempoF11(0, this)">Sin tiempo</button>
+            <button class="choice-pill" onclick="selTiempoF11(120, this)">120s</button>
+            <button class="choice-pill" onclick="selTiempoF11(90, this)">90s</button>
+            <button class="choice-pill" onclick="selTiempoF11(60, this)">60s</button>
+          </div>
+        </div>
+        <button class="btn-start-game" onclick="comenzarNuevoF11()">Saltar al Césped →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA 2D-B: BRIEFING FUTHUB11 CLUBS -->
+  <section class="setup-box" id="vistaSetupF11C">
+    <div class="setup-layout">
+      <div class="example-board" style="background:#1c1408; border-color:#b45309; text-align:center;">
+        <div class="example-caption" style="color:#fcd34d;">Mecánica FutHub11 Clubs</div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:12px; padding:8px 4px;">
+          <div style="background:#171717; border:1.5px solid #f59e0b; border-radius:10px; padding:8px 16px;">
+            <img src="https://a.espncdn.com/i/teamlogos/soccer/500/86.png" style="width:42px; height:42px; object-fit:contain;" alt="Real Madrid">
+            <div style="font-size:0.65rem; font-weight:900; color:#fef3c7; margin-top:3px;">REAL MADRID</div>
+          </div>
+          <div style="font-size:0.75rem; color:#cbd5e1; font-weight:700;">Escribes: <strong style="color:#6ee7b7;">Jude Bellingham</strong></div>
+          <div style="display:flex; gap:18px;">
+            <div style="width:46px; height:46px; border-radius:50%; border:2px solid #fbbf24; background:rgba(251,191,36,0.2); display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:900; color:#fef08a;">MC</div>
+            <div style="width:46px; height:46px; border-radius:50%; border:2px solid #fbbf24; background:rgba(251,191,36,0.2); display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:900; color:#fef08a;">MCO</div>
+          </div>
+          <div style="font-size:0.68rem; color:#fde68a; font-weight:800;">Vale cualquier jugador que haya pasado por el club</div>
         </div>
       </div>
       <div class="setup-controls">
         <h2>🛡️ FutHub11 Clubs</h2>
-        <p class="setup-desc">Arma tu once titular con <strong>escudos aleatorios</strong>. En cada turno aparece un club y debes nombrar un jugador que haya pasado por ese equipo.</p>
+        <p class="setup-desc">Arma tu once titular con <strong>escudos de clubes</strong>. En cada turno sale un equipo y debes nombrar un jugador de su historia que encaje en la posición.</p>
         <ul class="setup-bullets">
-          <li>El jugador debe haber militado en ese club y encajar en un <strong>puesto libre</strong> de la formación.</li>
-          <li>Escoge el nivel de los clubes entre <strong>Champions</strong>, <strong>Europa League</strong> o <strong>Conference</strong>.</li>
-          <li>Tienes <strong>3 saltos de club</strong> disponibles por partido.</li>
+          <li><strong>Champions:</strong> Los gigantes históricos de Europa.</li>
+          <li><strong>Europa League:</strong> Clubes competitivos y campeones continentales.</li>
+          <li><strong>Conference:</strong> Ligas variadas, América y clubes menos habituales.</li>
         </ul>
         <div class="selector-group">
           <span class="selector-label">Elige la dificultad de clubes:</span>
@@ -1218,46 +1253,9 @@
             <button class="choice-pill" onclick="selTiempoF11C(60, this)">60s</button>
           </div>
         </div>
-        <button class="btn-start-game" onclick="comenzarNuevoF11Clubs()">Jugar FutHub11 Clubs →</button>
+        <button class="btn-start-game" onclick="comenzarNuevoF11Clubs()">Saltar al Césped →</button>
       </div>
     </div>
-  </section>
-  <!-- VISTA 3D-B: TABLERO FUTHUB11 CLUBS -->
-  <section class="game-area" id="vistaJuegoF11C">
-    <div class="stats-bar">
-      <div class="timer-box" id="timerBoxF11C">⏱ <span id="relojF11C">∞ Libre</span></div>
-      <span class="f11-header-pill" id="f11CFormacionLabel" style="border-color:#fbbf24; color:#fde68a; background:rgba(251,191,36,0.14);">4-3-3</span>
-      <span>Once: <strong id="aciertosF11C">0</strong>/11</span>
-      <button class="btn-giveup" id="btnGiveUpF11C" onclick="rendirseF11Clubs()">🏳️ Give Up</button>
-    </div>
-    <div class="f11-top-hud" id="f11CTopHud">
-      <div class="f11-flag-card" style="border-color:#fbbf24;">
-        <img id="f11CClubEscudo" src="" alt="Escudo" style="width:42px; height:42px; object-fit:contain;">
-        <span id="f11CClubNombre">CLUB</span>
-      </div>
-      <div class="f11-search-box">
-        <div class="f11-search-row">
-          <input id="buscadorF11C" placeholder="Busca un jugador de este club..." oninput="buscarF11Clubs(this.value)" onkeydown="manejarTeclaF11Clubs(event)" autocomplete="off">
-          <button class="btn-skip-f11" id="btnSkipF11C" onclick="saltarClubF11()">⏭️ Saltar (3)</button>
-        </div>
-        <div class="f11-suggestions" id="sugerenciasF11C"></div>
-      </div>
-    </div>
-    <div class="status-banner" id="statusBannerF11C" style="margin-top:0; margin-bottom:10px;"></div>
-    <div class="pitch-container" id="pitchContainerC">
-      <svg class="pitch-svg" viewBox="0 0 560 560" preserveAspectRatio="none">
-        <rect x="14" y="14" width="532" height="532" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
-        <line x1="14" y1="280" x2="546" y2="280" stroke="#fbbf24" stroke-width="2"/>
-        <circle cx="280" cy="280" r="56" fill="none" stroke="#fbbf24" stroke-width="2"/>
-        <circle cx="280" cy="280" r="4" fill="#fbbf24"/>
-        <rect x="145" y="14" width="270" height="82" fill="none" stroke="#fbbf24" stroke-width="2"/>
-        <rect x="210" y="14" width="140" height="32" fill="none" stroke="#fbbf24" stroke-width="2"/>
-        <rect x="145" y="464" width="270" height="82" fill="none" stroke="#fbbf24" stroke-width="2"/>
-        <rect x="210" y="514" width="140" height="32" fill="none" stroke="#fbbf24" stroke-width="2"/>
-      </svg>
-      <div id="pitchNodesLayerC"></div>
-    </div>
-    <button class="btn-share" id="btnShareF11C" onclick="compartirF11Clubs()">📋 Compartir resultado</button>
   </section>
   <!-- VISTA 2E: BRIEFING BUSCAMINAS FUTBOLERO -->
   <section class="setup-box" id="vistaSetupMines">
@@ -1930,14 +1928,15 @@
 
    function mostrarVista(id) {
       [
-        "vistaHub", "vistaSetupGrid", "vistaSetupTray", "vistaSetupFactos", "vistaSetupF11", "vistaSetupMines", "vistaSetupTop10",
-        "vistaJuegoGrid", "vistaJuegoTray", "vistaJuegoFactos", "vistaJuegoF11", "vistaJuegoMines", "vistaJuegoTop10"
+        "vistaHub", "vistaSetupGrid", "vistaSetupTray", "vistaSetupFactos", "vistaSetupF11", "vistaSetupF11C", "vistaSetupMines", "vistaSetupTop10",
+        "vistaJuegoGrid", "vistaJuegoTray", "vistaJuegoFactos", "vistaJuegoF11", "vistaJuegoF11C", "vistaJuegoMines", "vistaJuegoTop10"
       ].forEach(v => {
-        document.getElementById(v).style.display = "none";
+        const node = document.getElementById(v);
+        if (node) node.style.display = "none";
       });
       const el = document.getElementById(id);
-      const esJuego = ["vistaJuegoGrid", "vistaJuegoTray", "vistaJuegoFactos", "vistaJuegoF11", "vistaJuegoMines", "vistaJuegoTop10"].includes(id);
-      el.style.display = esJuego ? "flex" : "block";
+      const esJuego = ["vistaJuegoGrid", "vistaJuegoTray", "vistaJuegoFactos", "vistaJuegoF11", "vistaJuegoF11C", "vistaJuegoMines", "vistaJuegoTop10"].includes(id);
+      if (el) el.style.display = esJuego ? "flex" : "block";
       document.getElementById("btnBack").style.visibility = id === "vistaHub" ? "hidden" : "visible";
     }
 
@@ -1946,18 +1945,12 @@
       if (!trayTerminado && document.getElementById("vistaJuegoTray").style.display === "flex") { clearInterval(trayIntervalo); guardarEstadoTray(); }
       if (!factosTerminado && document.getElementById("vistaJuegoFactos").style.display === "flex") { clearInterval(factosIntervalo); guardarEstadoFactos(); }
       if (!f11Terminado && document.getElementById("vistaJuegoF11").style.display === "flex") { clearInterval(f11Intervalo); guardarEstadoF11(); }
+      if (!f11CTerminado && document.getElementById("vistaJuegoF11C").style.display === "flex") { clearInterval(f11CIntervalo); guardarEstadoF11C(); }
       if (!minesTerminado && document.getElementById("vistaJuegoMines").style.display === "flex") { guardarEstadoMines(); }
       if (!top10Terminado && document.getElementById("vistaJuegoTop10").style.display === "flex") { clearInterval(top10Intervalo); guardarEstadoTop10(); }
       actualizarTarjetasHub();
       mostrarVista("vistaHub");
     }
-
-    function formatearTiempo(seg) {
-      const m = String(Math.floor(seg / 60)).padStart(2, "0");
-      const s = String(seg % 60).padStart(2, "0");
-      return `${m}:${s}`;
-    }
-
     // ==========================================
     // MINIJUEGO 1: FUTHUB GRID
     // ==========================================
@@ -2459,18 +2452,20 @@
     }
 
     // ==========================================
-    // MINIJUEGO 4: FUTHUB11
+    // MINIJUEGO 4: FUTHUB11 (SELECCIONES)
     // ==========================================
+    let f11DifSel = "normal", f11DifActual = "normal";
     let f11TiempoSel = 0, f11UsaTiempo = false, f11TiempoRestante = 0, f11Intervalo = null;
     let f11Formacion = null, f11PaisTurno = { pais: "Países Bajos", bandera: "https://flagcdn.com/w80/nl.png" };
     let f11SaltosRestantes = 3, f11Aciertos = 0, f11Terminado = false, f11Gano = false;
     let f11Usados = [], f11SlotsGuardados = {}, f11Sugerencias = [], f11TargetsPendientes = [], f11JugadorPendiente = null;
 
+    function selDifF11(val, btn) { f11DifSel = val; document.querySelectorAll("#pillsDifF11 .choice-pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
     function selTiempoF11(seg, btn) { f11TiempoSel = seg; document.querySelectorAll("#pillsTiempoF11 .choice-pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
     function obtenerEstadoHoyF11() { const raw = localStorage.getItem(CLAVE_F11_HOY); return raw ? JSON.parse(raw) : null; }
-    function guardarEstadoF11() { localStorage.setItem(CLAVE_F11_HOY, JSON.stringify({ usaTiempo: f11UsaTiempo, tiempoRestante: f11TiempoRestante, paisTurno: f11PaisTurno, saltosRestantes: f11SaltosRestantes, aciertos: f11Aciertos, juegoTerminado: f11Terminado, ganoPartida: f11Gano, usados: f11Usados, slotsGuardados: f11SlotsGuardados })); }
-    function abrirF11DesdeHub() { const st = obtenerEstadoHoyF11(); if (st) cargarF11(st.usaTiempo, st.tiempoRestante, st); else mostrarVista("vistaSetupF11"); }
-    function comenzarNuevoF11() { const st = obtenerEstadoHoyF11(); if (st) { cargarF11(st.usaTiempo, st.tiempoRestante, st); return; } cargarF11(f11TiempoSel > 0, f11TiempoSel, null); }
+    function guardarEstadoF11() { localStorage.setItem(CLAVE_F11_HOY, JSON.stringify({ dificultad: f11DifActual, usaTiempo: f11UsaTiempo, tiempoRestante: f11TiempoRestante, paisTurno: f11PaisTurno, saltosRestantes: f11SaltosRestantes, aciertos: f11Aciertos, juegoTerminado: f11Terminado, ganoPartida: f11Gano, usados: f11Usados, slotsGuardados: f11SlotsGuardados })); }
+    function abrirF11DesdeHub() { const st = obtenerEstadoHoyF11(); if (st) cargarF11(st.dificultad || "normal", st.usaTiempo, st.tiempoRestante, st); else mostrarVista("vistaSetupF11"); }
+    function comenzarNuevoF11() { const st = obtenerEstadoHoyF11(); if (st) { cargarF11(st.dificultad || "normal", st.usaTiempo, st.tiempoRestante, st); return; } cargarF11(f11DifSel, f11TiempoSel > 0, f11TiempoSel, null); }
     function iniciarCronometroF11() {
       clearInterval(f11Intervalo);
       const timerBox = document.getElementById("timerBoxF11"), relojEl = document.getElementById("relojF11");
@@ -2497,12 +2492,12 @@
       const libres = f11Formacion.slots.filter(s => !f11SlotsGuardados[String(s.id)]).map(s => s.pos);
       if (libres.length === 0) return;
       const evitar = evitarActual ? f11PaisTurno.pais : "";
-      f11PaisTurno = apiSiguientePaisF11(libres, f11Usados, evitar);
+      f11PaisTurno = apiSiguientePaisF11(libres, f11Usados, evitar, f11DifActual);
       actualizarHudPaisF11();
     }
     function renderizarCanchaF11() {
       document.getElementById("aciertosF11").innerText = f11Aciertos;
-      document.getElementById("f11FormacionLabel").innerText = f11Formacion.formacion;
+      document.getElementById("f11FormacionLabel").innerText = `${f11Formacion.formacion} · ${f11DifActual === "worldcup" ? "WC" : "TOP"}`;
       const layer = document.getElementById("pitchNodesLayer");
       layer.innerHTML = "";
       f11Formacion.slots.forEach(s => {
@@ -2533,7 +2528,8 @@
         layer.appendChild(node);
       });
     }
-    function cargarF11(conReloj, segundosIniciales, estadoPrevio) {
+    function cargarF11(dificultad, conReloj, segundosIniciales, estadoPrevio) {
+      f11DifActual = dificultad || "normal";
       f11UsaTiempo = conReloj; f11TargetsPendientes = []; f11JugadorPendiente = null; setMensajeF11("");
       document.getElementById("buscadorF11").value = ""; document.getElementById("sugerenciasF11").style.display = "none";
       f11Formacion = apiObtenerFormacionF11();
@@ -2655,11 +2651,220 @@
         return info && info.tipo === "solved" ? "🟩" : "⬛";
       }).join("");
       const racha11 = obtenerRachaJuego("f11");
-      const texto = `🏟️ FutHub11 [${f11Formacion.formacion}] (${f11Aciertos}/11) | 🔥 Racha FutHub11: ${racha11} | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
+      const texto = `🏟️ FutHub11 [${f11Formacion.formacion} · ${f11DifActual.toUpperCase()}] (${f11Aciertos}/11) | 🔥 Racha FutHub11: ${racha11} | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
       navigator.clipboard.writeText(texto);
       alert("¡Resultado copiado!\n\n" + texto);
     }
 
+    // ==========================================
+    // MINIJUEGO 4B: FUTHUB11 CLUBS
+    // ==========================================
+    const CLAVE_F11C_HOY = `futhub11_clubs_unico_${FECHA_HOY}`;
+    let f11CDifSel = "champions", f11CDifActual = "champions";
+    let f11CTiempoSel = 0, f11CUsaTiempo = false, f11CTiempoRestante = 0, f11CIntervalo = null;
+    let f11CFormacion = null, f11CClubTurno = { club: "Real Madrid", escudo: "https://a.espncdn.com/i/teamlogos/soccer/500/86.png" };
+    let f11CSaltosRestantes = 3, f11CAciertos = 0, f11CTerminado = false, f11CGano = false;
+    let f11CUsados = [], f11CSlotsGuardados = {}, f11CSugerencias = [], f11CTargetsPendientes = [], f11CJugadorPendiente = null;
+
+    function selDifF11C(val, btn) { f11CDifSel = val; document.querySelectorAll("#pillsDifF11C .choice-pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+    function selTiempoF11C(seg, btn) { f11CTiempoSel = seg; document.querySelectorAll("#pillsTiempoF11C .choice-pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+    function obtenerEstadoHoyF11C() { const raw = localStorage.getItem(CLAVE_F11C_HOY); return raw ? JSON.parse(raw) : null; }
+    function guardarEstadoF11C() { localStorage.setItem(CLAVE_F11C_HOY, JSON.stringify({ dificultad: f11CDifActual, usaTiempo: f11CUsaTiempo, tiempoRestante: f11CTiempoRestante, clubTurno: f11CClubTurno, saltosRestantes: f11CSaltosRestantes, aciertos: f11CAciertos, juegoTerminado: f11CTerminado, ganoPartida: f11CGano, usados: f11CUsados, slotsGuardados: f11CSlotsGuardados })); }
+    function abrirF11ClubsDesdeHub() { const st = obtenerEstadoHoyF11C(); if (st) cargarF11Clubs(st.dificultad || "champions", st.usaTiempo, st.tiempoRestante, st); else mostrarVista("vistaSetupF11C"); }
+    function comenzarNuevoF11Clubs() { const st = obtenerEstadoHoyF11C(); if (st) { cargarF11Clubs(st.dificultad || "champions", st.usaTiempo, st.tiempoRestante, st); return; } cargarF11Clubs(f11CDifSel, f11CTiempoSel > 0, f11CTiempoSel, null); }
+    function iniciarCronometroF11C() {
+      clearInterval(f11CIntervalo);
+      const timerBox = document.getElementById("timerBoxF11C"), relojEl = document.getElementById("relojF11C");
+      timerBox.classList.remove("danger");
+      if (!f11CUsaTiempo) { relojEl.innerText = "∞ Libre"; return; }
+      timerBox.classList.toggle("danger", f11CTiempoRestante <= 15);
+      relojEl.innerText = formatearTiempo(f11CTiempoRestante);
+      f11CIntervalo = setInterval(() => {
+        f11CTiempoRestante--; relojEl.innerText = formatearTiempo(f11CTiempoRestante); guardarEstadoF11C();
+        if (f11CTiempoRestante <= 15) timerBox.classList.add("danger");
+        if (f11CTiempoRestante <= 0) { clearInterval(f11CIntervalo); rendirseF11Clubs(); }
+      }, 1000);
+    }
+    function setMensajeF11C(texto, tipo = "") { const el = document.getElementById("statusBannerF11C"); el.className = `status-banner ${tipo}`; el.innerText = texto; }
+    function actualizarHudClubF11C() {
+      const imgEl = document.getElementById("f11CClubEscudo");
+      const fallbackSvg = crearEscudoSvgFallback(f11CClubTurno.club);
+      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallbackSvg; };
+      imgEl.src = f11CClubTurno.escudo || obtenerUrlEscudoReal(f11CClubTurno.club);
+      document.getElementById("f11CClubNombre").innerText = f11CClubTurno.club;
+      const btnSkip = document.getElementById("btnSkipF11C");
+      btnSkip.innerText = `⏭️ Saltar (${f11CSaltosRestantes})`;
+      btnSkip.disabled = f11CSaltosRestantes <= 0 || f11CTerminado;
+      document.getElementById("buscadorF11C").placeholder = `Jugador de ${f11CClubTurno.club}...`;
+    }
+    function pedirNuevoClubF11C(evitarActual = true) {
+      const libres = f11CFormacion.slots.filter(s => !f11CSlotsGuardados[String(s.id)]).map(s => s.pos);
+      if (libres.length === 0) return;
+      const evitar = evitarActual ? f11CClubTurno.club : "";
+      f11CClubTurno = apiSiguienteClubF11C(libres, f11CUsados, evitar, f11CDifActual);
+      actualizarHudClubF11C();
+    }
+    function renderizarCanchaF11C() {
+      document.getElementById("aciertosF11C").innerText = f11CAciertos;
+      const difTag = f11CDifActual === "champions" ? "UCL" : f11CDifActual === "europa" ? "UEL" : "UECL";
+      document.getElementById("f11CFormacionLabel").innerText = `${f11CFormacion.formacion} · ${difTag}`;
+      const layer = document.getElementById("pitchNodesLayerC");
+      layer.innerHTML = "";
+      f11CFormacion.slots.forEach(s => {
+        const info = f11CSlotsGuardados[String(s.id)];
+        const node = document.createElement("div");
+        node.className = "pitch-node";
+        node.style.left = `${s.x}%`; node.style.top = `${s.y}%`;
+        if (f11CTargetsPendientes.includes(s.id) && !info) node.classList.add("target-highlight");
+
+        if (info) {
+          node.classList.add(info.tipo === "solved" ? "solved-slot" : "revealed-slot");
+          const limpio = info.nombre.trim();
+          const fallback = crearAvatarInicialesDataUri(limpio);
+          const fotoUrl = obtenerFotoInicial(limpio, info.foto);
+          const crestHtml = info.escudo ? `<img class="node-mini-flag" style="width:18px;height:18px;object-fit:contain;background:#0f172a;border-radius:50%;padding:1px;" src="${info.escudo}" alt="${info.club}">` : "";
+          node.innerHTML = `<div class="node-circle"><img class="node-player-img" src="${fotoUrl}" alt="" onerror="this.onerror=null;this.src='${fallback}'">${crestHtml}</div><div class="node-label" title="${limpio} (${s.pos})">${s.pos} · ${limpio}</div>`;
+          const img = node.querySelector(".node-player-img");
+          if (fotoUrl.startsWith("data:image")) hidratarFotoWiki(img, limpio);
+        } else {
+          node.innerHTML = `<div class="node-circle" style="border-color:#fbbf24;">${s.pos}</div>`;
+          if (f11CTargetsPendientes.includes(s.id) && f11CJugadorPendiente && !f11CTerminado) {
+            node.onclick = () => {
+              const p = f11CJugadorPendiente;
+              colocarJugadorF11C(p.id, p.nombre, p.foto, p.club, p.escudo, s.id);
+            };
+          }
+        }
+        layer.appendChild(node);
+      });
+    }
+    function cargarF11Clubs(dificultad, conReloj, segundosIniciales, estadoPrevio) {
+      f11CDifActual = dificultad || "champions";
+      f11CUsaTiempo = conReloj; f11CTargetsPendientes = []; f11CJugadorPendiente = null; setMensajeF11C("");
+      document.getElementById("buscadorF11C").value = ""; document.getElementById("sugerenciasF11C").style.display = "none";
+      f11CFormacion = apiObtenerFormacionF11Clubs();
+
+      if (estadoPrevio) {
+        f11CTiempoRestante = estadoPrevio.tiempoRestante; f11CClubTurno = estadoPrevio.clubTurno;
+        f11CSaltosRestantes = estadoPrevio.saltosRestantes; f11CAciertos = estadoPrevio.aciertos;
+        f11CTerminado = estadoPrevio.juegoTerminado; f11CGano = estadoPrevio.ganoPartida;
+        f11CUsados = estadoPrevio.usados || []; f11CSlotsGuardados = estadoPrevio.slotsGuardados || {};
+        actualizarHudClubF11C();
+      } else {
+        f11CTiempoRestante = segundosIniciales; f11CSaltosRestantes = 3; f11CAciertos = 0;
+        f11CTerminado = false; f11CGano = false; f11CUsados = []; f11CSlotsGuardados = {};
+        pedirNuevoClubF11C(false);
+      }
+
+      mostrarVista("vistaJuegoF11C"); renderizarCanchaF11C();
+      if (f11CTerminado) {
+        document.getElementById("relojF11C").innerText = f11CUsaTiempo ? formatearTiempo(f11CTiempoRestante) : "∞ Libre";
+        document.getElementById("btnGiveUpF11C").style.display = "none";
+        document.getElementById("f11CTopHud").style.display = "none";
+        document.getElementById("btnShareF11C").style.display = "block";
+      } else {
+        document.getElementById("btnGiveUpF11C").style.display = "inline-block";
+        document.getElementById("f11CTopHud").style.display = "flex";
+        document.getElementById("btnShareF11C").style.display = "none";
+        guardarEstadoF11C(); iniciarCronometroF11C(); document.getElementById("buscadorF11C").focus();
+      }
+    }
+    function saltarClubF11() {
+      if (f11CTerminado || f11CSaltosRestantes <= 0) return;
+      f11CSaltosRestantes--; f11CTargetsPendientes = []; f11CJugadorPendiente = null;
+      document.getElementById("buscadorF11C").value = ""; document.getElementById("sugerenciasF11C").style.display = "none";
+      pedirNuevoClubF11C(true); renderizarCanchaF11C();
+      setMensajeF11C(`⏭️ Nuevo club: ${f11CClubTurno.club}. Te quedan ${f11CSaltosRestantes} saltos.`, "info");
+      guardarEstadoF11C(); document.getElementById("buscadorF11C").focus();
+    }
+    function buscarF11Clubs(texto) {
+      f11CTargetsPendientes = []; f11CJugadorPendiente = null;
+      const cont = document.getElementById("sugerenciasF11C");
+      if (texto.trim().length < 2) { f11CSugerencias = []; cont.style.display = "none"; return; }
+      const lista = apiBuscarJugadores(texto);
+      f11CSugerencias = lista.filter(j => !f11CUsados.includes(j.id));
+      cont.innerHTML = "";
+      if (f11CSugerencias.length === 0) { cont.style.display = "none"; return; }
+      f11CSugerencias.forEach((j, idx) => {
+        const div = document.createElement("div");
+        div.className = "suggestion-item" + (idx === 0 ? " active-match" : "");
+        const posTxt = (j.posiciones || []).join("/");
+        div.innerHTML = `<span>${j.nombre.trim()} <small style="opacity:0.75;">(${posTxt})</small></span>` + (idx === 0 ? `<span class="enter-hint">Enter ↵</span>` : "");
+        div.onclick = () => evaluarJugadorF11Clubs(j.id, j.nombre.trim());
+        cont.appendChild(div);
+      });
+      cont.style.display = "block";
+    }
+    function manejarTeclaF11Clubs(e) { if (e.key === "Enter" && f11CSugerencias.length > 0) { e.preventDefault(); evaluarJugadorF11Clubs(f11CSugerencias[0].id, f11CSugerencias[0].nombre.trim()); } }
+    function evaluarJugadorF11Clubs(jugadorId, nombreSugerido) {
+      if (f11CTerminado) return;
+      const input = document.getElementById("buscadorF11C");
+      input.value = nombreSugerido; document.getElementById("sugerenciasF11C").style.display = "none";
+      const data = apiEvaluarJugadorF11C(jugadorId, f11CClubTurno.club);
+      if (!data.valido) {
+        input.classList.remove("input-error"); void input.offsetWidth; input.classList.add("input-error");
+        setMensajeF11C(`❌ ${data.motivo}`, "err"); input.select(); return;
+      }
+      const disponibles = (data.slots_validos || []).filter(sid => !f11CSlotsGuardados[String(sid)]);
+      if (disponibles.length === 0) {
+        input.classList.remove("input-error"); void input.offsetWidth; input.classList.add("input-error");
+        setMensajeF11C(`❌ Las posiciones de ${data.nombre.trim()} (${data.posiciones.join("/")}) ya están ocupadas.`, "err"); input.select(); return;
+      }
+      if (disponibles.length === 1) { colocarJugadorF11C(jugadorId, data.nombre.trim(), data.foto, f11CClubTurno.club, f11CClubTurno.escudo, disponibles[0]); return; }
+      f11CTargetsPendientes = disponibles;
+      f11CJugadorPendiente = { id: jugadorId, nombre: data.nombre.trim(), foto: data.foto, club: f11CClubTurno.club, escudo: f11CClubTurno.escudo };
+      setMensajeF11C(`👆 ${data.nombre.trim()} juega en ${disponibles.length} posiciones libres. Haz clic en el círculo donde ubicarlo:`, "info");
+      renderizarCanchaF11C();
+    }
+    function colocarJugadorF11C(jugadorId, nombre, foto, club, escudo, slotId) {
+      if (!f11CUsados.includes(jugadorId)) f11CUsados.push(jugadorId);
+      const slotObj = f11CFormacion.slots.find(s => s.id === slotId);
+      f11CSlotsGuardados[String(slotId)] = { nombre, foto, club, escudo, tipo: "solved" };
+      f11CAciertos++; f11CTargetsPendientes = []; f11CJugadorPendiente = null;
+      document.getElementById("buscadorF11C").value = ""; f11CSugerencias = [];
+      setMensajeF11C(`✅ ¡${nombre} (${club}) ubicado como ${slotObj ? slotObj.pos : ""}!`, "ok");
+      if (f11CAciertos === 11) { renderizarCanchaF11C(); finalizarF11Clubs(true); }
+      else { pedirNuevoClubF11C(true); renderizarCanchaF11C(); guardarEstadoF11C(); document.getElementById("buscadorF11C").focus(); }
+    }
+    function rendirseF11Clubs() {
+      if (f11CTerminado) return;
+      clearInterval(f11CIntervalo); f11CTargetsPendientes = []; f11CJugadorPendiente = null;
+      const soluciones = apiObtenerSolucionesF11C(f11CUsados);
+      f11CFormacion.slots.forEach(s => {
+        const key = String(s.id);
+        if (!f11CSlotsGuardados[key]) {
+          const sol = soluciones[key] || { nombre: "Sin datos", foto: "", club: "", escudo: "" };
+          f11CSlotsGuardados[key] = { nombre: sol.nombre.trim(), foto: sol.foto, club: sol.club, escudo: sol.escudo, tipo: "revealed" };
+        }
+      });
+      renderizarCanchaF11C(); finalizarF11Clubs(false);
+    }
+    function finalizarF11Clubs(gano) {
+      f11CTerminado = true; f11CGano = gano; clearInterval(f11CIntervalo);
+      document.getElementById("btnGiveUpF11C").style.display = "none";
+      document.getElementById("f11CTopHud").style.display = "none";
+      document.getElementById("btnShareF11C").style.display = "block";
+      if (gano) {
+        golesFavor++;
+        localStorage.setItem("futhub_gf", golesFavor);
+        registrarVictoriaJuego("f11c");
+        setMensajeF11C(`🏆 ¡FutHub11 Clubs completado (${f11CFormacion.formacion})! Sumas 1 gol al marcador.`, "ok");
+      } else {
+        golesContra++;
+        localStorage.setItem("futhub_gc", golesContra);
+      }
+      actualizarMarcadorVisual(true); guardarEstadoF11C(); actualizarTarjetasHub();
+    }
+    function compartirF11Clubs() {
+      const cuadritos = f11CFormacion.slots.map(s => {
+        const info = f11CSlotsGuardados[String(s.id)];
+        return info && info.tipo === "solved" ? "🟨" : "⬛";
+      }).join("");
+      const racha11C = obtenerRachaJuego("f11c");
+      const texto = `🛡️ FutHub11 Clubs [${f11CFormacion.formacion} · ${f11CDifActual.toUpperCase()}] (${f11CAciertos}/11) | 🔥 Racha: ${racha11C} | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
+      navigator.clipboard.writeText(texto);
+      alert("¡Resultado copiado!\n\n" + texto);
+    }
     // ==========================================
     // MINIJUEGO 5: BUSCAMINAS FUTBOLERO
     // ==========================================

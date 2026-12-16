@@ -239,7 +239,6 @@
     }
     .btn-giveup:hover { background: var(--error); color: white; }
 
-    /* TABLERO GRID AMPLIADO */
     .grid {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
       width: 100%; max-width: 560px;
@@ -566,9 +565,6 @@
     .pitch-node.solved-slot .node-label { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.5); }
     .pitch-node.revealed-slot .node-label { color: #fcd34d; border-color: rgba(245, 158, 11, 0.5); }
 
-    /* ==========================================
-       ESTILOS MINIJUEGO 5: BUSCA FUTBOLERO
-       ========================================== */
     .mines-goal-wrap {
       width: 100%; max-width: 560px; background: #0f172a; border: 1px solid #26334d;
       border-radius: 14px; padding: 10px 14px; margin-bottom: 12px;
@@ -695,9 +691,6 @@
     }
     .btn-next-round-mines:hover { background: #f59e0b; }
 
-    /* ==========================================
-       ESTILOS MINIJUEGO 6: TOP 10 (PODIO F1 + LISTA)
-       ========================================== */
     .top10-banner {
       width: 100%; max-width: 600px; background: var(--card); border: 2px solid #293548;
       border-radius: 16px; padding: 14px 18px; text-align: center; margin-bottom: 12px;
@@ -705,7 +698,6 @@
     }
     .top10-banner h3 { margin: 0; font-size: 1.12rem; font-weight: 900; color: #ffffff; }
 
-    /* Podio 2 - 1 - 3 */
     .top10-podium {
       width: 100%; max-width: 600px;
       display: grid; grid-template-columns: 1fr 1.12fr 1fr;
@@ -768,7 +760,6 @@
       font-size: 1.5rem; font-weight: 900; color: #334155; margin: auto 0;
     }
 
-    /* Lista del 4 al 10 */
     .top10-list {
       width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 7px;
     }
@@ -1594,8 +1585,15 @@
     const CLAVE_TRAY_HOY = `futhub_tray_unico_${FECHA_HOY}`;
     const CLAVE_FACTOS_HOY = `futhub_factos_unico_${FECHA_HOY}`;
     const CLAVE_F11_HOY = `futhub11_unico_${FECHA_HOY}`;
+    const CLAVE_F11C_HOY = `futhub11_clubs_unico_${FECHA_HOY}`;
     const CLAVE_MINES_HOY = `futhub_mines_unico_${FECHA_HOY}`;
     const CLAVE_TOP10_HOY = `futhub_top10_unico_${FECHA_HOY}`;
+
+    if (typeof normalizarTexto !== "function") {
+      window.normalizarTexto = function (str) {
+        return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+      };
+    }
 
     // ==========================================
     // 1. ESCUDOS REALES ACTUALES (CDN ESPN)
@@ -1690,7 +1688,6 @@
     const CACHE_FOTOS_WIKI = JSON.parse(localStorage.getItem("futhub_wiki_img_cache_v3") || "{}");
     const PROMESAS_FOTO = {};
 
-    // Desambiguación exacta de homónimos famosos en Wikipedia
     const WIKI_QUERY_OVERRIDES = {
       "luis suarez": "Luis Suárez (footballer, born 1987)",
       "luis javier suarez": "Luis Suárez (footballer, born 1997)",
@@ -1748,7 +1745,7 @@
 
       PROMESAS_FOTO[limpio] = (async () => {
         try {
-          const norm = limpio.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+          const norm = normalizarTexto(limpio);
           const override = WIKI_QUERY_OVERRIDES[norm];
           let foto = null;
           if (override) {
@@ -1787,7 +1784,267 @@
       return crearAvatarInicialesDataUri(limpio);
     }
 
-    // Ejemplo visual del Grid con escudos reales
+    // ==========================================
+    // 2B. MOTOR FUTHUB11 CLUBS (CON RESPALDO AUTOCONTENIDO)
+    // ==========================================
+    const FORMACIONES_F11C = [
+      {
+        formacion: "4-3-3",
+        slots: [
+          { id: 1, pos: "DC", x: 50, y: 15, grupos: ["DC", "DEL", "FWD"] },
+          { id: 2, pos: "EI", x: 20, y: 24, grupos: ["EI", "LW", "EXT", "DEL", "FWD"] },
+          { id: 3, pos: "ED", x: 80, y: 24, grupos: ["ED", "RW", "EXT", "DEL", "FWD"] },
+          { id: 4, pos: "MC", x: 28, y: 47, grupos: ["MC", "CM", "MCO", "CAM", "MCD", "CDM", "MED"] },
+          { id: 5, pos: "MCD", x: 50, y: 54, grupos: ["MCD", "CDM", "MC", "CM", "MED"] },
+          { id: 6, pos: "MC", x: 72, y: 47, grupos: ["MC", "CM", "MCO", "CAM", "MCD", "CDM", "MED"] },
+          { id: 7, pos: "LI", x: 16, y: 73, grupos: ["LI", "LB", "CAR", "LWB", "DFC", "CB", "DEF"] },
+          { id: 8, pos: "DFC", x: 39, y: 76, grupos: ["DFC", "CB", "DEF"] },
+          { id: 9, pos: "DFC", x: 61, y: 76, grupos: ["DFC", "CB", "DEF"] },
+          { id: 10, pos: "LD", x: 84, y: 73, grupos: ["LD", "RB", "CAR", "RWB", "DFC", "CB", "DEF"] },
+          { id: 11, pos: "POR", x: 50, y: 90, grupos: ["POR", "GK", "ARQ"] }
+        ]
+      },
+      {
+        formacion: "4-2-3-1",
+        slots: [
+          { id: 1, pos: "DC", x: 50, y: 15, grupos: ["DC", "DEL", "FWD"] },
+          { id: 2, pos: "MI", x: 20, y: 31, grupos: ["MI", "LM", "EI", "LW", "EXT", "MCO", "CAM"] },
+          { id: 3, pos: "MCO", x: 50, y: 33, grupos: ["MCO", "CAM", "MC", "CM", "MP"] },
+          { id: 4, pos: "MD", x: 80, y: 31, grupos: ["MD", "RM", "ED", "RW", "EXT", "MCO", "CAM"] },
+          { id: 5, pos: "MCD", x: 35, y: 54, grupos: ["MCD", "CDM", "MC", "CM", "MED"] },
+          { id: 6, pos: "MCD", x: 65, y: 54, grupos: ["MCD", "CDM", "MC", "CM", "MED"] },
+          { id: 7, pos: "LI", x: 16, y: 73, grupos: ["LI", "LB", "CAR", "LWB", "DFC", "CB", "DEF"] },
+          { id: 8, pos: "DFC", x: 39, y: 76, grupos: ["DFC", "CB", "DEF"] },
+          { id: 9, pos: "DFC", x: 61, y: 76, grupos: ["DFC", "CB", "DEF"] },
+          { id: 10, pos: "LD", x: 84, y: 73, grupos: ["LD", "RB", "CAR", "RWB", "DFC", "CB", "DEF"] },
+          { id: 11, pos: "POR", x: 50, y: 90, grupos: ["POR", "GK", "ARQ"] }
+        ]
+      }
+    ];
+
+    const CLUBES_F11C_POR_DIF = {
+      champions: [
+        "Real Madrid", "FC Barcelona", "Manchester City", "Liverpool",
+        "Bayern Munich", "Paris Saint-Germain", "Inter de Milán", "AC Milan",
+        "Juventus", "Arsenal", "Chelsea", "Atlético de Madrid"
+      ],
+      europa: [
+        "Manchester United", "Tottenham Hotspur", "Borussia Dortmund", "Bayer Leverkusen",
+        "Napoli", "AS Roma", "Sevilla", "FC Porto",
+        "Benfica", "Ajax", "PSV Eindhoven", "Atalanta"
+      ],
+      conference: [
+        "Real Sociedad", "Real Betis", "Villarreal", "Aston Villa",
+        "Fiorentina", "Lazio", "Sporting CP", "Feyenoord",
+        "Olympique de Marsella", "AS Monaco", "Newcastle United", "West Ham United"
+      ]
+    };
+
+    const JUGADORES_CLUB_RESPALDO = [
+      { id: "c_rm_1", nombre: "Thibaut Courtois", clubes: ["Real Madrid", "Chelsea", "Atlético de Madrid"], posiciones: ["POR"] },
+      { id: "c_rm_2", nombre: "Dani Carvajal", clubes: ["Real Madrid", "Bayer Leverkusen"], posiciones: ["LD"] },
+      { id: "c_rm_3", nombre: "Sergio Ramos", clubes: ["Real Madrid", "Paris Saint-Germain", "Sevilla"], posiciones: ["DFC", "LD"] },
+      { id: "c_rm_4", nombre: "Marcelo", clubes: ["Real Madrid"], posiciones: ["LI"] },
+      { id: "c_rm_5", nombre: "Toni Kroos", clubes: ["Real Madrid", "Bayern Munich"], posiciones: ["MC", "MCD"] },
+      { id: "c_rm_6", nombre: "Luka Modrić", clubes: ["Real Madrid", "Tottenham Hotspur"], posiciones: ["MC", "MCO"] },
+      { id: "c_rm_7", nombre: "Jude Bellingham", clubes: ["Real Madrid", "Borussia Dortmund"], posiciones: ["MC", "MCO"] },
+      { id: "c_rm_8", nombre: "Vinícius Júnior", clubes: ["Real Madrid"], posiciones: ["EI", "DC"] },
+      { id: "c_rm_9", nombre: "Karim Benzema", clubes: ["Real Madrid", "Olympique de Lyon"], posiciones: ["DC"] },
+      { id: "c_rm_10", nombre: "Cristiano Ronaldo", clubes: ["Real Madrid", "Manchester United", "Juventus", "Sporting CP"], posiciones: ["DC", "EI", "ED"] },
+      { id: "c_bar_1", nombre: "Marc-André ter Stegen", clubes: ["FC Barcelona"], posiciones: ["POR"] },
+      { id: "c_bar_2", nombre: "Jordi Alba", clubes: ["FC Barcelona", "Valencia"], posiciones: ["LI"] },
+      { id: "c_bar_3", nombre: "Gerard Piqué", clubes: ["FC Barcelona", "Manchester United"], posiciones: ["DFC"] },
+      { id: "c_bar_4", nombre: "Carles Puyol", clubes: ["FC Barcelona"], posiciones: ["DFC", "LD"] },
+      { id: "c_bar_5", nombre: "Sergio Busquets", clubes: ["FC Barcelona", "Inter Miami"], posiciones: ["MCD", "MC"] },
+      { id: "c_bar_6", nombre: "Xavi Hernández", clubes: ["FC Barcelona"], posiciones: ["MC", "MCO"] },
+      { id: "c_bar_7", nombre: "Andrés Iniesta", clubes: ["FC Barcelona"], posiciones: ["MC", "MCO", "EI"] },
+      { id: "c_bar_8", nombre: "Lionel Messi", clubes: ["FC Barcelona", "Paris Saint-Germain", "Inter Miami"], posiciones: ["ED", "MCO", "DC"] },
+      { id: "c_bar_9", nombre: "Luis Suárez", clubes: ["FC Barcelona", "Liverpool", "Atlético de Madrid", "Ajax"], posiciones: ["DC"] },
+      { id: "c_bar_10", nombre: "Neymar Jr", clubes: ["FC Barcelona", "Paris Saint-Germain", "Santos"], posiciones: ["EI", "MCO"] },
+      { id: "c_mci_1", nombre: "Ederson", clubes: ["Manchester City", "Benfica"], posiciones: ["POR"] },
+      { id: "c_mci_2", nombre: "Kyle Walker", clubes: ["Manchester City", "Tottenham Hotspur", "AC Milan"], posiciones: ["LD", "DFC"] },
+      { id: "c_mci_3", nombre: "Ruben Dias", clubes: ["Manchester City", "Benfica"], posiciones: ["DFC"] },
+      { id: "c_mci_4", nombre: "Rodri", clubes: ["Manchester City", "Atlético de Madrid", "Villarreal"], posiciones: ["MCD", "MC"] },
+      { id: "c_mci_5", nombre: "Kevin De Bruyne", clubes: ["Manchester City", "Chelsea"], posiciones: ["MCO", "MC"] },
+      { id: "c_mci_6", nombre: "Bernardo Silva", clubes: ["Manchester City", "AS Monaco", "Benfica"], posiciones: ["MCO", "MD", "ED"] },
+      { id: "c_mci_7", nombre: "Erling Haaland", clubes: ["Manchester City", "Borussia Dortmund"], posiciones: ["DC"] },
+      { id: "c_liv_1", nombre: "Alisson Becker", clubes: ["Liverpool", "AS Roma"], posiciones: ["POR"] },
+      { id: "c_liv_2", nombre: "Trent Alexander-Arnold", clubes: ["Liverpool"], posiciones: ["LD", "MC"] },
+      { id: "c_liv_3", nombre: "Virgil van Dijk", clubes: ["Liverpool", "Southampton"], posiciones: ["DFC"] },
+      { id: "c_liv_4", nombre: "Andrew Robertson", clubes: ["Liverpool"], posiciones: ["LI"] },
+      { id: "c_liv_5", nombre: "Steven Gerrard", clubes: ["Liverpool"], posiciones: ["MC", "MCO"] },
+      { id: "c_liv_6", nombre: "Mohamed Salah", clubes: ["Liverpool", "Chelsea", "AS Roma", "Fiorentina"], posiciones: ["ED", "DC"] },
+      { id: "c_liv_7", nombre: "Luis Díaz", clubes: ["Liverpool", "FC Porto", "Junior de Barranquilla"], posiciones: ["EI", "MI"] },
+      { id: "c_bay_1", nombre: "Manuel Neuer", clubes: ["Bayern Munich"], posiciones: ["POR"] },
+      { id: "c_bay_2", nombre: "Joshua Kimmich", clubes: ["Bayern Munich"], posiciones: ["MCD", "MC", "LD"] },
+      { id: "c_bay_3", nombre: "Thomas Müller", clubes: ["Bayern Munich"], posiciones: ["MCO", "ED", "DC"] },
+      { id: "c_bay_4", nombre: "Robert Lewandowski", clubes: ["Bayern Munich", "Borussia Dortmund", "FC Barcelona"], posiciones: ["DC"] },
+      { id: "c_bay_5", nombre: "Arjen Robben", clubes: ["Bayern Munich", "Chelsea", "Real Madrid", "PSV Eindhoven"], posiciones: ["ED", "MD"] },
+      { id: "c_psg_1", nombre: "Gianluigi Donnarumma", clubes: ["Paris Saint-Germain", "AC Milan"], posiciones: ["POR"] },
+      { id: "c_psg_2", nombre: "Achraf Hakimi", clubes: ["Paris Saint-Germain", "Real Madrid", "Inter de Milán", "Borussia Dortmund"], posiciones: ["LD", "MD"] },
+      { id: "c_psg_3", nombre: "Marquinhos", clubes: ["Paris Saint-Germain", "AS Roma"], posiciones: ["DFC", "MCD"] },
+      { id: "c_psg_4", nombre: "Kylian Mbappé", clubes: ["Paris Saint-Germain", "AS Monaco", "Real Madrid"], posiciones: ["DC", "EI"] },
+      { id: "c_int_1", nombre: "Lautaro Martínez", clubes: ["Inter de Milán", "Racing Club"], posiciones: ["DC"] },
+      { id: "c_int_2", nombre: "Nicolò Barella", clubes: ["Inter de Milán"], posiciones: ["MC", "MCO"] },
+      { id: "c_mil_1", nombre: "Rafael Leão", clubes: ["AC Milan", "Lille", "Sporting CP"], posiciones: ["EI", "DC"] },
+      { id: "c_mil_2", nombre: "Theo Hernández", clubes: ["AC Milan", "Real Madrid", "Real Sociedad", "Atlético de Madrid"], posiciones: ["LI"] },
+      { id: "c_juv_1", nombre: "Gianluigi Buffon", clubes: ["Juventus", "Paris Saint-Germain"], posiciones: ["POR"] },
+      { id: "c_juv_2", nombre: "Giorgio Chiellini", clubes: ["Juventus"], posiciones: ["DFC", "LI"] },
+      { id: "c_ars_1", nombre: "Bukayo Saka", clubes: ["Arsenal"], posiciones: ["ED", "MD", "LI"] },
+      { id: "c_ars_2", nombre: "Martin Ødegaard", clubes: ["Arsenal", "Real Madrid", "Real Sociedad"], posiciones: ["MCO", "MC"] },
+      { id: "c_che_1", nombre: "N'Golo Kanté", clubes: ["Chelsea", "Leicester City"], posiciones: ["MCD", "MC"] },
+      { id: "c_atm_1", nombre: "Antoine Griezmann", clubes: ["Atlético de Madrid", "FC Barcelona", "Real Sociedad"], posiciones: ["MCO", "DC", "ED"] },
+      { id: "c_atm_2", nombre: "Jan Oblak", clubes: ["Atlético de Madrid", "Benfica"], posiciones: ["POR"] },
+      { id: "c_nap_1", nombre: "Khvicha Kvaratskhelia", clubes: ["Napoli"], posiciones: ["EI", "ED"] },
+      { id: "c_por_1", nombre: "Pepe", clubes: ["FC Porto", "Real Madrid", "Beşiktaş"], posiciones: ["DFC"] },
+      { id: "c_aja_1", nombre: "Frenkie de Jong", clubes: ["Ajax", "FC Barcelona"], posiciones: ["MC", "MCD"] },
+      { id: "c_bvb_1", nombre: "Marco Reus", clubes: ["Borussia Dortmund", "Borussia Mönchengladbach"], posiciones: ["MCO", "EI", "ED"] },
+      { id: "c_tot_1", nombre: "Son Heung-min", clubes: ["Tottenham Hotspur", "Bayer Leverkusen"], posiciones: ["EI", "DC", "MI"] },
+      { id: "c_vil_1", nombre: "Gerard Moreno", clubes: ["Villarreal", "Espanyol"], posiciones: ["DC", "ED"] }
+    ];
+
+    function obtenerCatalogoJugadoresF11C() {
+      const mapa = new Map();
+      JUGADORES_CLUB_RESPALDO.forEach(j => {
+        mapa.set(normalizarTexto(j.nombre), {
+          id: j.id,
+          nombre: j.nombre,
+          foto: "",
+          clubes: [...j.clubes],
+          posiciones: [...j.posiciones]
+        });
+      });
+      if (typeof JUGADORES_DB !== "undefined" && Array.isArray(JUGADORES_DB)) {
+        JUGADORES_DB.forEach(j => {
+          const key = normalizarTexto(j.nombre);
+          const clubesExternos = Array.isArray(j.clubes) ? j.clubes : (j.club ? [j.club] : []);
+          const posExternas = Array.isArray(j.posiciones) ? j.posiciones : (j.posicion ? [j.posicion] : []);
+          if (mapa.has(key)) {
+            const base = mapa.get(key);
+            if (j.id) base.id = j.id;
+            if (j.foto) base.foto = j.foto;
+            clubesExternos.forEach(c => { if (!base.clubes.includes(c)) base.clubes.push(c); });
+            posExternas.forEach(p => { if (!base.posiciones.includes(p)) base.posiciones.push(p); });
+          } else {
+            mapa.set(key, {
+              id: j.id || key,
+              nombre: j.nombre,
+              foto: j.foto || "",
+              clubes: clubesExternos,
+              posiciones: posExternas
+            });
+          }
+        });
+      }
+      return Array.from(mapa.values());
+    }
+
+    function jugadorEncajaEnGrupoPos(posicionesJugador, gruposSlot) {
+      const posNorm = (posicionesJugador || []).map(p => (p || "").toUpperCase().trim());
+      const grpNorm = (gruposSlot || []).map(g => (g || "").toUpperCase().trim());
+      return posNorm.some(p => grpNorm.includes(p));
+    }
+
+    function jugadorPerteneceAClub(jugador, nombreClub) {
+      const clubTarget = normalizarTexto(nombreClub);
+      return (jugador.clubes || []).some(c => normalizarTexto(c) === clubTarget);
+    }
+
+    if (typeof window.apiObtenerFormacionF11Clubs !== "function") {
+      window.apiObtenerFormacionF11Clubs = function () {
+        const seed = FECHA_HOY.split("-").reduce((acc, n) => acc + parseInt(n, 10), 0);
+        return FORMACIONES_F11C[seed % FORMACIONES_F11C.length];
+      };
+    }
+
+    if (typeof window.apiSiguienteClubF11C !== "function") {
+      window.apiSiguienteClubF11C = function (posicionesLibres, usadosIds, evitarClub, dificultad) {
+        const poolClubes = CLUBES_F11C_POR_DIF[dificultad] || CLUBES_F11C_POR_DIF.champions;
+        const formacion = window.apiObtenerFormacionF11Clubs();
+        const catalogo = obtenerCatalogoJugadoresF11C();
+
+        const candidatas = poolClubes.filter(club => {
+          if (evitarClub && normalizarTexto(club) === normalizarTexto(evitarClub)) return false;
+          const jugadoresClub = catalogo.filter(j => !usadosIds.includes(j.id) && jugadorPerteneceAClub(j, club));
+          return jugadoresClub.some(j =>
+            formacion.slots.some(s => posicionesLibres.includes(s.pos) && jugadorEncajaEnGrupoPos(j.posiciones, s.grupos))
+          );
+        });
+
+        const listaFinal = candidatas.length > 0
+          ? candidatas
+          : poolClubes.filter(c => normalizarTexto(c) !== normalizarTexto(evitarClub || ""));
+
+        const elegido = (listaFinal.length > 0 ? listaFinal : poolClubes)[Math.floor(Math.random() * (listaFinal.length || poolClubes.length))];
+        return {
+          club: elegido,
+          escudo: obtenerUrlEscudoReal(elegido)
+        };
+      };
+    }
+
+    if (typeof window.apiEvaluarJugadorF11C !== "function") {
+      window.apiEvaluarJugadorF11C = function (jugadorId, clubTurno) {
+        const catalogo = obtenerCatalogoJugadoresF11C();
+        const formacion = window.apiObtenerFormacionF11Clubs();
+        const jugador = catalogo.find(j => String(j.id) === String(jugadorId) || normalizarTexto(j.nombre) === normalizarTexto(jugadorId));
+
+        if (!jugador) {
+          return { valido: false, motivo: "Jugador no encontrado en la base de datos." };
+        }
+        if (!jugadorPerteneceAClub(jugador, clubTurno)) {
+          return { valido: false, motivo: `${jugador.nombre} no está registrado con ${clubTurno}.` };
+        }
+
+        const slotsValidos = formacion.slots
+          .filter(s => jugadorEncajaEnGrupoPos(jugador.posiciones, s.grupos))
+          .map(s => s.id);
+
+        return {
+          valido: true,
+          nombre: jugador.nombre,
+          foto: jugador.foto,
+          posiciones: jugador.posiciones,
+          slots_validos: slotsValidos
+        };
+      };
+    }
+
+    if (typeof window.apiObtenerSolucionesF11C !== "function") {
+      window.apiObtenerSolucionesF11C = function (usadosIds) {
+        const formacion = window.apiObtenerFormacionF11Clubs();
+        const catalogo = obtenerCatalogoJugadoresF11C();
+        const usadosLocal = new Set(usadosIds || []);
+        const soluciones = {};
+
+        formacion.slots.forEach(s => {
+          const candidato = catalogo.find(j => !usadosLocal.has(j.id) && jugadorEncajaEnGrupoPos(j.posiciones, s.grupos));
+          if (candidato) {
+            usadosLocal.add(candidato.id);
+            const clubRef = (candidato.clubes && candidato.clubes[0]) || "Real Madrid";
+            soluciones[String(s.id)] = {
+              nombre: candidato.nombre,
+              foto: candidato.foto,
+              club: clubRef,
+              escudo: obtenerUrlEscudoReal(clubRef)
+            };
+          } else {
+            soluciones[String(s.id)] = {
+              nombre: s.pos,
+              foto: "",
+              club: "",
+              escudo: ""
+            };
+          }
+        });
+
+        return soluciones;
+      };
+    }
+
+    // ==========================================
+    // 3. RESTO DE INTERFAZ, RACHAS Y MINIJUEGOS
+    // ==========================================
     document.getElementById("exampleGridMini").innerHTML = `
       <div class="ex-cell ex-corner">FUTHUB<br>GRID</div>
       <div class="ex-cell"><img class="ex-crest" src="${obtenerUrlEscudoReal('Real Madrid')}" alt="Real Madrid"></div>
@@ -1850,9 +2107,6 @@
     document.getElementById("exJersey1").innerHTML = crearSvgCamiseta("AC Milan") + `<div style="font-size:0.62rem;font-weight:800;">AC MILAN</div>`;
     document.getElementById("exJersey2").innerHTML = crearSvgCamiseta("FC Barcelona") + `<div style="font-size:0.62rem;font-weight:800;">BARCELONA</div>`;
 
-    // ==========================================
-    // 3. RACHAS INDIVIDUALES POR MINIJUEGO
-    // ==========================================
     let golesFavor = parseInt(localStorage.getItem("futhub_gf") || "0");
     let golesContra = parseInt(localStorage.getItem("futhub_gc") || "0");
 
@@ -2714,7 +2968,6 @@
     // ==========================================
     // MINIJUEGO 4B: FUTHUB11 CLUBS
     // ==========================================
-    const CLAVE_F11C_HOY = `futhub11_clubs_unico_${FECHA_HOY}`;
     let f11CDifSel = "champions", f11CDifActual = "champions";
     let f11CTiempoSel = 0, f11CUsaTiempo = false, f11CTiempoRestante = 0, f11CIntervalo = null;
     let f11CFormacion = null, f11CClubTurno = { club: "Real Madrid", escudo: "https://a.espncdn.com/i/teamlogos/soccer/500/86.png" };
@@ -2836,8 +3089,10 @@
       f11CTargetsPendientes = []; f11CJugadorPendiente = null;
       const cont = document.getElementById("sugerenciasF11C");
       if (texto.trim().length < 2) { f11CSugerencias = []; cont.style.display = "none"; return; }
-      const lista = apiBuscarJugadores(texto);
-      f11CSugerencias = lista.filter(j => !f11CUsados.includes(j.id));
+      const catalogo = obtenerCatalogoJugadoresF11C();
+      const q = normalizarTexto(texto);
+      const disponibles = catalogo.filter(j => !f11CUsados.includes(j.id) && normalizarTexto(j.nombre).includes(q));
+      f11CSugerencias = disponibles.slice(0, 8);
       cont.innerHTML = "";
       if (f11CSugerencias.length === 0) { cont.style.display = "none"; return; }
       f11CSugerencias.forEach((j, idx) => {
@@ -2929,326 +3184,168 @@
     let minesReveladas = {}, minesRondaCerrada = false, minesHistorialRondas = [];
     let minesTerminado = false, minesGano = false;
 
-    function obtenerEstadoHoyMines() {
-      const raw = localStorage.getItem(CLAVE_MINES_HOY);
-      return raw ? JSON.parse(raw) : null;
-    }
-
+    function obtenerEstadoHoyMines() { const raw = localStorage.getItem(CLAVE_MINES_HOY); return raw ? JSON.parse(raw) : null; }
     function guardarEstadoMines() {
       if (!minesData) return;
       localStorage.setItem(CLAVE_MINES_HOY, JSON.stringify({
-        meta: minesData.meta,
-        rondaActual: minesRonda,
-        puntosBanco: minesPuntosBanco,
-        pozoRonda: minesPozoRonda,
-        aciertosRonda: minesAciertosRonda,
-        escudosVar: minesEscudosVar,
-        reveladas: minesReveladas,
-        rondaCerrada: minesRondaCerrada,
-        historialRondas: minesHistorialRondas,
-        juegoTerminado: minesTerminado,
-        ganoPartida: minesGano
+        meta: minesData.meta, rondaActual: minesRonda, puntosBanco: minesPuntosBanco, pozoRonda: minesPozoRonda,
+        aciertosRonda: minesAciertosRonda, escudosVar: minesEscudosVar, reveladas: minesReveladas,
+        rondaCerrada: minesRondaCerrada, historialRondas: minesHistorialRondas, juegoTerminado: minesTerminado, ganoPartida: minesGano
       }));
     }
-
-    function abrirMinesDesdeHub() {
-      const st = obtenerEstadoHoyMines();
-      if (st) cargarMines(st);
-      else mostrarVista("vistaSetupMines");
-    }
-
-    function comenzarNuevoMines() {
-      const st = obtenerEstadoHoyMines();
-      if (st) { cargarMines(st); return; }
-      cargarMines(null);
-    }
-
-    function setMensajeMines(texto, tipo = "") {
-      const el = document.getElementById("statusBannerMines");
-      el.className = `status-banner ${tipo}`;
-      el.innerText = texto;
-    }
-
+    function abrirMinesDesdeHub() { const st = obtenerEstadoHoyMines(); if (st) cargarMines(st); else mostrarVista("vistaSetupMines"); }
+    function comenzarNuevoMines() { const st = obtenerEstadoHoyMines(); if (st) { cargarMines(st); return; } cargarMines(null); }
+    function setMensajeMines(texto, tipo = "") { const el = document.getElementById("statusBannerMines"); el.className = `status-banner ${tipo}`; el.innerText = texto; }
     function activarVarMines() {
       if (minesTerminado || minesRondaCerrada || minesEscudosVar <= 0) return;
       minesVarArmado = !minesVarArmado;
-      setMensajeMines(
-        minesVarArmado
-          ? "🛡️ Escudo VAR activado: haz clic sobre una carta sospechosa para analizarla sin riesgo."
-          : "",
-        minesVarArmado ? "info" : ""
-      );
+      setMensajeMines(minesVarArmado ? "🛡️ Escudo VAR activado: haz clic sobre una carta sospechosa para analizarla sin riesgo." : "", minesVarArmado ? "info" : "");
       renderizarTableroMines();
     }
-
     function cargarMines(estadoPrevio) {
-      minesData = apiObtenerPartidaBuscaminas();
-      minesVarArmado = false;
-      setMensajeMines("");
-
+      minesData = apiObtenerPartidaBuscaminas(); minesVarArmado = false; setMensajeMines("");
       if (estadoPrevio) {
-        minesRonda = estadoPrevio.rondaActual || 0;
-        minesPuntosBanco = estadoPrevio.puntosBanco || 0;
-        minesPozoRonda = estadoPrevio.pozoRonda || 0;
-        minesAciertosRonda = estadoPrevio.aciertosRonda || 0;
+        minesRonda = estadoPrevio.rondaActual || 0; minesPuntosBanco = estadoPrevio.puntosBanco || 0;
+        minesPozoRonda = estadoPrevio.pozoRonda || 0; minesAciertosRonda = estadoPrevio.aciertosRonda || 0;
         minesEscudosVar = typeof estadoPrevio.escudosVar === "number" ? estadoPrevio.escudosVar : 2;
-        minesReveladas = estadoPrevio.reveladas || {};
-        minesRondaCerrada = !!estadoPrevio.rondaCerrada;
-        minesHistorialRondas = estadoPrevio.historialRondas || [];
-        minesTerminado = !!estadoPrevio.juegoTerminado;
-        minesGano = !!estadoPrevio.ganoPartida;
+        minesReveladas = estadoPrevio.reveladas || {}; minesRondaCerrada = !!estadoPrevio.rondaCerrada;
+        minesHistorialRondas = estadoPrevio.historialRondas || []; minesTerminado = !!estadoPrevio.juegoTerminado; minesGano = !!estadoPrevio.ganoPartida;
       } else {
-        minesRonda = 0;
-        minesPuntosBanco = 0;
-        minesPozoRonda = 0;
-        minesAciertosRonda = 0;
-        minesEscudosVar = 2;
-        minesReveladas = {};
-        minesRondaCerrada = false;
-        minesHistorialRondas = [];
-        minesTerminado = false;
-        minesGano = false;
+        minesRonda = 0; minesPuntosBanco = 0; minesPozoRonda = 0; minesAciertosRonda = 0;
+        minesEscudosVar = 2; minesReveladas = {}; minesRondaCerrada = false; minesHistorialRondas = []; minesTerminado = false; minesGano = false;
       }
-
-      mostrarVista("vistaJuegoMines");
-      renderizarTableroMines();
-      guardarEstadoMines();
+      mostrarVista("vistaJuegoMines"); renderizarTableroMines(); guardarEstadoMines();
     }
-
     function renderizarTableroMines() {
-      const idxRonda = Math.min(minesRonda, 4);
-      const rondaObj = minesData.rondas[idxRonda];
-      const meta = minesData.meta;
-      const totalProyectado = minesPuntosBanco + minesPozoRonda;
-
+      const idxRonda = Math.min(minesRonda, 4), rondaObj = minesData.rondas[idxRonda], meta = minesData.meta, totalProyectado = minesPuntosBanco + minesPozoRonda;
       document.getElementById("minesRondaNum").innerText = idxRonda + 1;
       document.getElementById("minesPuntosBanco").innerText = minesPuntosBanco;
       document.getElementById("minesPuntosPozo").innerText = `+${minesPozoRonda}`;
       document.getElementById("minesMetaTxt").innerText = meta;
       document.getElementById("minesProgresoTxt").innerText = `${minesPuntosBanco} / ${meta} pts` + (minesPozoRonda > 0 ? ` (+${minesPozoRonda} en juego)` : "");
-
-      const pct = Math.min((totalProyectado / meta) * 100, 100);
-      const fill = document.getElementById("minesGoalFill");
-      fill.style.width = `${pct}%`;
-      fill.classList.toggle("goal-met", totalProyectado >= meta);
-
+      const pct = Math.min((totalProyectado / meta) * 100, 100), fill = document.getElementById("minesGoalFill");
+      fill.style.width = `${pct}%`; fill.classList.toggle("goal-met", totalProyectado >= meta);
       document.getElementById("minesTituloRonda").innerText = rondaObj.titulo;
       document.getElementById("minesAciertosRonda").innerText = minesAciertosRonda;
-
       for (let i = 0; i < 5; i++) {
-        const dot = document.getElementById(`mdot-${i}`);
-        dot.className = "r-dot";
+        const dot = document.getElementById(`mdot-${i}`); dot.className = "r-dot";
         if (minesHistorialRondas[i] === "won") dot.classList.add("won");
         else if (minesHistorialRondas[i] === "boom") dot.classList.add("fatal");
         else if (i === idxRonda && !minesTerminado) dot.classList.add("active");
       }
-
       const btnVar = document.getElementById("btnVarMines");
       btnVar.innerText = `🛡️ Escudo VAR (${minesEscudosVar})`;
       btnVar.disabled = minesTerminado || minesRondaCerrada || minesEscudosVar <= 0;
       btnVar.classList.toggle("armed", minesVarArmado && !btnVar.disabled);
-
-      const gridEl = document.getElementById("minesGrid");
-      gridEl.innerHTML = "";
-
+      const gridEl = document.getElementById("minesGrid"); gridEl.innerHTML = "";
       rondaObj.cartas.forEach((carta, cIdx) => {
-        const estadoCarta = minesReveladas[String(cIdx)];
-        const card = document.createElement("div");
+        const estadoCarta = minesReveladas[String(cIdx)], card = document.createElement("div");
         card.className = "mine-card";
-
-        if (minesVarArmado && !estadoCarta && !minesRondaCerrada && !minesTerminado) {
-          card.classList.add("var-armed");
-        }
-
+        if (minesVarArmado && !estadoCarta && !minesRondaCerrada && !minesTerminado) card.classList.add("var-armed");
         let badgeHtml = "";
         if (estadoCarta) {
           card.classList.add("revealed");
-          if (estadoCarta === "safe") {
-            card.classList.add("safe");
-            badgeHtml = `<div class="mine-badge-overlay ok">✓</div>`;
-          } else if (estadoCarta === "bomb") {
-            card.classList.add("bomb");
-            badgeHtml = `<div class="mine-badge-overlay boom">💣</div>`;
-          } else if (estadoCarta === "var-saved") {
-            card.classList.add("var-saved");
-            badgeHtml = `<div class="mine-badge-overlay var">VAR</div>`;
-          } else if (estadoCarta === "missed-safe") {
-            card.classList.add("missed-safe");
-          }
+          if (estadoCarta === "safe") { card.classList.add("safe"); badgeHtml = `<div class="mine-badge-overlay ok">✓</div>`; }
+          else if (estadoCarta === "bomb") { card.classList.add("bomb"); badgeHtml = `<div class="mine-badge-overlay boom">💣</div>`; }
+          else if (estadoCarta === "var-saved") { card.classList.add("var-saved"); badgeHtml = `<div class="mine-badge-overlay var">VAR</div>`; }
+          else if (estadoCarta === "missed-safe") card.classList.add("missed-safe");
         }
-
-        const fallback = crearAvatarInicialesDataUri(carta.nombre);
-        const fotoUrl = obtenerFotoInicial(carta.nombre, "");
-
-        card.innerHTML = `
-          <div class="mine-photo-box">
-            <img src="${fotoUrl}" alt="${carta.nombre}" onerror="this.onerror=null;this.src='${fallback}'">
-            ${badgeHtml}
-          </div>
-          <div class="mine-name-bar">${carta.nombre}</div>
-        `;
-
+        const fallback = crearAvatarInicialesDataUri(carta.nombre), fotoUrl = obtenerFotoInicial(carta.nombre, "");
+        card.innerHTML = `<div class="mine-photo-box"><img src="${fotoUrl}" alt="${carta.nombre}" onerror="this.onerror=null;this.src='${fallback}'">${badgeHtml}</div><div class="mine-name-bar">${carta.nombre}</div>`;
         const img = card.querySelector("img");
         if (fotoUrl.startsWith("data:image")) hidratarFotoWiki(img, carta.nombre);
-
-        if (!estadoCarta && !minesRondaCerrada && !minesTerminado) {
-          card.onclick = () => clickCartaMines(cIdx);
-        }
-
+        if (!estadoCarta && !minesRondaCerrada && !minesTerminado) card.onclick = () => clicCartaMines(cIdx);
         gridEl.appendChild(card);
       });
-
-      const actionsBar = document.getElementById("minesActionsBar");
-      const btnCashout = document.getElementById("btnCashoutMines");
-      const btnNext = document.getElementById("btnNextRoundMines");
-      const btnShare = document.getElementById("btnShareMines");
-
+      const btnCashout = document.getElementById("btnCashoutMines"), btnNext = document.getElementById("btnNextRoundMines"), btnShare = document.getElementById("btnShareMines");
       if (minesTerminado) {
-        actionsBar.style.display = "none";
-        btnShare.style.display = "block";
+        document.getElementById("minesActionsBar").style.display = "none"; btnShare.style.display = "block";
+      } else if (minesRondaCerrada) {
+        document.getElementById("minesActionsBar").style.display = "flex"; btnCashout.style.display = "none";
+        btnNext.style.display = "block"; btnNext.innerText = idxRonda === 4 ? "Ver Resultado Final →" : "Siguiente Ronda →"; btnShare.style.display = "none";
       } else {
-        actionsBar.style.display = "flex";
-        btnShare.style.display = "none";
-        if (minesRondaCerrada) {
-          btnCashout.style.display = "none";
-          btnNext.style.display = "block";
-          btnNext.innerText = minesRonda >= 4 ? "Ver Resultado Final →" : `Siguiente Ronda (${minesRonda + 2}/5) →`;
-        } else {
-          btnCashout.style.display = "block";
-          btnNext.style.display = "none";
-          btnCashout.disabled = minesPozoRonda === 0;
-          btnCashout.innerText = `💰 Plantarse (+${minesPozoRonda} pts)`;
-        }
+        document.getElementById("minesActionsBar").style.display = "flex"; btnCashout.style.display = "block"; btnNext.style.display = "none"; btnShare.style.display = "none";
+        btnCashout.disabled = minesPozoRonda <= 0; btnCashout.innerText = `💰 Plantarse (+${minesPozoRonda} pts)`;
       }
     }
-
-    function revelarRestoRondaMines() {
-      const rondaObj = minesData.rondas[minesRonda];
+    function revelarRestoCartasRonda(rondaObj) {
       rondaObj.cartas.forEach((carta, idx) => {
-        if (!minesReveladas[String(idx)]) {
-          minesReveladas[String(idx)] = carta.esMina ? "bomb" : "missed-safe";
-        }
+        const key = String(idx);
+        if (!minesReveladas[key]) minesReveladas[key] = carta.es_mina ? "bomb" : "missed-safe";
       });
     }
-
-    function clickCartaMines(cIdx) {
+    function clicCartaMines(cIdx) {
       if (minesTerminado || minesRondaCerrada || minesReveladas[String(cIdx)]) return;
-      const rondaObj = minesData.rondas[minesRonda];
-      const carta = rondaObj.cartas[cIdx];
-
+      const rondaObj = minesData.rondas[minesRonda], carta = rondaObj.cartas[cIdx], key = String(cIdx);
       if (minesVarArmado) {
-        minesVarArmado = false;
-        minesEscudosVar--;
-        if (carta.esMina) {
-          minesReveladas[String(cIdx)] = "var-saved";
-          setMensajeMines(`🛡️ ¡El VAR detectó que ${carta.nombre} era una MINA! Sigues con tu pozo intacto.`, "info");
+        minesVarArmado = false; minesEscudosVar--;
+        if (carta.es_mina) {
+          minesReveladas[key] = "var-saved";
+          setMensajeMines(`🛡️ ¡Escudo VAR activado! ${carta.nombre} era una MINA y quedó neutralizada.`, "info");
         } else {
-          minesReveladas[String(cIdx)] = "safe";
-          minesAciertosRonda++;
-          minesPozoRonda++;
-          setMensajeMines(`🛡️ VAR revisado: ¡${carta.nombre} SÍ cumple la consigna! (+1 pt)`, "ok");
+          minesReveladas[key] = "safe"; minesAciertosRonda++; minesPozoRonda += 1;
+          setMensajeMines(`🛡️ ¡VAR limpio! ${carta.nombre} cumple la consigna (+1 pt al pozo).`, "ok");
           if (minesAciertosRonda === 12) {
-            completarRondaPerfectaMines();
-            return;
+            minesPozoRonda += 3; minesRondaCerrada = true; minesHistorialRondas[minesRonda] = "won";
+            revelarRestoCartasRonda(rondaObj); setMensajeMines(`🔥 ¡PLENO 12/12 + BONUS +3 PTS! Pozo de ronda: +${minesPozoRonda} pts.`, "ok");
           }
         }
-        renderizarTableroMines();
-        guardarEstadoMines();
-        return;
+        renderizarTableroMines(); guardarEstadoMines(); return;
       }
-
-      if (carta.esMina) {
-        minesReveladas[String(cIdx)] = "bomb";
-        const perdido = minesPozoRonda;
-        minesPozoRonda = 0;
-        minesRondaCerrada = true;
-        minesHistorialRondas.push("boom");
-        revelarRestoRondaMines();
-        setMensajeMines(`💥 ¡BOOM! ${carta.nombre} era una mina. Pierdes los ${perdido} pts acumulados en esta ronda.`, "err");
-        renderizarTableroMines();
-        guardarEstadoMines();
-        return;
+      if (carta.es_mina) {
+        minesReveladas[key] = "bomb"; minesPozoRonda = 0; minesRondaCerrada = true; minesHistorialRondas[minesRonda] = "boom";
+        revelarRestoCartasRonda(rondaObj);
+        setMensajeMines(`💣 ¡MINA! ${carta.nombre} no cumplía. Pierdes el pozo de esta ronda.`, "err");
+        renderizarTableroMines(); guardarEstadoMines(); return;
       }
-
-      minesReveladas[String(cIdx)] = "safe";
-      minesAciertosRonda++;
-      minesPozoRonda++;
-      setMensajeMines(`✅ ¡${carta.nombre} es correcto! Pozo: +${minesPozoRonda} pts.`, "ok");
-
+      minesReveladas[key] = "safe"; minesAciertosRonda++; minesPozoRonda += 1;
       if (minesAciertosRonda === 12) {
-        completarRondaPerfectaMines();
-        return;
+        minesPozoRonda += 3; minesRondaCerrada = true; minesHistorialRondas[minesRonda] = "won";
+        revelarRestoCartasRonda(rondaObj);
+        setMensajeMines(`🔥 ¡12/12 COMPLETOS + BONUS +3 PTS! Pozo de ronda: +${minesPozoRonda} pts.`, "ok");
+      } else {
+        setMensajeMines(`✅ ${carta.nombre} correcto (+1 pt en pozo). Llevas ${minesAciertosRonda}/12.`, "ok");
       }
-
-      renderizarTableroMines();
-      guardarEstadoMines();
+      renderizarTableroMines(); guardarEstadoMines();
     }
-
-    function completarRondaPerfectaMines() {
-      const totalRonda = minesPozoRonda + 3;
-      minesPuntosBanco += totalRonda;
-      minesPozoRonda = 0;
-      minesRondaCerrada = true;
-      minesHistorialRondas.push("won");
-      revelarRestoRondaMines();
-      setMensajeMines(`🔥 ¡RONDA PERFECTA 12/12! Aseguras 12 pts + 3 pts BONUS (+${totalRonda} pts).`, "ok");
-      renderizarTableroMines();
-      guardarEstadoMines();
-    }
-
     function plantarseRondaMines() {
-      if (minesTerminado || minesRondaCerrada || minesPozoRonda === 0) return;
-      const cobrado = minesPozoRonda;
-      minesPuntosBanco += cobrado;
-      minesPozoRonda = 0;
-      minesRondaCerrada = true;
-      minesHistorialRondas.push("won");
-      revelarRestoRondaMines();
-      setMensajeMines(`💰 ¡Te plantaste a tiempo! Aseguraste +${cobrado} pts en tu banco.`, "ok");
-      renderizarTableroMines();
-      guardarEstadoMines();
+      if (minesTerminado || minesRondaCerrada || minesPozoRonda <= 0) return;
+      const rondaObj = minesData.rondas[minesRonda];
+      minesPuntosBanco += minesPozoRonda; const ganadoEstaRonda = minesPozoRonda; minesPozoRonda = 0;
+      minesRondaCerrada = true; minesHistorialRondas[minesRonda] = "won";
+      revelarRestoCartasRonda(rondaObj);
+      setMensajeMines(`💰 ¡Te plantas con +${ganadoEstaRonda} pts! Total asegurado: ${minesPuntosBanco}/${minesData.meta} pts.`, "ok");
+      renderizarTableroMines(); guardarEstadoMines();
     }
-
     function siguienteRondaMines() {
       if (!minesRondaCerrada || minesTerminado) return;
-      if (minesRonda >= 4) {
+      if (minesRonda < 4) {
+        minesRonda++; minesPozoRonda = 0; minesAciertosRonda = 0; minesReveladas = {}; minesRondaCerrada = false; minesVarArmado = false;
+        setMensajeMines(`🚀 Ronda ${minesRonda + 1}/5 iniciada.`, "info");
+        renderizarTableroMines(); guardarEstadoMines();
+      } else {
         finalizarMines();
-        return;
       }
-      minesRonda++;
-      minesPozoRonda = 0;
-      minesAciertosRonda = 0;
-      minesReveladas = {};
-      minesRondaCerrada = false;
-      minesVarArmado = false;
-      setMensajeMines("");
-      renderizarTableroMines();
-      guardarEstadoMines();
     }
-
     function finalizarMines() {
-      minesTerminado = true;
-      minesGano = minesPuntosBanco >= minesData.meta;
-      if (minesGano) {
+      minesTerminado = true; minesRondaCerrada = true; minesVarArmado = false;
+      const gano = minesPuntosBanco >= minesData.meta; minesGano = gano;
+      if (gano) {
         golesFavor++;
         localStorage.setItem("futhub_gf", golesFavor);
         registrarVictoriaJuego("mines");
-        setMensajeMines(`🏆 ¡Meta alcanzada (${minesPuntosBanco}/${minesData.meta} pts)! Sumas 1 gol al marcador.`, "ok");
+        setMensajeMines(`🏆 ¡META SUPERADA (${minesPuntosBanco}/${minesData.meta} pts)! Sumas 1 gol al marcador.`, "ok");
       } else {
         golesContra++;
         localStorage.setItem("futhub_gc", golesContra);
-        setMensajeMines(`❌ Te quedaste en ${minesPuntosBanco}/${minesData.meta} pts. ¡Inténtalo mañana!`, "err");
+        setMensajeMines(`❌ Te quedaste en ${minesPuntosBanco}/${minesData.meta} pts. El reto suma 1 gol en contra.`, "err");
       }
-      actualizarMarcadorVisual(true);
-      renderizarTableroMines();
-      guardarEstadoMines();
-      actualizarTarjetasHub();
+      actualizarMarcadorVisual(true); guardarEstadoMines(); actualizarTarjetasHub(); renderizarTableroMines();
     }
-
     function compartirMines() {
-      const cuadritos = [0, 1, 2, 3, 4].map(i => minesHistorialRondas[i] === "won" ? "🟩" : "💥").join("");
+      const iconos = [0, 1, 2, 3, 4].map(i => minesHistorialRondas[i] === "won" ? "🟩" : minesHistorialRondas[i] === "boom" ? "💣" : "⬛").join("");
       const rachaM = obtenerRachaJuego("mines");
-      const texto = `💣 FutHub Buscaminas (${minesPuntosBanco}/${minesData.meta} pts) | 🔥 Racha: ${rachaM} | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
+      const texto = `💣 FutHub Buscaminas (${minesPuntosBanco}/${minesData.meta} pts) ${minesGano ? "🏆" : "❌"} | 🔥 Racha Buscaminas: ${rachaM} | Marcador ${golesFavor}-${golesContra}\n${iconos}\nJuega en: ${window.location.href}`;
       navigator.clipboard.writeText(texto);
       alert("¡Resultado copiado!\n\n" + texto);
     }
@@ -3257,112 +3354,88 @@
     // MINIJUEGO 6: TOP 10
     // ==========================================
     let top10TiempoSel = 0, top10UsaTiempo = false, top10TiempoRestante = 0, top10Intervalo = null;
-    let top10Reto = null, top10Aciertos = 0, top10AcertadosIdx = [], top10Terminado = false, top10Gano = false;
-    let top10Sugerencias = [];
+    let top10Data = null, top10Aciertos = 0, top10Terminado = false, top10Gano = false;
+    let top10Revelados = {}, top10Sugerencias = [];
 
-    function selTiempoTop10(seg, btn) {
-      top10TiempoSel = seg;
-      document.querySelectorAll("#pillsTiempoTop10 .choice-pill").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-    }
-
-    function obtenerEstadoHoyTop10() {
-      const raw = localStorage.getItem(CLAVE_TOP10_HOY);
-      return raw ? JSON.parse(raw) : null;
-    }
-
+    function selTiempoTop10(seg, btn) { top10TiempoSel = seg; document.querySelectorAll("#pillsTiempoTop10 .choice-pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+    function obtenerEstadoHoyTop10() { const raw = localStorage.getItem(CLAVE_TOP10_HOY); return raw ? JSON.parse(raw) : null; }
     function guardarEstadoTop10() {
       localStorage.setItem(CLAVE_TOP10_HOY, JSON.stringify({
-        usaTiempo: top10UsaTiempo,
-        tiempoRestante: top10TiempoRestante,
-        aciertos: top10Aciertos,
-        acertadosIdx: top10AcertadosIdx,
-        juegoTerminado: top10Terminado,
-        ganoPartida: top10Gano
+        usaTiempo: top10UsaTiempo, tiempoRestante: top10TiempoRestante, aciertos: top10Aciertos,
+        juegoTerminado: top10Terminado, ganoPartida: top10Gano, revelados: top10Revelados
       }));
     }
-
-    function abrirTop10DesdeHub() {
-      const st = obtenerEstadoHoyTop10();
-      if (st) cargarTop10(st.usaTiempo, st.tiempoRestante, st);
-      else mostrarVista("vistaSetupTop10");
-    }
-
-    function comenzarNuevoTop10() {
-      const st = obtenerEstadoHoyTop10();
-      if (st) { cargarTop10(st.usaTiempo, st.tiempoRestante, st); return; }
-      cargarTop10(top10TiempoSel > 0, top10TiempoSel, null);
-    }
-
-    function setMensajeTop10(texto, tipo = "") {
-      const el = document.getElementById("statusBannerTop10");
-      el.className = `status-banner ${tipo}`;
-      el.innerText = texto;
-    }
-
+    function abrirTop10DesdeHub() { const st = obtenerEstadoHoyTop10(); if (st) cargarTop10(st.usaTiempo, st.tiempoRestante, st); else mostrarVista("vistaSetupTop10"); }
+    function comenzarNuevoTop10() { const st = obtenerEstadoHoyTop10(); if (st) { cargarTop10(st.usaTiempo, st.tiempoRestante, st); return; } cargarTop10(top10TiempoSel > 0, top10TiempoSel, null); }
     function iniciarCronometroTop10() {
       clearInterval(top10Intervalo);
-      const timerBox = document.getElementById("timerBoxTop10");
-      const relojEl = document.getElementById("relojTop10");
+      const timerBox = document.getElementById("timerBoxTop10"), relojEl = document.getElementById("relojTop10");
       timerBox.classList.remove("danger");
       if (!top10UsaTiempo) { relojEl.innerText = "∞ Libre"; return; }
       timerBox.classList.toggle("danger", top10TiempoRestante <= 15);
       relojEl.innerText = formatearTiempo(top10TiempoRestante);
       top10Intervalo = setInterval(() => {
-        top10TiempoRestante--;
-        relojEl.innerText = formatearTiempo(top10TiempoRestante);
-        guardarEstadoTop10();
+        top10TiempoRestante--; relojEl.innerText = formatearTiempo(top10TiempoRestante); guardarEstadoTop10();
         if (top10TiempoRestante <= 15) timerBox.classList.add("danger");
-        if (top10TiempoRestante <= 0) {
-          clearInterval(top10Intervalo);
-          setMensajeTop10(`⏱ ¡Se acabó el tiempo! Te quedaste en ${top10Aciertos}/10.`, "err");
-          rendirseTop10(true);
-        }
+        if (top10TiempoRestante <= 0) { clearInterval(top10Intervalo); rendirseTop10(); }
       }, 1000);
     }
-
-    function obtenerBanderaItemTop10(item) {
-      if (item.bandera) return item.bandera;
-      if (typeof JUGADORES_DB !== "undefined") {
-        const norm = normalizarTexto(item.nombre);
-        const encontrado = JUGADORES_DB.find(j => normalizarTexto(j.nombre) === norm);
-        if (encontrado && encontrado.bandera) return encontrado.bandera;
-      }
-      return "";
+    function setMensajeTop10(texto, tipo = "") { const el = document.getElementById("statusBannerTop10"); el.className = `status-banner ${tipo}`; el.innerText = texto; }
+    function obtenerBanderaPorPaisTop10(pais) {
+      if (!pais) return "https://flagcdn.com/w80/un.png";
+      const p = pais.toLowerCase();
+      if (p.includes("argentina")) return "https://flagcdn.com/w80/ar.png";
+      if (p.includes("brasil") || p.includes("brazil")) return "https://flagcdn.com/w80/br.png";
+      if (p.includes("portugal")) return "https://flagcdn.com/w80/pt.png";
+      if (p.includes("francia") || p.includes("france")) return "https://flagcdn.com/w80/fr.png";
+      if (p.includes("españa") || p.includes("spain")) return "https://flagcdn.com/w80/es.png";
+      if (p.includes("alemania") || p.includes("germany")) return "https://flagcdn.com/w80/de.png";
+      if (p.includes("italia") || p.includes("italy")) return "https://flagcdn.com/w80/it.png";
+      if (p.includes("inglaterra") || p.includes("england")) return "https://flagcdn.com/w80/gb-eng.png";
+      if (p.includes("países bajos") || p.includes("holanda") || p.includes("netherlands")) return "https://flagcdn.com/w80/nl.png";
+      if (p.includes("bélgica") || p.includes("belgium")) return "https://flagcdn.com/w80/be.png";
+      if (p.includes("croacia") || p.includes("croatia")) return "https://flagcdn.com/w80/hr.png";
+      if (p.includes("uruguay")) return "https://flagcdn.com/w80/uy.png";
+      if (p.includes("colombia")) return "https://flagcdn.com/w80/co.png";
+      if (p.includes("noruega") || p.includes("norway")) return "https://flagcdn.com/w80/no.png";
+      if (p.includes("egipto") || p.includes("egypt")) return "https://flagcdn.com/w80/eg.png";
+      if (p.includes("polonia") || p.includes("poland")) return "https://flagcdn.com/w80/pl.png";
+      return "https://flagcdn.com/w80/un.png";
     }
-
-    function renderizarListaTop10() {
+    function renderizarRankingTop10() {
       document.getElementById("aciertosTop10").innerText = top10Aciertos;
-      document.getElementById("top10Titulo").innerText = top10Reto.titulo;
-
       const podiumEl = document.getElementById("top10Podium");
       const listEl = document.getElementById("top10List");
       podiumEl.innerHTML = "";
       listEl.innerHTML = "";
 
-      // 1) Podio superior en orden visual: #2 (izq), #1 (centro), #3 (der)
-      [1, 0, 2].forEach(idx => {
-        const item = top10Reto.lista[idx];
+      const ordenPodio = [
+        top10Data.jugadores[1],
+        top10Data.jugadores[0],
+        top10Data.jugadores[2]
+      ];
+
+      ordenPodio.forEach(item => {
         if (!item) return;
-        const acertado = top10AcertadosIdx.includes(idx);
-        const revelado = top10Terminado && !acertado;
-        const banderaUrl = obtenerBanderaItemTop10(item);
-        const flagHtml = banderaUrl ? `<img class="podium-flag" src="${banderaUrl}" alt="">` : "";
-
+        const info = top10Revelados[String(item.puesto)];
         const slot = document.createElement("div");
-        slot.className = `podium-slot rank-${idx + 1}`;
-        if (acertado) slot.classList.add("solved");
-        else if (revelado) slot.classList.add("revealed");
+        slot.className = `podium-slot rank-${item.puesto}`;
+        if (info) slot.classList.add(info.tipo === "solved" ? "solved" : "revealed");
 
-        if (acertado || revelado) {
+        const flagUrl = obtenerBanderaPorPaisTop10(item.pais);
+        const topBarHtml = `
+          <div class="podium-top-row">
+            <span class="podium-rank-num">#${item.puesto}</span>
+            <img class="podium-flag" src="${flagUrl}" alt="${item.pais || ""}">
+          </div>
+        `;
+
+        if (info) {
           const limpio = item.nombre.trim();
           const fallback = crearAvatarInicialesDataUri(limpio);
-          const fotoUrl = obtenerFotoInicial(limpio, "");
+          const fotoUrl = obtenerFotoInicial(limpio, item.foto);
           slot.innerHTML = `
-            <div class="podium-top-row">
-              <span class="podium-rank-num">${idx + 1}</span>
-              ${flagHtml}
-            </div>
+            ${topBarHtml}
             <img class="podium-avatar" src="${fotoUrl}" alt="${limpio}" onerror="this.onerror=null;this.src='${fallback}'">
             <div class="podium-name" title="${limpio}">${limpio}</div>
             <div class="podium-stat">${item.dato}</div>
@@ -3371,83 +3444,61 @@
           if (fotoUrl.startsWith("data:image")) hidratarFotoWiki(img, limpio);
         } else {
           slot.innerHTML = `
-            <div class="podium-top-row">
-              <span class="podium-rank-num">${idx + 1}</span>
-              ${flagHtml}
-            </div>
+            ${topBarHtml}
             <div class="podium-mystery">?</div>
-            <div class="podium-stat" style="color:#64748b;">???</div>
+            <div style="font-size:0.68rem; color:#475569; font-weight:800;">PENDIENTE</div>
           `;
         }
         podiumEl.appendChild(slot);
       });
 
-      // 2) Filas del #4 al #10
-      for (let idx = 3; idx < top10Reto.lista.length; idx++) {
-        const item = top10Reto.lista[idx];
-        const acertado = top10AcertadosIdx.includes(idx);
-        const revelado = top10Terminado && !acertado;
-        const banderaUrl = obtenerBanderaItemTop10(item);
-        const flagHtml = banderaUrl ? `<img class="top10-row-flag" src="${banderaUrl}" alt="">` : "";
-
+      top10Data.jugadores.slice(3).forEach(item => {
+        const info = top10Revelados[String(item.puesto)];
         const row = document.createElement("div");
-        row.className = `top10-row rank-${idx + 1}`;
-        if (acertado) row.classList.add("solved");
-        else if (revelado) row.classList.add("revealed");
+        row.className = "top10-row";
+        if (info) row.classList.add(info.tipo === "solved" ? "solved" : "revealed");
 
-        if (acertado || revelado) {
+        const flagUrl = obtenerBanderaPorPaisTop10(item.pais);
+
+        if (info) {
           const limpio = item.nombre.trim();
           const fallback = crearAvatarInicialesDataUri(limpio);
-          const fotoUrl = obtenerFotoInicial(limpio, "");
+          const fotoUrl = obtenerFotoInicial(limpio, item.foto);
           row.innerHTML = `
-            <div class="top10-rank">${idx + 1}</div>
-            ${flagHtml}
+            <span class="top10-rank">#${item.puesto}</span>
+            <img class="top10-row-flag" src="${flagUrl}" alt="${item.pais || ""}">
             <img class="top10-avatar" src="${fotoUrl}" alt="${limpio}" onerror="this.onerror=null;this.src='${fallback}'">
-            <div class="top10-info">
-              <div class="top10-name" title="${limpio}">${limpio}</div>
-            </div>
-            <div class="top10-stat">${item.dato}</div>
+            <div class="top10-info"><span class="top10-name">${limpio}</span></div>
+            <span class="top10-stat">${item.dato}</span>
           `;
           const img = row.querySelector("img.top10-avatar");
           if (fotoUrl.startsWith("data:image")) hidratarFotoWiki(img, limpio);
         } else {
           row.innerHTML = `
-            <div class="top10-rank">${idx + 1}</div>
-            ${flagHtml}
-            <div class="top10-info">
-              <div class="top10-placeholder">• • • • • • • •</div>
-            </div>
-            <div class="top10-stat" style="color:#64748b;">???</div>
+            <span class="top10-rank">#${item.puesto}</span>
+            <img class="top10-row-flag" src="${flagUrl}" alt="${item.pais || ""}">
+            <div class="top10-info"><span class="top10-placeholder">• • • • • • • •</span></div>
           `;
         }
         listEl.appendChild(row);
-      }
+      });
     }
-
     function cargarTop10(conReloj, segundosIniciales, estadoPrevio) {
-      top10UsaTiempo = conReloj;
-      setMensajeTop10("");
-      document.getElementById("buscadorTop10").value = "";
-      document.getElementById("sugerenciasTop10").style.display = "none";
-      top10Reto = apiObtenerRetoTop10();
+      top10UsaTiempo = conReloj; setMensajeTop10("");
+      document.getElementById("buscadorTop10").value = ""; document.getElementById("sugerenciasTop10").style.display = "none";
+      top10Data = apiObtenerRankingTop10();
+      document.getElementById("top10Titulo").innerText = top10Data.titulo;
 
       if (estadoPrevio) {
-        top10TiempoRestante = estadoPrevio.tiempoRestante;
-        top10Aciertos = estadoPrevio.aciertos || 0;
-        top10AcertadosIdx = estadoPrevio.acertadosIdx || [];
-        top10Terminado = !!estadoPrevio.juegoTerminado;
-        top10Gano = !!estadoPrevio.ganoPartida;
+        top10TiempoRestante = estadoPrevio.tiempoRestante; top10Aciertos = estadoPrevio.aciertos;
+        top10Terminado = estadoPrevio.juegoTerminado; top10Gano = estadoPrevio.ganoPartida;
+        top10Revelados = estadoPrevio.revelados || {};
       } else {
-        top10TiempoRestante = segundosIniciales;
-        top10Aciertos = 0;
-        top10AcertadosIdx = [];
-        top10Terminado = false;
-        top10Gano = false;
+        top10TiempoRestante = segundosIniciales; top10Aciertos = 0;
+        top10Terminado = false; top10Gano = false; top10Revelados = {};
       }
 
-      mostrarVista("vistaJuegoTop10");
-      renderizarListaTop10();
-
+      mostrarVista("vistaJuegoTop10"); renderizarRankingTop10();
       if (top10Terminado) {
         document.getElementById("relojTop10").innerText = top10UsaTiempo ? formatearTiempo(top10TiempoRestante) : "∞ Libre";
         document.getElementById("btnGiveUpTop10").style.display = "none";
@@ -3457,85 +3508,58 @@
         document.getElementById("btnGiveUpTop10").style.display = "inline-block";
         document.getElementById("searchDockTop10").style.display = "block";
         document.getElementById("btnShareTop10").style.display = "none";
-        guardarEstadoTop10();
-        iniciarCronometroTop10();
-        document.getElementById("buscadorTop10").focus();
+        guardarEstadoTop10(); iniciarCronometroTop10(); document.getElementById("buscadorTop10").focus();
       }
     }
-
     function buscarTop10(texto) {
       const cont = document.getElementById("sugerenciasTop10");
       if (texto.trim().length < 2) { top10Sugerencias = []; cont.style.display = "none"; return; }
-      const nombresYaAcertados = new Set(top10AcertadosIdx.map(i => normalizarTexto(top10Reto.lista[i].nombre)));
+      const puestosYaRev = Object.keys(top10Revelados).map(Number);
       const lista = apiBuscarJugadores(texto);
-      top10Sugerencias = lista.filter(j => !nombresYaAcertados.has(normalizarTexto(j.nombre)));
+      top10Sugerencias = lista.filter(j => {
+        const match = top10Data.jugadores.find(x => x.id === j.id);
+        return !match || !puestosYaRev.includes(match.puesto);
+      });
       cont.innerHTML = "";
       if (top10Sugerencias.length === 0) { cont.style.display = "none"; return; }
       top10Sugerencias.forEach((j, idx) => {
         const div = document.createElement("div");
         div.className = "suggestion-item" + (idx === 0 ? " active-match" : "");
         div.innerHTML = `<span>${j.nombre.trim()}</span>` + (idx === 0 ? `<span class="enter-hint">Enter ↵</span>` : "");
-        div.onclick = () => evaluarJugadorTop10(j.nombre.trim());
+        div.onclick = () => evaluarJugadorTop10(j.id, j.nombre.trim());
         cont.appendChild(div);
       });
       cont.style.display = "block";
     }
-
-    function manejarTeclaTop10(e) {
-      if (e.key === "Enter" && top10Sugerencias.length > 0) {
-        e.preventDefault();
-        evaluarJugadorTop10(top10Sugerencias[0].nombre.trim());
-      }
-    }
-
-    function evaluarJugadorTop10(nombreSugerido) {
+    function manejarTeclaTop10(e) { if (e.key === "Enter" && top10Sugerencias.length > 0) { e.preventDefault(); evaluarJugadorTop10(top10Sugerencias[0].id, top10Sugerencias[0].nombre.trim()); } }
+    function evaluarJugadorTop10(jugadorId, nombreSugerido) {
       if (top10Terminado) return;
       const input = document.getElementById("buscadorTop10");
-      document.getElementById("sugerenciasTop10").style.display = "none";
-      const buscadoNorm = normalizarTexto(nombreSugerido);
-
-      const idxEncontrado = top10Reto.lista.findIndex((item, idx) =>
-        !top10AcertadosIdx.includes(idx) && normalizarTexto(item.nombre) === buscadoNorm
-      );
-
-      if (idxEncontrado === -1) {
-        input.value = nombreSugerido;
+      input.value = nombreSugerido; document.getElementById("sugerenciasTop10").style.display = "none";
+      const encontrado = top10Data.jugadores.find(x => x.id === jugadorId);
+      if (!encontrado || top10Revelados[String(encontrado.puesto)]) {
         input.classList.remove("input-error"); void input.offsetWidth; input.classList.add("input-error");
-        setMensajeTop10(`❌ ${nombreSugerido} no está en este Top 10.`, "err");
-        input.select();
-        return;
+        setMensajeTop10(`❌ ${nombreSugerido} no está en este Top 10 (o ya fue revelado).`, "err");
+        input.select(); return;
       }
-
-      top10AcertadosIdx.push(idxEncontrado);
+      top10Revelados[String(encontrado.puesto)] = { tipo: "solved" };
       top10Aciertos++;
-      input.value = "";
-      top10Sugerencias = [];
-      const item = top10Reto.lista[idxEncontrado];
-      setMensajeTop10(`✅ ¡Puesto #${idxEncontrado + 1}! ${item.nombre} (${item.dato}).`, "ok");
-      renderizarListaTop10();
-      guardarEstadoTop10();
-
-      if (top10Aciertos === 10) {
-        finalizarTop10(true);
-      } else {
-        input.focus();
-      }
+      document.getElementById("buscadorTop10").value = ""; top10Sugerencias = [];
+      setMensajeTop10(`✅ ¡#${encontrado.puesto} ${encontrado.nombre.trim()} (${encontrado.dato})!`, "ok");
+      renderizarRankingTop10(); guardarEstadoTop10();
+      if (top10Aciertos === 10) finalizarTop10(true); else document.getElementById("buscadorTop10").focus();
     }
-
-    function rendirseTop10(porTiempo = false) {
+    function rendirseTop10() {
       if (top10Terminado) return;
       clearInterval(top10Intervalo);
-      if (!porTiempo) {
-        setMensajeTop10(`🏳️ Te rendiste con ${top10Aciertos}/10. Aquí tienes el ranking completo.`, "err");
-      }
-      finalizarTop10(false);
+      top10Data.jugadores.forEach(item => {
+        const key = String(item.puesto);
+        if (!top10Revelados[key]) top10Revelados[key] = { tipo: "revealed" };
+      });
+      renderizarRankingTop10(); finalizarTop10(false);
     }
-
     function finalizarTop10(gano) {
-      top10Terminado = true;
-      top10Gano = gano;
-      clearInterval(top10Intervalo);
-      renderizarListaTop10();
+      top10Terminado = true; top10Gano = gano; clearInterval(top10Intervalo);
       document.getElementById("btnGiveUpTop10").style.display = "none";
       document.getElementById("searchDockTop10").style.display = "none";
       document.getElementById("btnShareTop10").style.display = "block";
@@ -3543,32 +3567,29 @@
         golesFavor++;
         localStorage.setItem("futhub_gf", golesFavor);
         registrarVictoriaJuego("top10");
-        setMensajeTop10(`🏆 ¡TOP 10 COMPLETADO (10/10)! Sumas 1 gol al marcador.`, "ok");
+        setMensajeTop10("🏆 ¡TOP 10 COMPLETADO! Sumas 1 gol al marcador.", "ok");
       } else {
         golesContra++;
         localStorage.setItem("futhub_gc", golesContra);
+        setMensajeTop10(`❌ Reto cerrado con ${top10Aciertos}/10. Suma 1 gol en contra.`, "err");
       }
-      actualizarMarcadorVisual(true);
-      guardarEstadoTop10();
-      actualizarTarjetasHub();
+      actualizarMarcadorVisual(true); guardarEstadoTop10(); actualizarTarjetasHub();
     }
-
     function compartirTop10() {
-      const cuadritos = top10Reto.lista.map((_, idx) => top10AcertadosIdx.includes(idx) ? "🟩" : "⬛").join("");
+      const cuadritos = top10Data.jugadores.map(x => top10Revelados[String(x.puesto)]?.tipo === "solved" ? "🟩" : "⬛").join("");
       const racha10 = obtenerRachaJuego("top10");
-      const texto = `🔟 FutHub Top 10 (${top10Aciertos}/10) | 🔥 Racha: ${racha10} | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
+      const texto = `🔟 FutHub Top 10 (${top10Aciertos}/10) | 🔥 Racha Top 10: ${racha10} | Marcador ${golesFavor}-${golesContra}\n${cuadritos}\nJuega en: ${window.location.href}`;
       navigator.clipboard.writeText(texto);
       alert("¡Resultado copiado!\n\n" + texto);
     }
 
     function formatearTiempo(seg) {
-      const s = Math.max(0, seg);
-      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      const s = Math.max(0, seg), m = Math.floor(s / 60), r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
     }
 
     actualizarMarcadorVisual(false);
     actualizarTarjetasHub();
-    mostrarVista("vistaHub");
   </script>
 </body>
 </html>
